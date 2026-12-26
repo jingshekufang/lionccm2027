@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>埔里 正覺精舍｜新舊任住持交接陞座典禮</title>
+  <meta name="description" content="埔里正覺精舍謹定於公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時，隆重舉行新舊任住持交接陞座典禮，敬請諸山長老、法師大德、護法檀信親臨觀禮。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper-base: #f7f2e7;
+      --ink-dark: #241810;
+      --ink-body: #36261b;
+      --ink-muted: #655244;
+      --gold: #a97f36;
+      --gold-soft: rgba(169, 127, 54, 0.16);
+      --vermilion: #8f2d27;
+      --vermilion-hover: #73211c;
+      --border-soft: rgba(128, 95, 48, 0.28);
+      --shadow-card: 0 14px 40px rgba(48, 34, 18, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+
+      /* 高透明度設定（可透過右下角滑桿即時微調） */
+      --bg-opacity: 0.86;
+      --card-alpha: 0.56;
+      --card-blur: 6px;
+
+      /* 水墨山門預設濾鏡 */
+      --gate-filter: brightness(1.01) contrast(1.02) saturate(1.02);
+      --gate-tint: linear-gradient(180deg, rgba(250, 245, 236, 0.06) 0%, rgba(250, 245, 236, 0.14) 100%);
+    }
+
+    body[data-theme="ink"] {
+      --gate-filter: brightness(1.01) contrast(1.02) saturate(1.02);
+      --gate-tint: linear-gradient(180deg, rgba(250, 245, 236, 0.06) 0%, rgba(250, 245, 236, 0.14) 100%);
+    }
+    body[data-theme="mist"] {
+      --gate-filter: brightness(1.06) contrast(0.94) saturate(0.86);
+      --gate-tint: linear-gradient(180deg, rgba(252, 248, 240, 0.20) 0%, rgba(250, 244, 232, 0.30) 100%);
+    }
+    body[data-theme="warm"] {
+      --gate-filter: brightness(0.99) contrast(1.04) saturate(1.06) sepia(0.10);
+      --gate-tint: radial-gradient(ellipse at 54% 38%, rgba(255, 232, 182, 0.14) 0%, rgba(242, 228, 202, 0.22) 100%);
+    }
+    body[data-theme="vivid"] {
+      --gate-filter: brightness(0.98) contrast(1.06) saturate(1.08);
+      --gate-tint: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink-body);
+      background: var(--paper-base);
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      line-height: 1.85;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 螢幕上隱藏列印專用回函表 */
+    #printReplySheet {
+      display: none;
+    }
+
+    /* =====================================================
+       固定背景：水墨山門
+       ===================================================== */
+    .gate-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: var(--paper-base);
+    }
+
+    .gate-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      opacity: var(--bg-opacity);
+      filter: var(--gate-filter);
+      transition: filter 0.45s ease, opacity 0.25s ease;
+    }
+
+    .gate-backdrop img.is-missing {
+      opacity: 0;
+    }
+
+    .gate-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: var(--gate-tint);
+      transition: background 0.45s ease;
+    }
+
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* =====================================================
+       頂部導覽列
+       ===================================================== */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+      background: rgba(251, 247, 239, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(169, 127, 54, 0.14);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .top-nav.scrolled {
+      background: rgba(252, 248, 240, 0.78);
+      border-bottom-color: var(--border-soft);
+      box-shadow: 0 4px 18px rgba(42, 28, 16, 0.08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 1.04rem;
+    }
+
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.82rem;
+      height: 1.82rem;
+      border-radius: 4px;
+      background: var(--vermilion);
+      color: #fff8ed;
+      font-size: 0.86rem;
+      letter-spacing: 0;
+      box-shadow: 0 2px 6px rgba(143, 45, 39, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.38rem 0.88rem;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold-soft);
+      color: var(--vermilion);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--vermilion);
+      color: #fff8ee;
+      box-shadow: 0 3px 10px rgba(143, 45, 39, 0.25);
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: var(--vermilion-hover);
+      color: #fff;
+    }
+
+    /* =====================================================
+       Hero 主視覺
+       ===================================================== */
+    .hero {
+      position: relative;
+      min-height: 94svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 5.5rem 1.25rem 3.8rem;
+    }
+
+    .hero-card {
+      width: 100%;
+      max-width: 780px;
+      padding: clamp(1.35rem, 3.2vw, 2.2rem) clamp(1.2rem, 4vw, 2.8rem);
+      border-radius: 20px;
+      background: rgba(255, 252, 245, calc(var(--card-alpha) * 0.86));
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1px solid rgba(169, 127, 54, 0.40);
+      box-shadow: 0 12px 38px rgba(48, 34, 18, 0.12);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: clamp(0.84rem, 1.9vw, 0.96rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--vermilion);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--vermilion));
+    }
+
+    .hero-eyebrow::after {
+      background: linear-gradient(270deg, transparent, var(--vermilion));
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.85rem, 4.8vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: 0.18em;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 10px rgba(255, 252, 245, 0.9);
+    }
+
+    .hero-subtitle {
+      margin: 0.65rem auto 0;
+      font-size: clamp(0.95rem, 2.1vw, 1.12rem);
+      letter-spacing: 0.14em;
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    .hero-date-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.95rem;
+      margin: 1.15rem auto 1.45rem;
+      padding: 0.48rem 1.25rem;
+      border: 1px solid rgba(143, 45, 39, 0.34);
+      border-radius: 999px;
+      background: rgba(255, 252, 245, 0.62);
+      color: var(--ink-dark);
+      font-size: clamp(0.85rem, 1.9vw, 0.96rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.74rem 1.7rem;
+      border-radius: 999px;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9a332b 0%, #7f241e 100%);
+      color: #fff8ed;
+      border-color: rgba(169, 127, 54, 0.35);
+      box-shadow: 0 6px 18px rgba(118, 32, 26, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ac3c33 0%, #8c2822 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(118, 32, 26, 0.34);
+    }
+
+    .btn-outline-dark {
+      background: rgba(255, 252, 246, 0.62);
+      color: var(--ink-dark);
+      border-color: rgba(128, 95, 48, 0.46);
+    }
+
+    .btn-outline-dark:hover {
+      background: rgba(255, 250, 240, 0.92);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .missing-banner {
+      display: none;
+      margin-top: 0.85rem;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.78rem;
+      color: var(--vermilion);
+    }
+
+    .missing-banner.show {
+      display: block;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      color: var(--ink-muted);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.95);
+      animation: floatDown 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatDown {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.7; }
+      50% { transform: translate(-50%, 6px); opacity: 1; }
+    }
+
+    /* =====================================================
+       主內容區
+       ===================================================== */
+    .content-stage {
+      position: relative;
+      padding: 1.5rem 1rem 4.5rem;
+      background: transparent;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .glass-surface {
+      background: rgba(255, 252, 245, var(--card-alpha));
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      transition: background 0.25s ease;
+    }
+
+    /* 典禮摘要 + 倒數 */
+    .overview-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .overview-card {
+      border: 1px solid rgba(169, 127, 54, 0.42);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .info-item {
+      padding: 1.25rem 1rem;
+      text-align: center;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .info-item:last-child {
+      border-right: none;
+    }
+
+    .info-label {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.78rem;
+      color: var(--vermilion);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.8);
+    }
+
+    .info-sub {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .countdown-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem 1.6rem;
+      padding: 1rem 1.4rem;
+      background: rgba(169, 127, 54, 0.08);
+    }
+
+    .countdown-title {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      letter-spacing: 0.16em;
+      font-weight: 600;
+    }
+
+    .countdown-units {
+      display: flex;
+      gap: 0.9rem;
+      align-items: baseline;
+    }
+
+    .cd-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.2rem;
+    }
+
+    .cd-num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--vermilion);
+      min-width: 2ch;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .cd-unit {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .lotus-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2.4rem auto 1.6rem;
+      max-width: 420px;
+      color: var(--gold);
+    }
+
+    .lotus-divider::before,
+    .lotus-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .lotus-divider::after {
+      background: linear-gradient(270deg, transparent, var(--gold));
+    }
+
+    /* =====================================================
+       敬邀函卡片
+       ===================================================== */
+    .section-block {
+      margin-bottom: 3rem;
+      scroll-margin-top: 5.2rem;
+    }
+
+    .invitation-outer {
+      position: relative;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(143, 45, 39, 0.88);
+    }
+
+    .invitation-inner {
+      position: relative;
+      padding: clamp(2rem, 5vw, 3.6rem) clamp(1.3rem, 5.5vw, 3.8rem);
+      border: 1px solid rgba(169, 127, 54, 0.78);
+      border-radius: 10px;
+      background: transparent;
+    }
+
+    .corner-mark {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--vermilion);
+      pointer-events: none;
+    }
+    .corner-mark.tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+    .corner-mark.tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+    .corner-mark.bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+    .corner-mark.br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+    .inv-title {
+      text-align: center;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 900;
+      color: var(--vermilion);
+      letter-spacing: 0.7em;
+      padding-left: 0.7em;
+      margin: 0 0 1.9rem;
+      text-shadow: 0 1px 10px rgba(255, 252, 245, 0.9);
+    }
+
+    .inv-body {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+      font-weight: 500;
+      line-height: 2.15;
+      color: var(--ink-dark);
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 8px rgba(255, 252, 245, 0.88);
+    }
+
+    .inv-body p {
+      margin: 0 0 0.42rem;
+    }
+
+    .inv-body .inv-break {
+      height: 1.15rem;
+    }
+
+    .inv-highlight {
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .stacked-chars {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.02;
+      font-size: 0.62em;
+      font-weight: 700;
+      margin: 0 0.12em;
+      transform: translateY(-0.08em);
+    }
+
+    .inv-prayer {
+      margin-top: 0.35rem !important;
+      font-weight: 700;
+      color: #542814;
+      letter-spacing: 0.12em;
+    }
+
+    .inv-signature-row {
+      max-width: 680px;
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: clamp(1.1rem, 2.4vw, 1.28rem);
+      font-weight: 700;
+      color: var(--vermilion);
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 8px rgba(255, 252, 245, 0.88);
+    }
+
+    .seal-stamp {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      opacity: 0.92;
+      transform: rotate(-2deg);
+    }
+
+    .inv-notes {
+      max-width: 680px;
+      margin: 2.1rem auto 0;
+      padding-top: 1.3rem;
+      border-top: 1px solid rgba(169, 127, 54, 0.55);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      font-weight: 500;
+      line-height: 1.95;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+    }
+
+    .inv-notes p {
+      margin: 0.28rem 0;
+    }
+
+    .inv-notes strong {
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .tel-link {
+      color: var(--vermilion);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(143, 45, 39, 0.5);
+      padding-bottom: 1px;
+    }
+
+    .tel-link:hover {
+      border-bottom-style: solid;
+    }
+
+    /* =====================================================
+       線上回函區（內嵌 Google 表單）
+       ===================================================== */
+    .rsvp-card {
+      border: 1px solid rgba(169, 127, 54, 0.45);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(1.5rem, 4.2vw, 2.6rem) clamp(1rem, 3.5vw, 2.4rem);
+    }
+
+    .rsvp-header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      text-shadow: 0 1px 8px rgba(255, 252, 245, 0.85);
+    }
+
+    .rsvp-header .kicker {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--vermilion);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .rsvp-header h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      color: var(--ink-dark);
+    }
+
+    .rsvp-header p {
+      margin: 0.7rem auto 0;
+      max-width: 600px;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    .rsvp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.15rem auto 1.4rem;
+    }
+
+    .gform-frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(169, 127, 54, 0.42);
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 8px 26px rgba(48, 34, 18, 0.08);
+    }
+
+    .gform-loading-hint {
+      padding: 0.75rem 1rem;
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: rgba(250, 245, 236, 0.85);
+      border-bottom: 1px solid rgba(169, 127, 54, 0.22);
+    }
+
+    .gform-loading-hint a {
+      color: var(--vermilion);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .gform-iframe {
+      display: block;
+      width: 100%;
+      height: 1180px;
+      border: 0;
+      background: #fff;
+    }
+
+    .rsvp-footer-note {
+      margin-top: 1.45rem;
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink-body);
+      line-height: 1.78;
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      position: relative;
+      padding: 2.3rem 1.25rem 3rem;
+      text-align: center;
+      background: rgba(250, 245, 234, 0.66);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--ink-body);
+      border-top: 1px solid rgba(169, 127, 54, 0.36);
+    }
+
+    .footer-couplet {
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--vermilion);
+      margin: 0 0 0.85rem;
+    }
+
+    .footer-meta {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.9;
+    }
+
+    .footer-meta a {
+      color: var(--vermilion);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* =====================================================
+       右下角：背景顯色與透明度調整工具
+       ===================================================== */
+    .bg-tool-toggle {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.56rem 0.96rem;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 45, 39, 0.42);
+      background: rgba(253, 249, 241, 0.88);
+      backdrop-filter: blur(10px);
+      color: var(--ink-dark);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(42, 28, 16, 0.16);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .bg-tool-toggle:hover {
+      background: #fffdf8;
+      transform: translateY(-2px);
+    }
+
+    .bg-tool-panel {
+      position: fixed;
+      right: 1rem;
+      bottom: 3.9rem;
+      z-index: 60;
+      width: 280px;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(253, 249, 242, 0.96);
+      border: 1px solid rgba(169, 127, 54, 0.5);
+      box-shadow: 0 14px 36px rgba(38, 24, 12, 0.2);
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink-dark);
+      display: none;
+    }
+
+    .bg-tool-panel.open { display: block; }
+
+    .bg-tool-panel h4 {
+      margin: 0 0 0.65rem;
+      font-size: 0.92rem;
+      color: var(--vermilion);
+      letter-spacing: 0.08em;
+    }
+
+    .slider-group { margin-bottom: 0.72rem; }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-body);
+      margin-bottom: 0.2rem;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--vermilion);
+      cursor: pointer;
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.42rem;
+      margin: 0.65rem 0 0.8rem;
+    }
+
+    .theme-pill {
+      padding: 0.4rem 0.35rem;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 95, 48, 0.34);
+      background: #fffdf8;
+      color: var(--ink-body);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill.active {
+      background: var(--vermilion);
+      color: #fff8ed;
+      border-color: var(--vermilion);
+    }
+
+    .upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border: 1px dashed var(--gold);
+      background: rgba(169, 127, 54, 0.09);
+      color: var(--ink-dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .upload-label:hover { background: rgba(169, 127, 54, 0.18); }
+    .upload-label input { display: none; }
+
+    /* 淡入動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-hint { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =====================================================
+       RWD 響應式
+       ===================================================== */
+    @media (max-width: 820px) {
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-item:nth-child(2) { border-right: none; }
+      .info-item:nth-child(1),
+      .info-item:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
+      .gform-iframe { height: 1260px; }
+    }
+
+    @media (max-width: 680px) {
+      .gate-backdrop img { object-position: 58% 40%; }
+      .top-nav { padding: 0.72rem 0.9rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { min-height: 90svh; padding-bottom: 3.4rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-item { border-right: none; border-bottom: 1px solid var(--border-soft); }
+      .info-item:last-child { border-bottom: none; }
+      .inv-signature-row { justify-content: center; }
+      .gform-iframe { height: 1380px; }
+      .bg-tool-toggle { padding: 0.5rem 0.82rem; font-size: 0.75rem; }
+    }
+
+    /* =====================================================
+       列印模式：只印出「回函」標準空白表格（供寄紙本手寫）
+       ===================================================== */
+    @page {
+      margin: 12mm;
+    }
+
+    @media print {
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #webApp {
+        display: none !important;
+      }
+
+      #printReplySheet {
+        display: block !important;
+        width: 100%;
+        font-family: "Noto Serif TC", "PMingLiU", "DFKai-SB", serif;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .pr-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 4mm;
+        gap: 6mm;
+      }
+
+      .pr-title-area {
+        flex: 1;
+        text-align: center;
+      }
+
+      .pr-event {
+        font-size: 15pt;
+        letter-spacing: 0.14em;
+        margin-bottom: 1.5mm;
+      }
+
+      .pr-heading {
+        font-size: 28pt;
+        font-weight: 900;
+        letter-spacing: 0.6em;
+        padding-left: 0.6em;
+        line-height: 1.1;
+      }
+
+      .pr-online-note {
+        text-align: right;
+        font-size: 9.5pt;
+        line-height: 1.55;
+        white-space: nowrap;
+        padding-bottom: 1mm;
+      }
+
+      .pr-online-note strong {
+        font-size: 11pt;
+        display: block;
+        margin-bottom: 0.5mm;
+      }
+
+      .pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 2pt solid #000;
+        table-layout: fixed;
+      }
+
+      .pr-table > tbody > tr > th,
+      .pr-table > tbody > tr > td {
+        border: 1pt solid #000;
+        padding: 0;
+        vertical-align: middle;
+      }
+
+      .pr-th {
+        width: 16%;
+        text-align: center;
+        font-size: 13.5pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 3.5mm 1.5mm !important;
+      }
+
+      .pr-cell-pad {
+        height: 14mm;
+        padding: 3mm 4mm !important;
+      }
+
+      .pr-inner {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .pr-inner td {
+        border: 1pt solid #000;
+        padding: 3mm 2.5mm;
+        font-size: 12pt;
+        vertical-align: middle;
+      }
+
+      .pr-inner tr:first-child > * { border-top: none; }
+      .pr-inner tr:last-child > * { border-bottom: none; }
+      .pr-inner tr > *:first-child { border-left: none; }
+      .pr-inner tr > *:last-child { border-right: none; }
+
+      .pr-sub-label {
+        text-align: center;
+        font-weight: 600;
+        font-size: 12pt;
+        letter-spacing: 0.05em;
+      }
+
+      .pr-count-cell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12pt;
+        min-height: 8mm;
+        white-space: nowrap;
+      }
+
+      .pr-total-td {
+        background: #ededed !important;
+      }
+
+      .pr-vehicles {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 4mm 3mm;
+        font-size: 12.5pt;
+      }
+
+      .pr-blank-line {
+        display: inline-block;
+        width: 18mm;
+        border-bottom: 1pt solid #000;
+        margin: 0 1.2mm;
+      }
+
+      .pr-remarks-box {
+        height: 24mm;
+      }
+
+      .pr-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 3.5mm;
+        font-size: 10.5pt;
+        line-height: 1.7;
+        gap: 6mm;
+      }
+
+      .pr-code {
+        white-space: nowrap;
+        font-size: 10.5pt;
+      }
+
+      .pr-code-line {
+        display: inline-block;
+        width: 24mm;
+        border-bottom: 1pt solid #000;
+        margin-left: 1mm;
+      }
+    }
+  </style>
+</head>
+<body data-theme="ink">
+
+  <!-- 正常網頁顯示區（列印時隱藏） -->
+  <div id="webApp">
+
+    <!-- 水墨山門固定背景圖層 -->
+    <div class="gate-backdrop" aria-hidden="true">
+      <!-- 若您在 GitHub 上使用的圖片檔名不同，請同步修改下方 src -->
+      <img id="gateImage" src="gate-watercolor.png" alt="埔里正覺精舍水墨山門" />
+    </div>
+    <div class="gate-tint" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- 頂部導覽列 -->
+    <nav class="top-nav" id="topNav">
+      <a href="#top" class="brand">
+        <span class="brand-seal">正</span>
+        <span>正覺精舍</span>
+      </a>
+      <div class="nav-links">
+        <a href="#invitation">敬邀函</a>
+        <a href="#rsvp">線上回函</a>
+        <a href="#rsvp" class="nav-cta">填寫回函</a>
+      </div>
+    </nav>
+
+    <!-- Hero 主視覺 -->
+    <header class="hero" id="top">
+      <div class="hero-card">
+        <div class="hero-eyebrow">埔里・正覺精舍</div>
+        <h1 class="hero-title">新舊任住持交接陞座典禮</h1>
+        <p class="hero-subtitle">恭請諸山長老・法師大德・護法檀信親臨觀禮</p>
+        <div class="hero-date-pill">
+          <span>公元二〇二七年三月二十八日（日）</span>
+          <span>農曆二月廿一日 上午八時</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#invitation" class="btn btn-outline-dark">恭閱敬邀函</a>
+          <a href="#rsvp" class="btn btn-primary">填寫線上回函</a>
+        </div>
+        <div class="missing-banner" id="missingBanner">
+          提示：未偵測到同資料夾內的背景圖檔，請點右下角「背景與透明度」預覽或確認 GitHub 圖檔名稱。
+        </div>
+      </div>
+      <a href="#invitation" class="scroll-hint" aria-label="向下瀏覽">
+        <span>向下捲動</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="content-stage">
+      <div class="container">
+
+        <!-- 典禮重點與倒數計時 -->
+        <section class="overview-wrap reveal" aria-label="典禮資訊與倒數">
+          <div class="overview-card glass-surface">
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-label">典禮日期</div>
+                <div class="info-value">2027 / 03 / 28</div>
+                <div class="info-sub">星期日 上午八時</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">農曆吉辰</div>
+                <div class="info-value">二月廿一日</div>
+                <div class="info-sub">恭逢普賢菩薩聖誕</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">典禮地點</div>
+                <div class="info-value">埔里 正覺精舍</div>
+                <div class="info-sub">午前謹備素筵供眾</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">回覆期限</div>
+                <div class="info-value">元月三十一日前</div>
+                <div class="info-sub">電話 049-2931907</div>
+              </div>
+            </div>
+            <div class="countdown-bar" id="countdownBar">
+              <span class="countdown-title">距典禮尚餘</span>
+              <div class="countdown-units">
+                <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">日</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-unit">時</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-unit">分</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-unit">秒</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 法輪裝飾分隔 -->
+        <div class="lotus-divider" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="3.5"/>
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 1v5M12 18v5M1 12h5M18 12h5M4.2 4.2l3.5 3.5M16.3 16.3l3.5 3.5M19.8 4.2l-3.5 3.5M7.7 16.3l-3.5 3.5"/>
+          </svg>
+        </div>
+
+        <!-- 敬邀函正文 -->
+        <section id="invitation" class="section-block reveal">
+          <article class="invitation-outer glass-surface" aria-labelledby="invTitle">
+            <div class="invitation-inner">
+              <span class="corner-mark tl" aria-hidden="true"></span>
+              <span class="corner-mark tr" aria-hidden="true"></span>
+              <span class="corner-mark bl" aria-hidden="true"></span>
+              <span class="corner-mark br" aria-hidden="true"></span>
+
+              <h2 class="inv-title" id="invTitle">敬邀</h2>
+
+              <div class="inv-body">
+                <p>諸山長老、法師大德、護法檀信道鑒：伏惟</p>
+                <p>法不孤起，仗因託緣。僧伽命脈，端賴嚴淨毘尼；</p>
+                <p>正法久住，端賴僧眾和合共住。</p>
+                <p>敝精舍現任方丈　<span class="inv-highlight">果清老和尚</span>，弘演戒法，</p>
+                <p>領眾薰修，培育僧材，不遺餘力。今任期屆滿，</p>
+                <p>功成身退，山門法脈續傳，特禮請</p>
+                <p><span class="inv-highlight">天因法師</span>接任第十二任住持。</p>
+                <p>謹定於公元二〇二七年三月二十八日</p>
+                <p>（農曆二月廿一日）星期日上午八時，</p>
+                <p>
+                  於敝精舍隆重舉行<span class="stacked-chars" aria-label="新舊"><span>新</span><span>舊</span></span>任住持交接陞座典禮。
+                </p>
+
+                <div class="inv-break"></div>
+
+                <p>恭逢　普賢菩薩聖誕之大吉良辰。</p>
+                <p>恭請諸山長老、法師大德、護法檀信親臨觀禮，</p>
+                <p>共襄盛舉，同霑法益，以此功德迴向</p>
+                <p class="inv-prayer">佛日增輝　法輪常轉　律海澄清　四眾安和</p>
+                <p>恭　祝</p>
+                <p>身躬康泰　道業圓成</p>
+              </div>
+
+              <div class="inv-signature-row">
+                <span>埔里 正覺精舍　敬邀</span>
+                <svg class="seal-stamp" viewBox="0 0 64 64" role="img" aria-label="正覺精舍印章">
+                  <rect x="3" y="3" width="58" height="58" rx="4" fill="#9a2d26"/>
+                  <rect x="7" y="7" width="50" height="50" rx="2" fill="none" stroke="#fdf4e3" stroke-width="1.5"/>
+                  <line x1="32" y1="9" x2="32" y2="55" stroke="#fdf4e3" stroke-opacity="0.35" stroke-width="1"/>
+                  <line x1="9" y1="32" x2="55" y2="32" stroke="#fdf4e3" stroke-opacity="0.35" stroke-width="1"/>
+                  <text x="43" y="26" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">正</text>
+                  <text x="43" y="49" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">覺</text>
+                  <text x="21" y="26" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">精</text>
+                  <text x="21" y="49" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">舍</text>
+                </svg>
+              </div>
+
+              <div class="inv-notes">
+                <p><strong>敬及：</strong>午前謹備素筵供眾。</p>
+                <p><strong>備註：</strong>懇辭花圈、花籃、喜幛。</p>
+                <p>內附回函，請於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。或者來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知，謝謝！</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 蓮花裝飾分隔 -->
+        <div class="lotus-divider" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3c2 3 3 6 3 9s-1 5-3 7c-2-2-3-4-3-7s1-6 3-9z"/>
+            <path d="M12 19c-4 0-8-2-9-6 3-1 6 0 9 3 3-3 6-4 9-3-1 4-5 6-9 6z"/>
+            <path d="M5 9c2 1 4 3 5 6M19 9c-2 1-4 3-5 6"/>
+          </svg>
+        </div>
+
+        <!-- 線上回函區（內嵌 Google 表單） -->
+        <section id="rsvp" class="section-block reveal">
+          <div class="rsvp-card glass-surface">
+            <div class="rsvp-header">
+              <div class="kicker">正覺精舍 新舊任住持交接陞座典禮</div>
+              <h2>線上回函</h2>
+              <p>
+                敬請優先於下方表單線上回覆（填畢直接按「提交」即可送至精舍統計），線上回覆後，毋須再寄回函。<br />
+                若不便線上回覆，可點擊「列印空白回函」寄回，或來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知。
+              </p>
+            </div>
+
+            <div class="rsvp-toolbar">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                在新分頁開啟 Google 表單 ↗
+              </a>
+              <button type="button" class="btn btn-outline-dark" id="printBtn">
+                列印空白回函
+              </button>
+            </div>
+
+            <div class="gform-frame-wrap">
+              <div class="gform-loading-hint">
+                若表單載入較慢或手機瀏覽不易捲動，請
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer">點此開啟獨立填寫頁面</a>
+              </div>
+              <iframe
+                class="gform-iframe"
+                src="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform?embedded=true"
+                title="正覺精舍 新舊任住持交接陞座典禮 線上回函"
+                loading="lazy"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+              >正在載入回函表單…</iframe>
+            </div>
+
+            <p class="rsvp-footer-note">
+              敬請於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。<br />
+              若有任何疑問，歡迎致電埔里正覺精舍：<a href="tel:0492931907" class="tel-link">049-2931907</a>
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+      <p class="footer-couplet">佛日增輝　法輪常轉　律海澄清　四眾安和</p>
+      <div class="footer-meta">
+        埔里 正覺精舍　新舊任住持交接陞座典禮<br />
+        公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時<br />
+        聯絡電話：<a href="tel:0492931907">049-2931907</a>　｜　<a href="#top">返回頂端 ↑</a>
+      </div>
+    </footer>
+
+    <!-- 右下角：背景顯色與透明度調整工具 -->
+    <button type="button" class="bg-tool-toggle" id="bgToolToggle" aria-expanded="false" aria-controls="bgToolPanel">
+      <span>背景與透明度</span>
+    </button>
+    <div class="bg-tool-panel" id="bgToolPanel" role="dialog" aria-label="背景與透明度設定">
+      <h4>水墨山門透明度設定</h4>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>背景顯色（圖層不透明度）</span>
+          <strong id="bgOpacityVal">86%</strong>
+        </div>
+        <input type="range" id="bgOpacityRange" min="15" max="100" value="86" />
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>卡片底色濃度</span>
+          <strong id="cardAlphaVal">56%</strong>
+        </div>
+        <input type="range" id="cardAlphaRange" min="18" max="92" value="56" />
+      </div>
+
+      <div class="theme-pills">
+        <button type="button" class="theme-pill active" data-set-theme="ink">水墨原韻</button>
+        <button type="button" class="theme-pill" data-set-theme="mist">淡雅霧白</button>
+        <button type="button" class="theme-pill" data-set-theme="warm">暖宣微光</button>
+        <button type="button" class="theme-pill" data-set-theme="vivid">原圖鮮明</button>
+      </div>
+
+      <label class="upload-label">
+        <span>選擇水墨山門圖檔預覽</span>
+        <input type="file" id="bgUpload" accept="image/*" />
+      </label>
+    </div>
+
+  </div><!-- /#webApp -->
+
+  <!-- =====================================================
+       列印專用：僅印出空白標準「回函」表格（寄紙本手寫用）
+       ===================================================== -->
+  <section id="printReplySheet" aria-label="列印專用回函表格">
+    <div class="pr-header">
+      <div class="pr-title-area">
+        <div class="pr-event">正覺精舍　新舊任住持交接陞座典禮</div>
+        <div class="pr-heading">回函</div>
+      </div>
+      <div class="pr-online-note">
+        <strong>敬請優先線上回覆</strong>
+        線上回覆後，毋須再寄回函
+      </div>
+    </div>
+
+    <table class="pr-table">
+      <tbody>
+        <tr>
+          <th class="pr-th">參加單位</th>
+          <td class="pr-cell-pad"></td>
+        </tr>
+        <tr>
+          <th class="pr-th">聯絡者</th>
+          <td>
+            <table class="pr-inner">
+              <colgroup>
+                <col style="width: 50%;" />
+                <col style="width: 17%;" />
+                <col style="width: 33%;" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td rowspan="2"></td>
+                  <td class="pr-sub-label">手機</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="pr-sub-label">市內電話</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <th class="pr-th">參加人數</th>
+          <td>
+            <table class="pr-inner">
+              <colgroup>
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+                <col style="width: 25%;" />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td><div class="pr-count-cell"><span>比丘</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>比丘尼</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>式叉摩那</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>沙彌</span><span>位</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="pr-count-cell"><span>沙彌尼</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>男居士</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>女居士</span><span>位</span></div></td>
+                  <td class="pr-total-td"><div class="pr-count-cell"><span><strong>合計</strong></span><span>位</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <th class="pr-th">車輛</th>
+          <td>
+            <div class="pr-vehicles">
+              <span>轎車<span class="pr-blank-line"></span>輛</span>
+              <span>箱型車<span class="pr-blank-line"></span>輛</span>
+              <span>遊覽車<span class="pr-blank-line"></span>輛</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th class="pr-th">備註</th>
+          <td class="pr-remarks-box"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="pr-footer">
+      <div>
+        敬請於元月三十一日前回覆，以俾安排籌備工作。<br />
+        若不便線上回覆，敬請寄回本函，或來電 049-2931907 告知。
+      </div>
+      <div class="pr-code">
+        精舍編號<span class="pr-code-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 1. 背景圖片備援載入（含已完成但失敗的檢查，避免快取 404 時卡住）
+    const gateImg = document.getElementById("gateImage");
+    const missingBanner = document.getElementById("missingBanner");
+    const fallbackSrcs = ["gate-watercolor.png", "gate-watercolor.jpg", "gate.jpg"];
+    let fallbackIdx = 0;
+
+    function tryNextImage() {
+      if (gateImg.src.startsWith("data:")) return;
+      fallbackIdx += 1;
+      if (fallbackIdx < fallbackSrcs.length) {
+        gateImg.src = fallbackSrcs[fallbackIdx];
+      } else {
+        gateImg.classList.add("is-missing");
+        missingBanner.classList.add("show");
+      }
+    }
+
+    gateImg.addEventListener("error", tryNextImage);
+    gateImg.addEventListener("load", () => {
+      gateImg.classList.remove("is-missing");
+      missingBanner.classList.remove("show");
+    });
+
+    if (gateImg.complete && gateImg.naturalWidth === 0) {
+      tryNextImage();
+    }
+
+    // 2. 右下角透明度與濾鏡控制面板
+    const rootStyle = document.documentElement.style;
+    const bgToolToggle = document.getElementById("bgToolToggle");
+    const bgToolPanel = document.getElementById("bgToolPanel");
+    bgToolToggle.addEventListener("click", () => {
+      const open = bgToolPanel.classList.toggle("open");
+      bgToolToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    const bgOpacityRange = document.getElementById("bgOpacityRange");
+    const bgOpacityVal = document.getElementById("bgOpacityVal");
+    bgOpacityRange.addEventListener("input", () => {
+      const v = bgOpacityRange.value;
+      rootStyle.setProperty("--bg-opacity", (v / 100).toFixed(2));
+      bgOpacityVal.textContent = `${v}%`;
+    });
+
+    const cardAlphaRange = document.getElementById("cardAlphaRange");
+    const cardAlphaVal = document.getElementById("cardAlphaVal");
+    cardAlphaRange.addEventListener("input", () => {
+      const v = Number(cardAlphaRange.value);
+      rootStyle.setProperty("--card-alpha", (v / 100).toFixed(2));
+      cardAlphaVal.textContent = `${v}%`;
+    });
+
+    document.querySelectorAll(".theme-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.body.dataset.theme = btn.dataset.setTheme;
+        document.querySelectorAll(".theme-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("bgUpload").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        gateImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 3. 導覽列捲動樣式
+    const topNav = document.getElementById("topNav");
+    const updateNav = () => topNav.classList.toggle("scrolled", window.scrollY > 60);
+    window.addEventListener("scroll", updateNav, { passive: true });
+    updateNav();
+
+    // 4. 捲動淡入效果
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add("visible"));
+    }
+
+    // 5. 典禮倒數計時（2027-03-28 08:00 台灣時間）
+    const targetTime = new Date("2027-03-28T08:00:00+08:00").getTime();
+    const countdownBar = document.getElementById("countdownBar");
+    const cdDays = document.getElementById("cdDays");
+    const cdHours = document.getElementById("cdHours");
+    const cdMins = document.getElementById("cdMins");
+    const cdSecs = document.getElementById("cdSecs");
+
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        countdownBar.innerHTML = `<span class="countdown-title" style="color:#8f2d27;font-weight:700;">典禮吉辰已屆・感恩諸山長老與十方大德蒞臨護持</span>`;
+        return;
+      }
+      cdDays.textContent = Math.floor(diff / 86400000);
+      cdHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      cdMins.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      cdSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 6. 列印空白紙本回函
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
