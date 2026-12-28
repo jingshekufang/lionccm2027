@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f2e7" />
   <title>埔里 正覺精舍｜新舊任住持交接陞座典禮</title>
   <meta name="description" content="埔里正覺精舍謹定於公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時，隆重舉行新舊任住持交接陞座典禮，敬請諸山長老、法師大德、護法檀信親臨觀禮。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="埔里 正覺精舍｜新舊任住持交接陞座典禮" />
+  <meta property="og:description" content="公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時舉行，敬請諸山長老、法師大德、護法檀信親臨觀禮，並於元月三十一日前線上回覆。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
@@ -13,100 +17,126 @@
     :root {
       --paper-base: #f7f2e7;
       --ink-dark: #241810;
-      --ink-body: #36261b;
-      --ink-muted: #655244;
+      --ink-body: #342419;
+      --ink-muted: #584537;
       --gold: #a97f36;
       --gold-soft: rgba(169, 127, 54, 0.16);
       --vermilion: #8f2d27;
       --vermilion-hover: #73211c;
-      --border-soft: rgba(128, 95, 48, 0.28);
-      --shadow-card: 0 10px 30px rgba(48, 34, 18, 0.08);
+      --border-soft: rgba(128, 95, 48, 0.30);
+      --shadow-card: 0 12px 34px rgba(48, 34, 18, 0.11);
       --radius-lg: 18px;
       --radius-md: 12px;
 
-      /* 高透明度設定（可透過右下角滑桿即時調整） */
-      --bg-opacity: 0.86;
-      --card-alpha: 0.54;
-      --card-blur: 3px;
-      --input-alpha: 0.68;
+      /* 背景水墨山門微調參數（可視喜好直接調整這裡） */
+      --bg-opacity-hero: 0.72;
+      --bg-blur-hero: 2px;
+      --bg-sat-hero: 0.84;
 
-      --gate-filter: brightness(1.01) contrast(1.02) saturate(1.02);
-      --gate-tint: linear-gradient(180deg, rgba(250, 245, 236, 0.06) 0%, rgba(250, 245, 236, 0.12) 100%);
-    }
+      --bg-opacity-read: 0.46;
+      --bg-blur-read: 4.5px;
+      --bg-sat-read: 0.70;
 
-    body[data-theme="ink"] {
-      --gate-filter: brightness(1.01) contrast(1.02) saturate(1.02);
-      --gate-tint: linear-gradient(180deg, rgba(250, 245, 236, 0.06) 0%, rgba(250, 245, 236, 0.12) 100%);
-    }
-    body[data-theme="mist"] {
-      --gate-filter: brightness(1.06) contrast(0.94) saturate(0.86);
-      --gate-tint: linear-gradient(180deg, rgba(252, 248, 240, 0.18) 0%, rgba(250, 244, 232, 0.28) 100%);
-    }
-    body[data-theme="warm"] {
-      --gate-filter: brightness(0.99) contrast(1.04) saturate(1.06) sepia(0.10);
-      --gate-tint: radial-gradient(ellipse at 54% 38%, rgba(255, 232, 182, 0.14) 0%, rgba(242, 228, 202, 0.20) 100%);
-    }
-    body[data-theme="vivid"] {
-      --gate-filter: brightness(0.98) contrast(1.06) saturate(1.08);
-      --gate-tint: none;
+      /* 宣紙卡片與輸入框透明度 */
+      --card-alpha: 0.86;
+      --card-blur: 10px;
+      --input-alpha: 0.95;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    /* 全站字級放大（桌機 18px 基準，閱讀更舒適、iPhone 輸入框不自動縮放） */
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       color: var(--ink-body);
       background: var(--paper-base);
       font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-      line-height: 1.85;
+      line-height: 1.86;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
     }
 
     #printReplySheet { display: none; }
 
     /* =====================================================
-       固定背景：水墨山門
+       固定背景：水墨山門（改用正整數 z-index 確保所有環境正常顯示）
        ===================================================== */
     .gate-backdrop {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      z-index: -3;
+      height: 100vh;
+      height: 100lvh;
+      z-index: 0;
       overflow: hidden;
       background: var(--paper-base);
       pointer-events: none;
     }
 
     .gate-backdrop img {
-      width: 100%;
-      height: 100%;
+      /* 四周外擴 18px，確保 blur() 時螢幕邊緣不會產生白暈或切邊 */
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
       object-fit: cover;
-      object-position: 50% 42%;
-      opacity: var(--bg-opacity);
-      filter: var(--gate-filter);
-      transition: filter 0.45s ease, opacity 0.25s ease;
+      object-position: 55% 52%;
+      opacity: var(--bg-opacity-hero);
+      filter: blur(var(--bg-blur-hero)) brightness(1.02) contrast(0.96) saturate(var(--bg-sat-hero));
+      transition: opacity 0.55s ease, filter 0.55s ease;
     }
 
-    .gate-backdrop img.is-missing { opacity: 0; }
+    body.is-reading .gate-backdrop img {
+      opacity: var(--bg-opacity-read);
+      filter: blur(var(--bg-blur-read)) brightness(1.03) contrast(0.94) saturate(var(--bg-sat-read));
+    }
+
+    .gate-backdrop img.is-missing { opacity: 0 !important; }
 
     .gate-tint {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      z-index: -2;
+      height: 100vh;
+      height: 100lvh;
+      z-index: 1;
       pointer-events: none;
-      background: var(--gate-tint);
-      transition: background 0.45s ease;
+      background:
+        radial-gradient(ellipse 85% 75% at 55% 50%, rgba(247, 242, 231, 0.04) 0%, rgba(247, 242, 231, 0.34) 100%),
+        linear-gradient(180deg, rgba(247, 242, 231, 0.30) 0%, rgba(247, 242, 231, 0.14) 22%, rgba(247, 242, 231, 0.24) 78%, rgba(247, 242, 231, 0.44) 100%);
+    }
+
+    /* 閱讀區額外宣紙霧面層（以 opacity 淡入，瀏覽器動畫最平順） */
+    .gate-tint::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(247, 242, 231, 0.36);
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    body.is-reading .gate-tint::after {
+      opacity: 1;
     }
 
     /* =====================================================
-       頂部導覽列（精簡透明，滑動不壓出厚重橫條）
+       頂部導覽列（預設宣紙霧面濃度，比例精鍊）
        ===================================================== */
     .top-nav {
       position: fixed;
@@ -117,17 +147,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.65rem clamp(1rem, 4vw, 2.5rem);
-      background: rgba(251, 247, 239, 0.28);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      border-bottom: 1px solid rgba(169, 127, 54, 0.12);
-      transition: background 0.25s ease, border-color 0.25s ease;
+      gap: 0.75rem;
+      padding: 0.58rem clamp(1rem, 4vw, 2.5rem);
+      background: rgba(252, 248, 240, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(169, 127, 54, 0.28);
+      box-shadow: 0 2px 12px rgba(48, 34, 18, 0.05);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .top-nav.scrolled {
-      background: rgba(252, 248, 240, 0.62);
-      border-bottom-color: var(--border-soft);
+      background: rgba(252, 248, 240, 0.96);
+      border-bottom-color: rgba(169, 127, 54, 0.42);
+      box-shadow: 0 4px 18px rgba(48, 34, 18, 0.09);
     }
 
     .brand {
@@ -137,34 +170,45 @@
       text-decoration: none;
       color: var(--ink-dark);
       font-weight: 700;
-      letter-spacing: 0.18em;
-      font-size: 1rem;
+      letter-spacing: 0.16em;
+      font-size: 1.08rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-seal {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.75rem;
-      height: 1.75rem;
+      width: 1.85rem;
+      height: 1.85rem;
       border-radius: 4px;
       background: var(--vermilion);
       color: #fff8ed;
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       letter-spacing: 0;
     }
 
-    .nav-links { display: flex; gap: 0.4rem; align-items: center; }
+    .nav-links {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
 
     .nav-links a {
       text-decoration: none;
       color: var(--ink-dark);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.34rem 0.84rem;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 0.42rem 0.95rem;
       border-radius: 999px;
       letter-spacing: 0.08em;
+      white-space: nowrap;
+      touch-action: manipulation;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -178,47 +222,54 @@
     .nav-links a.nav-cta:hover { background: var(--vermilion-hover); color: #fff; }
 
     /* =====================================================
-       Hero 主視覺（緊湊順接下方敬邀函，不留大片斷層）
+       Hero 主視覺（卡片置中，溫潤宣紙霧面）
        ===================================================== */
     .hero {
       position: relative;
-      min-height: 82svh;
+      z-index: 2;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 4.8rem 1rem 1.8rem;
+      padding: 5rem 1rem 2.2rem;
     }
 
     .hero-card {
       width: 100%;
-      max-width: 780px;
-      padding: clamp(1.25rem, 3vw, 2rem) clamp(1.1rem, 3.8vw, 2.5rem);
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 3.8vw, 2.3rem) clamp(1.25rem, 4vw, 2.9rem) clamp(1.6rem, 4vw, 2.4rem);
       border-radius: 20px;
-      background: rgba(255, 252, 245, calc(var(--card-alpha) * 0.92));
+      background: rgba(255, 252, 245, var(--card-alpha));
       backdrop-filter: blur(var(--card-blur));
       -webkit-backdrop-filter: blur(var(--card-blur));
-      border: 1px solid rgba(169, 127, 54, 0.38);
+      border: 1px solid rgba(169, 127, 54, 0.46);
       box-shadow: var(--shadow-card);
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.65rem;
-      font-size: clamp(0.82rem, 1.8vw, 0.94rem);
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 0.28em;
       color: var(--vermilion);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.48rem;
+    }
+
+    .hero-eyebrow span {
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
     }
 
     .hero-eyebrow::before,
     .hero-eyebrow::after {
       content: "";
       display: inline-block;
-      width: 24px;
+      width: 26px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--vermilion));
     }
@@ -229,18 +280,23 @@
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.8rem, 4.8vw, 2.95rem);
+      font-size: clamp(1.88rem, 4.4vw, 2.9rem);
       font-weight: 900;
-      line-height: 1.28;
-      letter-spacing: 0.16em;
+      line-height: 1.24;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
       color: var(--ink-dark);
-      text-shadow: 0 1px 10px rgba(255, 252, 245, 0.9);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.65);
     }
 
+    /* 手機版斷行保護，確保標題不拆在「陞／座」之間 */
+    .nowrap-chunk { display: inline-block; }
+
     .hero-subtitle {
-      margin: 0.55rem auto 0;
-      font-size: clamp(0.92rem, 2vw, 1.08rem);
-      letter-spacing: 0.14em;
+      margin: 0.52rem auto 0;
+      font-size: clamp(1.02rem, 2.1vw, 1.2rem);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
       color: var(--ink-body);
       font-weight: 500;
     }
@@ -249,49 +305,54 @@
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.2rem 0.9rem;
-      margin: 1rem auto 0.55rem;
-      padding: 0.44rem 1.2rem;
-      border: 1px solid rgba(143, 45, 39, 0.34);
+      gap: 0.15rem 0.9rem;
+      margin: 1rem auto 0.5rem;
+      padding: 0.42rem 1.3rem;
+      border: 1px solid rgba(143, 45, 39, 0.36);
       border-radius: 999px;
-      background: rgba(255, 252, 245, 0.62);
+      background: rgba(255, 253, 248, 0.90);
       color: var(--ink-dark);
-      font-size: clamp(0.84rem, 1.85vw, 0.95rem);
+      font-size: clamp(0.95rem, 1.9vw, 1.08rem);
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
-    /* 精簡成單行小字的倒數 */
     .hero-countdown {
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.98rem;
+      color: var(--ink-body);
+      letter-spacing: 0.06em;
       margin-bottom: 1.15rem;
     }
+
+    .cd-unit { white-space: nowrap; }
 
     .hero-countdown strong {
       color: var(--vermilion);
       font-weight: 700;
-      margin: 0 0.12em;
+      margin: 0 0.1em;
+      font-variant-numeric: tabular-nums;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.82rem; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.7rem 1.65rem;
+      padding: 0.7rem 1.7rem;
       border-radius: 999px;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.3;
       letter-spacing: 0.1em;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
+      touch-action: manipulation;
+      user-select: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
@@ -311,42 +372,28 @@
     }
 
     .btn-outline-dark {
-      background: rgba(255, 252, 246, 0.62);
+      background: rgba(255, 253, 248, 0.92);
       color: var(--ink-dark);
-      border-color: rgba(128, 95, 48, 0.46);
+      border-color: rgba(128, 95, 48, 0.50);
     }
 
-    .btn-outline-dark:hover {
-      background: rgba(255, 250, 240, 0.92);
-      border-color: var(--gold);
-    }
-
-    .missing-banner {
-      display: none;
-      margin-top: 0.75rem;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.78rem;
-      color: var(--vermilion);
-    }
-
-    .missing-banner.show { display: block; }
+    .btn-outline-dark:hover { background: #fffbf2; border-color: var(--gold); }
 
     /* =====================================================
-       主內容區（緊湊流暢，直接顯露敬邀函與回函）
+       主內容區
        ===================================================== */
     .content-stage {
       position: relative;
+      z-index: 2;
       padding: 0.6rem 1rem 3.2rem;
       background: transparent;
     }
-
-    .container { width: 100%; max-width: 920px; margin: 0 auto; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; }
 
     .glass-surface {
       background: rgba(255, 252, 245, var(--card-alpha));
       backdrop-filter: blur(var(--card-blur));
       -webkit-backdrop-filter: blur(var(--card-blur));
-      transition: background 0.25s ease;
     }
 
     .lotus-divider {
@@ -354,30 +401,19 @@
       align-items: center;
       justify-content: center;
       gap: 0.9rem;
-      margin: 1.5rem auto;
-      max-width: 380px;
+      margin: 1.6rem auto;
+      max-width: 400px;
       color: var(--gold);
     }
 
     .lotus-divider::before,
-    .lotus-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-
-    .lotus-divider::after {
-      background: linear-gradient(270deg, transparent, var(--gold));
-    }
+    .lotus-divider::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .lotus-divider::after { background: linear-gradient(270deg, transparent, var(--gold)); }
 
     /* =====================================================
-       敬邀函卡片
+       敬邀函卡片（內文區塊光學居中）
        ===================================================== */
-    .section-block {
-      margin-bottom: 1.8rem;
-      scroll-margin-top: 4.5rem;
-    }
+    .section-block { margin-bottom: 1.9rem; scroll-margin-top: 4.8rem; }
 
     .invitation-outer {
       position: relative;
@@ -389,7 +425,7 @@
 
     .invitation-inner {
       position: relative;
-      padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.1rem, 4.5vw, 3.2rem);
+      padding: clamp(1.7rem, 4vw, 2.9rem) clamp(1.1rem, 4.5vw, 3.2rem);
       border: 1px solid rgba(169, 127, 54, 0.78);
       border-radius: 10px;
       background: transparent;
@@ -403,28 +439,29 @@
 
     .inv-title {
       text-align: center;
-      font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+      font-size: clamp(2.15rem, 4.4vw, 2.9rem);
       font-weight: 900;
       color: var(--vermilion);
       letter-spacing: 0.7em;
       padding-left: 0.7em;
-      margin: 0 0 1.4rem;
-      text-shadow: 0 1px 10px rgba(255, 252, 245, 0.9);
+      margin: 0 0 1.45rem;
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.65);
     }
 
     .inv-body {
-      max-width: 680px;
+      width: fit-content;
+      max-width: 100%;
       margin: 0 auto;
-      font-size: clamp(1rem, 2.15vw, 1.15rem);
+      font-size: clamp(1.12rem, 2.3vw, 1.38rem);
       font-weight: 500;
       line-height: 2.08;
       color: var(--ink-dark);
       letter-spacing: 0.06em;
-      text-shadow: 0 1px 8px rgba(255, 252, 245, 0.88);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.65);
     }
 
-    .inv-body p { margin: 0 0 0.35rem; }
-    .inv-body .inv-break { height: 0.9rem; }
+    .inv-body p { margin: 0 0 0.38rem; }
+    .inv-body .inv-break { height: 1rem; }
     .inv-highlight { color: var(--vermilion); font-weight: 700; }
 
     .stacked-chars {
@@ -440,37 +477,37 @@
       transform: translateY(-0.08em);
     }
 
-    .inv-prayer { margin-top: 0.3rem !important; font-weight: 700; color: #542814; letter-spacing: 0.12em; }
+    .inv-prayer { margin-top: 0.35rem !important; font-weight: 700; color: #542814; letter-spacing: 0.12em; }
 
     .inv-signature-row {
-      max-width: 680px;
-      margin: 1.6rem auto 0;
+      max-width: 640px;
+      margin: 1.7rem auto 0;
       display: flex;
       justify-content: flex-end;
       align-items: center;
       gap: 1rem;
-      font-size: clamp(1.08rem, 2.3vw, 1.24rem);
+      font-size: clamp(1.2rem, 2.4vw, 1.44rem);
       font-weight: 700;
       color: var(--vermilion);
       letter-spacing: 0.14em;
-      text-shadow: 0 1px 8px rgba(255, 252, 245, 0.88);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.65);
     }
 
-    .seal-stamp { width: 52px; height: 52px; flex-shrink: 0; opacity: 0.92; transform: rotate(-2deg); }
+    .seal-stamp { width: 58px; height: 58px; flex-shrink: 0; opacity: 0.92; transform: rotate(-2deg); }
 
     .inv-notes {
-      max-width: 680px;
-      margin: 1.6rem auto 0;
-      padding-top: 1.1rem;
-      border-top: 1px solid rgba(169, 127, 54, 0.55);
-      font-size: clamp(0.94rem, 1.95vw, 1.03rem);
+      max-width: 640px;
+      margin: 1.65rem auto 0;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(169, 127, 54, 0.58);
+      font-size: clamp(1.04rem, 2vw, 1.18rem);
       font-weight: 500;
       line-height: 1.9;
       color: var(--ink-dark);
-      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.6);
     }
 
-    .inv-notes p { margin: 0.25rem 0; }
+    .inv-notes p { margin: 0.28rem 0; }
     .inv-notes strong { color: var(--vermilion); font-weight: 700; }
 
     .tel-link {
@@ -487,151 +524,267 @@
        線上回函表單區
        ===================================================== */
     .rsvp-card {
-      border: 1px solid rgba(169, 127, 54, 0.45);
+      border: 1px solid rgba(169, 127, 54, 0.46);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: clamp(1.4rem, 4vw, 2.4rem);
+      padding: clamp(1.4rem, 3.6vw, 2.3rem);
     }
 
-    .rsvp-header { text-align: center; margin-bottom: 1.4rem; text-shadow: 0 1px 8px rgba(255, 252, 245, 0.85); }
-    .rsvp-header .kicker { font-family: "Noto Sans TC", sans-serif; font-size: 0.84rem; letter-spacing: 0.25em; color: var(--vermilion); font-weight: 700; margin-bottom: 0.3rem; }
-    .rsvp-header h2 { margin: 0; font-size: clamp(1.6rem, 3.6vw, 2.15rem); font-weight: 900; letter-spacing: 0.32em; padding-left: 0.32em; color: var(--ink-dark); }
-    .rsvp-header p { margin: 0.65rem auto 0; max-width: 600px; font-family: "Noto Sans TC", sans-serif; font-size: 0.9rem; color: var(--ink-body); line-height: 1.72; }
+    .rsvp-header { text-align: center; margin-bottom: 1.3rem; }
+    .rsvp-header .kicker {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: var(--vermilion);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .rsvp-header h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.8vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.6);
+    }
+    .rsvp-header p {
+      margin: 0.68rem auto 0;
+      max-width: 720px;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.03rem;
+      color: var(--ink-body);
+      line-height: 1.76;
+    }
 
     .form-notice {
       display: flex;
       align-items: flex-start;
       gap: 0.6rem;
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1.05rem;
       border-radius: var(--radius-md);
-      background: rgba(169, 127, 54, 0.12);
-      border: 1px solid rgba(169, 127, 54, 0.35);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.88rem;
+      background: rgba(255, 252, 242, 0.80);
+      border: 1px solid rgba(169, 127, 54, 0.42);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1rem;
       color: var(--ink-dark);
+      line-height: 1.65;
       margin-bottom: 1.35rem;
     }
 
-    .form-notice-icon { color: var(--vermilion); font-size: 1.05rem; line-height: 1.4; flex-shrink: 0; }
+    .form-notice-icon { color: var(--vermilion); font-size: 1.15rem; line-height: 1.45; flex-shrink: 0; }
 
     .form-section-title {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.4rem 0.6rem;
-      font-size: 1.04rem;
+      gap: 0.35rem 0.75rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--ink-dark);
-      letter-spacing: 0.14em;
-      margin: 1.4rem 0 0.85rem;
-      padding-bottom: 0.35rem;
+      letter-spacing: 0.12em;
+      margin: 1.5rem 0 0.9rem;
+      padding-bottom: 0.38rem;
       border-bottom: 1px solid var(--border-soft);
-      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+      text-shadow: 0 1px 4px rgba(255, 252, 245, 0.6);
     }
 
-    .form-section-title::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: var(--vermilion); }
-    .section-hint { font-family: "Noto Sans TC", sans-serif; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .form-section-title::before { content: ""; display: inline-block; width: 4px; height: 0.95em; border-radius: 2px; background: var(--vermilion); transform: translateY(0.1em); }
+    .section-hint { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 0.92rem; font-weight: 400; letter-spacing: 0.03em; color: var(--ink-muted); }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem 1.2rem; }
-    .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field.span-2 { grid-column: span 2; }
-    .field label { font-family: "Noto Sans TC", sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--ink-dark); letter-spacing: 0.06em; text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85); }
-    .field-subhint { font-family: "Noto Sans TC", sans-serif; font-size: 0.74rem; color: var(--ink-muted); margin-top: -0.15rem; }
+    /* 參加單位與聯絡資訊：兩行且標籤維持單行對齊 */
+    .contact-row-1 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 0.95rem 1.15rem;
+      margin-bottom: 1rem;
+      align-items: start;
+    }
+
+    .contact-row-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1.15fr 0.95fr;
+      gap: 0.95rem 1.15rem;
+      align-items: start;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.34rem; min-width: 0; }
+    .field label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .field-subhint { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.4; }
     .req { color: var(--vermilion); margin-left: 0.2rem; }
-    .opt { color: var(--ink-muted); font-size: 0.76rem; font-weight: 400; margin-left: 0.3rem; }
+    .opt { color: var(--ink-muted); font-size: 0.84rem; font-weight: 400; margin-left: 0.22rem; }
 
     input[type="text"],
-    input[type="tel"],
-    textarea {
+    input[type="tel"] {
       width: 100%;
-      padding: 0.7rem 0.9rem;
+      padding: 0.7rem 0.92rem;
       border-radius: 10px;
-      border: 1px solid rgba(128, 95, 48, 0.36);
-      background: rgba(255, 253, 249, var(--input-alpha));
+      border: 1px solid rgba(128, 95, 48, 0.40);
+      background: rgba(255, 254, 251, var(--input-alpha));
       color: var(--ink-dark);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.96rem;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.05rem;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     input[type="text"]:focus,
-    input[type="tel"]:focus,
-    textarea:focus {
+    input[type="tel"]:focus {
       outline: none;
-      background: rgba(255, 254, 251, 0.94);
+      background: #ffffff;
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.18);
     }
 
-    textarea { min-height: 84px; resize: vertical; }
-
-    .count-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-    .count-grid.vehicles { grid-template-columns: repeat(3, 1fr); }
-
-    .counter-box {
-      padding: 0.7rem 0.68rem;
-      border: 1px solid rgba(128, 95, 48, 0.30);
-      border-radius: 12px;
-      background: rgba(255, 253, 249, var(--input-alpha));
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      transition: border-color 0.2s ease, background 0.2s ease;
+    input.is-invalid {
+      border-color: var(--vermilion) !important;
+      background: #fffafa !important;
+      box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.16) !important;
     }
 
-    .counter-box:focus-within {
-      border-color: var(--gold);
-      background: rgba(255, 254, 251, 0.90);
-      box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.14);
+    /* 參加人數與車輛：全部嚴格等寬 3 欄 */
+    .inline-count-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem 0.9rem;
     }
 
-    .counter-box.total-box {
-      background: rgba(143, 45, 39, 0.10);
-      border-color: rgba(143, 45, 39, 0.38);
-      justify-content: space-between;
+    .inline-count-grid.attendees.is-invalid-group {
+      padding: 0.5rem;
+      margin: -0.5rem;
+      border-radius: 14px;
+      box-shadow: 0 0 0 2px rgba(143, 45, 39, 0.55);
+      background: rgba(247, 230, 228, 0.26);
     }
 
-    .counter-label { display: flex; align-items: center; justify-content: space-between; font-family: "Noto Sans TC", sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--ink-dark); }
-    .counter-note { font-family: "Noto Sans TC", sans-serif; font-size: 0.68rem; line-height: 1.3; color: var(--ink-muted); margin-top: -0.15rem; }
-    .counter-unit { font-size: 0.76rem; font-weight: 400; color: var(--ink-muted); }
-
-    .stepper {
+    .siksamana-note-card {
+      grid-column: 3;
+      grid-row: 2;
       display: flex;
       align-items: center;
-      border: 1px solid rgba(128, 95, 48, 0.30);
+      gap: 0.35rem;
+      padding: 0.45rem 0.76rem;
+      border-radius: 10px;
+      border: 1px dashed rgba(169, 127, 54, 0.50);
+      background: rgba(255, 252, 242, 0.74);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+
+    .note-arrow {
+      color: var(--vermilion);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .inline-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      min-width: 0;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid rgba(128, 95, 48, 0.36);
+      border-radius: 12px;
+      background: rgba(255, 254, 251, var(--input-alpha));
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .inline-counter:focus-within {
+      border-color: var(--gold);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.15);
+    }
+
+    .inline-counter.total-row {
+      background: rgba(246, 232, 229, 0.94);
+      border-color: rgba(143, 45, 39, 0.44);
+    }
+
+    .total-sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 0.3rem;
+    }
+
+    .ic-name {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    label.ic-name { cursor: pointer; }
+
+    .ic-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-shrink: 0;
+    }
+
+    .ic-unit {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      width: 114px;
+      border: 1px solid rgba(128, 95, 48, 0.36);
       border-radius: 8px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.78);
+      background: #ffffff;
     }
 
     .stepper button {
-      width: 32px;
-      height: 34px;
+      width: 34px;
+      height: 40px;
       border: none;
-      background: rgba(169, 127, 54, 0.11);
+      background: rgba(169, 127, 54, 0.14);
       color: var(--ink-dark);
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-size: 1.2rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      user-select: none;
       transition: background 0.15s ease;
     }
 
-    .stepper button:hover { background: rgba(169, 127, 54, 0.25); }
+    .stepper button:hover { background: rgba(169, 127, 54, 0.28); }
 
     .stepper input {
       width: 100%;
       min-width: 0;
       border: none;
       text-align: center;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: var(--ink-dark);
-      padding: 0.3rem 0.15rem;
+      padding: 0.2rem 0.1rem;
       background: transparent;
+      appearance: textfield;
       -moz-appearance: textfield;
     }
 
@@ -639,128 +792,115 @@
     .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .stepper input:focus { outline: none; }
 
-    .total-display { display: flex; align-items: baseline; justify-content: center; gap: 0.28rem; height: 34px; line-height: 34px; }
-    .total-display strong { font-size: 1.56rem; font-weight: 900; color: var(--vermilion); }
-    .total-display span { font-family: "Noto Sans TC", sans-serif; font-size: 0.84rem; color: var(--ink-muted); }
+    .total-num {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--vermilion);
+      min-width: 2.2ch;
+      text-align: right;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 備註：標籤與輸入框同一行 */
+    .inline-remark-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+      padding: 0.64rem 0.88rem;
+      border: 1px solid rgba(128, 95, 48, 0.36);
+      border-radius: 12px;
+      background: rgba(255, 254, 251, var(--input-alpha));
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .inline-remark-row:focus-within {
+      border-color: var(--gold);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.15);
+    }
+
+    .inline-remark-row label {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .inline-remark-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.25rem;
+      font-size: 1.05rem;
+      box-shadow: none !important;
+    }
+
+    .inline-remark-row input[type="text"]:focus {
+      outline: none;
+      background: transparent;
+    }
 
     .form-error {
       display: none;
-      margin-top: 1rem;
-      padding: 0.7rem 1rem;
+      margin-top: 1.05rem;
+      padding: 0.78rem 1.05rem;
       border-radius: 10px;
-      background: rgba(143, 45, 39, 0.12);
-      border: 1px solid rgba(143, 45, 39, 0.38);
+      background: rgba(247, 230, 228, 0.94);
+      border: 1px solid rgba(143, 45, 39, 0.42);
       color: var(--vermilion);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.88rem;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
     }
 
     .form-error.show { display: block; }
-    .form-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.6rem; }
+    .form-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 1.65rem; }
 
     .rsvp-footer-note {
-      margin-top: 1.25rem;
+      margin-top: 1.3rem;
       text-align: center;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.84rem;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.96rem;
       color: var(--ink-body);
-      line-height: 1.75;
-      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+      line-height: 1.8;
     }
 
     .site-footer {
       position: relative;
-      padding: 1.8rem 1.25rem 2.6rem;
+      z-index: 2;
+      padding: 1.9rem 1.25rem 2.4rem;
       text-align: center;
-      background: rgba(250, 245, 234, 0.56);
+      background: rgba(250, 245, 234, var(--card-alpha));
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
       color: var(--ink-body);
-      border-top: 1px solid rgba(169, 127, 54, 0.32);
+      border-top: 1px solid rgba(169, 127, 54, 0.36);
     }
 
-    .footer-couplet { font-size: clamp(0.92rem, 2.1vw, 1.08rem); font-weight: 700; letter-spacing: 0.26em; color: var(--vermilion); margin: 0 0 0.65rem; }
-    .footer-meta { font-family: "Noto Sans TC", sans-serif; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.85; }
+    .footer-couplet {
+      font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: var(--vermilion);
+      margin: 0 0 0.7rem;
+    }
+    .footer-meta { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; font-size: 0.96rem; color: var(--ink-muted); line-height: 1.88; }
     .footer-meta a { color: var(--vermilion); font-weight: 600; text-decoration: none; }
-
-    /* 右下角調整工具 */
-    .bg-tool-toggle {
-      position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 60;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.52rem 0.92rem;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 45, 39, 0.42);
-      background: rgba(253, 249, 241, 0.88);
-      color: var(--ink-dark);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(42, 28, 16, 0.14);
-    }
-
-    .bg-tool-panel {
-      position: fixed;
-      right: 1rem;
-      bottom: 3.7rem;
-      z-index: 60;
-      width: 276px;
-      padding: 0.95rem 1.05rem;
-      border-radius: 14px;
-      background: rgba(253, 249, 242, 0.97);
-      border: 1px solid rgba(169, 127, 54, 0.5);
-      box-shadow: 0 14px 36px rgba(38, 24, 12, 0.2);
-      font-family: "Noto Sans TC", sans-serif;
-      color: var(--ink-dark);
-      display: none;
-    }
-
-    .bg-tool-panel.open { display: block; }
-    .bg-tool-panel h4 { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--vermilion); letter-spacing: 0.08em; }
-    .slider-group { margin-bottom: 0.68rem; }
-    .slider-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-body); margin-bottom: 0.2rem; }
-    .slider-group input[type="range"] { width: 100%; accent-color: var(--vermilion); cursor: pointer; }
-    .theme-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin: 0.6rem 0 0.75rem; }
-
-    .theme-pill {
-      padding: 0.38rem 0.35rem;
-      border-radius: 8px;
-      border: 1px solid rgba(128, 95, 48, 0.34);
-      background: #fffdf8;
-      color: var(--ink-body);
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .theme-pill.active { background: var(--vermilion); color: #fff8ed; border-color: var(--vermilion); }
-
-    .upload-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.48rem 0.7rem;
-      border-radius: 8px;
-      border: 1px dashed var(--gold);
-      background: rgba(169, 127, 54, 0.09);
-      color: var(--ink-dark);
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .upload-label input { display: none; }
 
     /* 送出完成 Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(34, 22, 12, 0.56);
+      background: rgba(34, 22, 12, 0.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -771,61 +911,113 @@
 
     .modal-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 1.7rem 1.5rem;
+      padding: 1.8rem 1.55rem;
       border-radius: 16px;
       background: #fdf9f1;
       border: 2px solid var(--gold);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      font-family: "Noto Sans TC", sans-serif;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
 
-    .modal-box h3 { margin: 0 0 0.4rem; font-family: "Noto Serif TC", serif; font-size: 1.42rem; color: var(--vermilion); text-align: center; letter-spacing: 0.14em; }
-    .modal-sub { text-align: center; font-size: 0.9rem; color: var(--ink-body); margin: 0 0 1.1rem; }
+    .modal-box h3 {
+      margin: 0 0 0.45rem;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.56rem;
+      color: var(--vermilion);
+      text-align: center;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+    }
+    .modal-sub { text-align: center; font-size: 1rem; color: var(--ink-body); margin: 0 0 1.15rem; }
 
     .summary-pre {
       background: #fff;
       border: 1px solid rgba(128, 95, 48, 0.28);
       border-radius: 10px;
-      padding: 0.95rem 1.05rem;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.72;
+      padding: 1.05rem 1.15rem;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 1rem;
+      line-height: 1.78;
       color: var(--ink-dark);
       white-space: pre-wrap;
-      margin: 0 0 1rem;
+      margin: 0 0 1.05rem;
     }
 
-    .modal-hint { padding: 0.7rem 0.9rem; border-radius: 8px; background: rgba(169, 127, 54, 0.12); font-size: 0.82rem; color: var(--ink-body); line-height: 1.62; margin-bottom: 1.15rem; }
-    .modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+    .modal-hint { padding: 0.78rem 0.95rem; border-radius: 8px; background: rgba(169, 127, 54, 0.12); font-size: 0.94rem; color: var(--ink-body); line-height: 1.68; margin-bottom: 1.2rem; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 
-    @media (max-width: 820px) {
-      .count-grid { grid-template-columns: repeat(2, 1fr); }
-      .count-grid.vehicles { grid-template-columns: 1fr; }
+    /* =====================================================
+       RWD 響應式（平板兩兩成對、手機單欄）
+       ===================================================== */
+    @media (max-width: 960px) {
+      .inline-count-grid.attendees {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .att-siksamana,
+      .siksamana-note-card,
+      .inline-counter.total-row {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+      .siksamana-note-card {
+        margin-top: -0.4rem;
+        padding: 0.42rem 0.85rem;
+      }
+      .inline-counter.total-row {
+        padding: 0.62rem 1.05rem;
+      }
+      .inline-count-grid.vehicles {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 680px) {
-      .gate-backdrop img { object-position: 58% 40%; }
-      .top-nav { padding: 0.6rem 0.85rem; }
+    @media (max-width: 720px) {
+      html { font-size: 16.5px; }
+      .gate-backdrop img { object-position: 58% 50%; }
+      .top-nav { padding: 0.55rem 0.85rem; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .hero { min-height: 78svh; padding-bottom: 1.4rem; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.span-2 { grid-column: span 1; }
+      .hero { min-height: 92svh; padding: 4.8rem 0.75rem 2rem; }
+      .content-stage { padding: 0.5rem 0.7rem 2.8rem; }
+      .invitation-outer { padding: 8px; }
+      .invitation-inner { padding: 1.5rem 1rem; }
+      .contact-row-1,
+      .contact-row-2,
+      .inline-count-grid.attendees,
+      .inline-count-grid.vehicles { grid-template-columns: 1fr; }
+      .att-siksamana,
+      .siksamana-note-card,
+      .inline-counter.total-row {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .siksamana-note-card {
+        margin-top: -0.42rem;
+        padding: 0.4rem 0.75rem;
+      }
+      .inline-counter,
+      .inline-counter.total-row {
+        padding: 0.6rem 0.78rem;
+      }
+      .inline-remark-row { flex-direction: column; align-items: stretch; gap: 0.35rem; }
       .inv-signature-row { justify-content: center; }
-      .bg-tool-toggle { padding: 0.48rem 0.8rem; font-size: 0.74rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
 
     /* =====================================================
-       列印模式：單一扁平表格（精準對齊、安全白邊不切邊）
+       列印模式：強制直向 A4 單一扁平表格（標題精準置中、框線對齊不切邊）
        ===================================================== */
-    @page {
-      margin: 10mm;
-    }
+    @page { size: A4 portrait; margin: 10mm; }
 
     @media print {
       html, body {
+        font-size: 12pt !important;
         background: #fff !important;
         color: #000 !important;
         margin: 0 !important;
@@ -848,12 +1040,36 @@
         print-color-adjust: exact;
       }
 
-      .pr-header { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; margin-bottom: 4mm; gap: 4mm; }
-      .pr-title-area { flex: 1; text-align: center; }
-      .pr-event { font-size: 14pt; letter-spacing: 0.12em; margin-bottom: 1.5mm; }
-      .pr-heading { font-size: 26pt; font-weight: 900; letter-spacing: 0.55em; padding-left: 0.55em; line-height: 1.1; }
-      .pr-online-note { text-align: right; font-size: 9pt; line-height: 1.5; white-space: nowrap; padding-bottom: 0.8mm; }
-      .pr-online-note strong { font-size: 10.5pt; display: block; margin-bottom: 0.5mm; }
+      .pr-header {
+        display: grid;
+        grid-template-columns: 41mm 1fr 41mm;
+        align-items: end;
+        width: 100%;
+        margin-bottom: 4mm;
+      }
+      .pr-title-area { text-align: center; }
+      .pr-event {
+        font-size: 13pt;
+        letter-spacing: 0.08em;
+        padding-left: 0.08em;
+        margin-bottom: 1.5mm;
+        white-space: nowrap;
+      }
+      .pr-heading {
+        font-size: 26pt;
+        font-weight: 900;
+        letter-spacing: 0.55em;
+        padding-left: 0.55em;
+        line-height: 1.1;
+      }
+      .pr-online-note {
+        text-align: right;
+        font-size: 8.5pt;
+        line-height: 1.5;
+        white-space: nowrap;
+        padding-bottom: 0.8mm;
+      }
+      .pr-online-note strong { font-size: 10pt; display: block; margin-bottom: 0.5mm; }
 
       .pr-table-wrap { width: 100%; border: 1.8pt solid #000; box-sizing: border-box; }
       .pr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; }
@@ -885,12 +1101,12 @@
     }
   </style>
 </head>
-<body data-theme="ink">
+<body>
 
   <div id="webApp">
 
     <div class="gate-backdrop" aria-hidden="true">
-      <img id="gateImage" src="gate-watercolor.png" alt="埔里正覺精舍水墨山門" />
+      <img id="gateImage" src="gate.webp" alt="" decoding="async" fetchpriority="high" />
     </div>
     <div class="gate-tint" aria-hidden="true"></div>
 
@@ -908,22 +1124,23 @@
 
     <header class="hero" id="top">
       <div class="hero-card">
-        <div class="hero-eyebrow">埔里・正覺精舍</div>
-        <h1 class="hero-title">新舊任住持交接陞座典禮</h1>
+        <div class="hero-eyebrow"><span>埔里・正覺精舍</span></div>
+        <h1 class="hero-title"><span class="nowrap-chunk">新舊任住持</span><span class="nowrap-chunk">交接陞座典禮</span></h1>
         <p class="hero-subtitle">恭請諸山長老・法師大德・護法檀信親臨觀禮</p>
         <div class="hero-date-pill">
           <span>公元二〇二七年三月二十八日（日）</span>
           <span>農曆二月廿一日 上午八時</span>
         </div>
-        <div class="hero-countdown" id="heroCountdown">
-          距典禮尚餘 <strong id="cdDays">--</strong> 日 <strong id="cdHours">--</strong> 時 <strong id="cdMins">--</strong> 分 <strong id="cdSecs">--</strong> 秒
+        <div class="hero-countdown" id="heroCountdown" aria-live="off">
+          距典禮尚餘
+          <span class="cd-unit"><strong id="cdDays">--</strong> 日</span>
+          <span class="cd-unit"><strong id="cdHours">--</strong> 時</span>
+          <span class="cd-unit"><strong id="cdMins">--</strong> 分</span>
+          <span class="cd-unit"><strong id="cdSecs">--</strong> 秒</span>
         </div>
         <div class="hero-actions">
           <a href="#invitation" class="btn btn-outline-dark">敬邀函</a>
           <a href="#rsvp" class="btn btn-primary">填寫線上回函</a>
-        </div>
-        <div class="missing-banner" id="missingBanner">
-          提示：未偵測到同資料夾內的背景圖檔，請點右下角「背景與透明度」預覽或確認 GitHub 圖檔名稱。
         </div>
       </div>
     </header>
@@ -1017,157 +1234,197 @@
 
             <div class="form-notice">
               <span class="form-notice-icon" aria-hidden="true">❖</span>
-              <div>填妥後可按<strong>「送出回函」</strong>直接傳送至 Google 表單；若欲保留紙本或寄回，也可點<strong>「列印回函」</strong>，<strong>只會印出標準傳統回函表格</strong>（自動帶入已填資料）。</div>
+              <div>填妥後按<strong>「送出回函」</strong>即可傳送至 Google 表單；若欲印出寄回，請按<strong>「列印回函」</strong>（<strong>只會印出標準傳統回函表格</strong>）。</div>
             </div>
 
             <form id="rsvpForm" novalidate>
+              <!-- 參加單位與聯絡資訊：兩行 -->
               <div class="form-section-title">參加單位與聯絡資訊</div>
-              <div class="form-grid">
-                <div class="field span-2">
-                  <label for="orgName">參加單位<span class="req">*</span></label>
-                  <input type="text" id="orgName" name="orgName" placeholder="請輸入寺院、精舍或團體名稱" required />
-                </div>
 
+              <div class="contact-row-1">
+                <div class="field">
+                  <label for="orgName">參加單位<span class="req">*</span></label>
+                  <input type="text" id="orgName" name="orgName" autocomplete="organization" placeholder="請輸入寺院、精舍或團體名稱" required />
+                </div>
                 <div class="field">
                   <label for="contactName">聯絡者<span class="req">*</span></label>
-                  <input type="text" id="contactName" name="contactName" placeholder="請輸入法號或姓名" required />
-                </div>
-
-                <div class="field">
-                  <label for="templeCode">精舍編號<span class="opt">（選填・僅供紙本列印留存）</span></label>
-                  <input type="text" id="templeCode" name="templeCode" placeholder="若有編號請填寫" />
-                </div>
-
-                <div class="field">
-                  <label for="mobile">手機<span class="opt">（與市話至少填一項）</span></label>
-                  <input type="tel" id="mobile" name="mobile" placeholder="例如：0912-345-678" />
-                  <span class="field-subhint">沒有請留空或填「無」（送出時會自動填「無」）</span>
-                </div>
-
-                <div class="field">
-                  <label for="landline">市內電話</label>
-                  <input type="tel" id="landline" name="landline" placeholder="請含區碼，例如：049-2931907" />
-                  <span class="field-subhint">沒有請留空或填「無」（送出時會自動填「無」）</span>
+                  <input type="text" id="contactName" name="contactName" autocomplete="name" placeholder="請輸入法號或姓名" required />
                 </div>
               </div>
 
+              <div class="contact-row-2">
+                <div class="field">
+                  <label for="mobile">手機</label>
+                  <input type="tel" id="mobile" name="mobile" autocomplete="tel" placeholder="0912-345-678" />
+                  <span class="field-subhint">與市話至少填寫一項</span>
+                </div>
+                <div class="field">
+                  <label for="landline">市內電話</label>
+                  <input type="tel" id="landline" name="landline" autocomplete="tel" placeholder="如 049-2931907" />
+                  <span class="field-subhint">未填寫將自動記為「無」</span>
+                </div>
+                <div class="field">
+                  <label for="templeCode">精舍編號<span class="opt">（選填）</span></label>
+                  <input type="text" id="templeCode" name="templeCode" placeholder="僅供紙本列印" />
+                  <span class="field-subhint">不寫入 Google 表單</span>
+                </div>
+              </div>
+
+              <!-- 參加人數：全部等寬 3 欄（男眾 | 女眾 | 式叉摩那與合計） -->
               <div class="form-section-title">
                 參加人數
                 <span class="section-hint">沒有請填 0</span>
               </div>
-              <div class="count-grid">
-                <div class="counter-box">
-                  <div class="counter-label"><span>比丘</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntBhikkhu" aria-label="減少比丘人數">−</button>
-                    <input type="number" id="cntBhikkhu" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntBhikkhu" aria-label="增加比丘人數">＋</button>
-                  </div>
+
+              <div class="inline-count-grid attendees" id="attendeeGrid">
+                <div class="inline-counter">
+                  <label for="cntBhikkhu" class="ic-name">比丘</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntBhikkhu" aria-label="減少比丘人數">−</button>
+                      <input type="number" id="cntBhikkhu" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntBhikkhu" aria-label="增加比丘人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>比丘尼</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntBhikkhuni" aria-label="減少比丘尼人數">−</button>
-                    <input type="number" id="cntBhikkhuni" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntBhikkhuni" aria-label="增加比丘尼人數">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntBhikkhuni" class="ic-name">比丘尼</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntBhikkhuni" aria-label="減少比丘尼人數">−</button>
+                      <input type="number" id="cntBhikkhuni" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntBhikkhuni" aria-label="增加比丘尼人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>式叉摩那</span><span class="counter-unit">位</span></div>
-                  <div class="counter-note">學法女，二年學六法，尚未受具足戒者</div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntSiksamana" aria-label="減少式叉摩那人數">−</button>
-                    <input type="number" id="cntSiksamana" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntSiksamana" aria-label="增加式叉摩那人數">＋</button>
-                  </div>
+                <div class="inline-counter att-siksamana">
+                  <label for="cntSiksamana" class="ic-name">式叉摩那</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntSiksamana" aria-label="減少式叉摩那人數">−</button>
+                      <input type="number" id="cntSiksamana" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" aria-describedby="siksamanaNote" />
+                      <button type="button" data-step="1" data-target="cntSiksamana" aria-label="增加式叉摩那人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>沙彌</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntSramanera" aria-label="減少沙彌人數">−</button>
-                    <input type="number" id="cntSramanera" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntSramanera" aria-label="增加沙彌人數">＋</button>
-                  </div>
+                <div class="siksamana-note-card" id="siksamanaNote">
+                  <span class="note-arrow" aria-hidden="true">↑</span>
+                  <span>式叉摩那：即學法女，二年學六法，尚未受具足戒者。</span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>沙彌尼</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntSramanerika" aria-label="減少沙彌尼人數">−</button>
-                    <input type="number" id="cntSramanerika" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntSramanerika" aria-label="增加沙彌尼人數">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntSramanera" class="ic-name">沙彌</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntSramanera" aria-label="減少沙彌人數">−</button>
+                      <input type="number" id="cntSramanera" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntSramanera" aria-label="增加沙彌人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>男居士</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntMaleLay" aria-label="減少男居士人數">−</button>
-                    <input type="number" id="cntMaleLay" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntMaleLay" aria-label="增加男居士人數">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntSramanerika" class="ic-name">沙彌尼</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntSramanerika" aria-label="減少沙彌尼人數">−</button>
+                      <input type="number" id="cntSramanerika" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntSramanerika" aria-label="增加沙彌尼人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>女居士</span><span class="counter-unit">位</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntFemaleLay" aria-label="減少女居士人數">−</button>
-                    <input type="number" id="cntFemaleLay" class="attendee-input" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntFemaleLay" aria-label="增加女居士人數">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntMaleLay" class="ic-name">男居士</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntMaleLay" aria-label="減少男居士人數">−</button>
+                      <input type="number" id="cntMaleLay" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntMaleLay" aria-label="增加男居士人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
 
-                <div class="counter-box total-box">
-                  <div class="counter-label"><span>合計</span><span class="counter-unit">自動加總</span></div>
-                  <div class="total-display">
-                    <strong id="totalAttendees">0</strong>
-                    <span>位</span>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntFemaleLay" class="ic-name">女居士</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntFemaleLay" aria-label="減少女居士人數">−</button>
+                      <input type="number" id="cntFemaleLay" class="attendee-input" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntFemaleLay" aria-label="增加女居士人數">＋</button>
+                    </span>
+                    <span class="ic-unit">位</span>
+                  </span>
+                </div>
+
+                <div class="inline-counter total-row">
+                  <span class="ic-name">合計<span class="total-sub">（自動加總）</span></span>
+                  <span class="ic-right">
+                    <strong class="total-num" id="totalAttendees">0</strong>
+                    <span class="ic-unit">位</span>
+                  </span>
                 </div>
               </div>
 
+              <!-- 車輛與備註 -->
               <div class="form-section-title">
                 車輛與備註
                 <span class="section-hint">沒有的車種可以留空白（0）</span>
               </div>
-              <div class="count-grid vehicles">
-                <div class="counter-box">
-                  <div class="counter-label"><span>轎車</span><span class="counter-unit">輛</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntSedan" aria-label="減少轎車數量">−</button>
-                    <input type="number" id="cntSedan" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntSedan" aria-label="增加轎車數量">＋</button>
-                  </div>
+
+              <div class="inline-count-grid vehicles">
+                <div class="inline-counter">
+                  <label for="cntSedan" class="ic-name">轎車</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntSedan" aria-label="減少轎車數量">−</button>
+                      <input type="number" id="cntSedan" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntSedan" aria-label="增加轎車數量">＋</button>
+                    </span>
+                    <span class="ic-unit">輛</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>箱型車</span><span class="counter-unit">輛</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntVan" aria-label="減少箱型車數量">−</button>
-                    <input type="number" id="cntVan" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntVan" aria-label="增加箱型車數量">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntVan" class="ic-name">箱型車</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntVan" aria-label="減少箱型車數量">−</button>
+                      <input type="number" id="cntVan" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntVan" aria-label="增加箱型車數量">＋</button>
+                    </span>
+                    <span class="ic-unit">輛</span>
+                  </span>
                 </div>
 
-                <div class="counter-box">
-                  <div class="counter-label"><span>遊覽車</span><span class="counter-unit">輛</span></div>
-                  <div class="stepper">
-                    <button type="button" data-step="-1" data-target="cntBus" aria-label="減少遊覽車數量">−</button>
-                    <input type="number" id="cntBus" min="0" value="0" inputmode="numeric" />
-                    <button type="button" data-step="1" data-target="cntBus" aria-label="增加遊覽車數量">＋</button>
-                  </div>
+                <div class="inline-counter">
+                  <label for="cntBus" class="ic-name">遊覽車</label>
+                  <span class="ic-right">
+                    <span class="stepper">
+                      <button type="button" data-step="-1" data-target="cntBus" aria-label="減少遊覽車數量">−</button>
+                      <input type="number" id="cntBus" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" />
+                      <button type="button" data-step="1" data-target="cntBus" aria-label="增加遊覽車數量">＋</button>
+                    </span>
+                    <span class="ic-unit">輛</span>
+                  </span>
                 </div>
               </div>
 
-              <div class="field" style="margin-top: 0.9rem;">
+              <div class="inline-remark-row">
                 <label for="remarks">備註<span class="opt">（選填）</span></label>
-                <textarea id="remarks" name="remarks" placeholder="若有特殊交通需求、素食禁忌、抵達時間或其他說明，請填寫於此"></textarea>
+                <input type="text" id="remarks" name="remarks" placeholder="特殊交通需求、素食禁忌、抵達時間或其他說明" />
               </div>
 
-              <div class="form-error" id="formError" role="alert"></div>
+              <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
 
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary" id="submitBtn">送出回函（寫入 Google 表單）</button>
@@ -1195,37 +1452,6 @@
       </div>
     </footer>
 
-    <button type="button" class="bg-tool-toggle" id="bgToolToggle" aria-expanded="false" aria-controls="bgToolPanel">
-      <span>背景與透明度</span>
-    </button>
-    <div class="bg-tool-panel" id="bgToolPanel" role="dialog" aria-label="背景與透明度設定">
-      <h4>水墨山門透明度設定</h4>
-      <div class="slider-group">
-        <div class="slider-label">
-          <span>背景顯色（圖層不透明度）</span>
-          <strong id="bgOpacityVal">86%</strong>
-        </div>
-        <input type="range" id="bgOpacityRange" min="15" max="100" value="86" />
-      </div>
-      <div class="slider-group">
-        <div class="slider-label">
-          <span>卡片底色濃度</span>
-          <strong id="cardAlphaVal">54%</strong>
-        </div>
-        <input type="range" id="cardAlphaRange" min="18" max="92" value="54" />
-      </div>
-      <div class="theme-pills">
-        <button type="button" class="theme-pill active" data-set-theme="ink">水墨原韻</button>
-        <button type="button" class="theme-pill" data-set-theme="mist">淡雅霧白</button>
-        <button type="button" class="theme-pill" data-set-theme="warm">暖宣微光</button>
-        <button type="button" class="theme-pill" data-set-theme="vivid">原圖鮮明</button>
-      </div>
-      <label class="upload-label">
-        <span>選擇水墨山門圖檔預覽</span>
-        <input type="file" id="bgUpload" accept="image/*" />
-      </label>
-    </div>
-
     <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-box">
         <h3 id="modalTitle">回函已送出</h3>
@@ -1244,9 +1470,10 @@
 
   </div><!-- /#webApp -->
 
-  <!-- 列印專用：單一扁平表格（無巢狀、框線完全對齊不切邊） -->
+  <!-- 列印專用：單一扁平表格（標題精準置中、框線對齊不切邊） -->
   <section id="printReplySheet" aria-label="列印專用回函表格">
     <div class="pr-header">
+      <div aria-hidden="true"></div>
       <div class="pr-title-area">
         <div class="pr-event">正覺精舍　新舊任住持交接陞座典禮</div>
         <div class="pr-heading">回函</div>
@@ -1346,93 +1573,58 @@
       remarks: "entry.1862440727"
     };
 
-    // 1. 背景圖片備援載入
+    // 1. 背景圖片優先載入 .webp，失敗自動備援 .png / .jpg，皆無則退回宣紙底色
     const gateImg = document.getElementById("gateImage");
-    const missingBanner = document.getElementById("missingBanner");
-    const fallbackSrcs = ["gate-watercolor.png", "gate-watercolor.jpg", "gate.jpg"];
+    const fallbackSrcs = ["gate.webp", "gate.png", "gate.jpg"];
     let fallbackIdx = 0;
 
     function tryNextImage() {
-      if (gateImg.src.startsWith("data:")) return;
       fallbackIdx += 1;
       if (fallbackIdx < fallbackSrcs.length) {
         gateImg.src = fallbackSrcs[fallbackIdx];
       } else {
         gateImg.classList.add("is-missing");
-        missingBanner.classList.add("show");
       }
     }
 
     gateImg.addEventListener("error", tryNextImage);
-    gateImg.addEventListener("load", () => {
-      gateImg.classList.remove("is-missing");
-      missingBanner.classList.remove("show");
-    });
-
+    gateImg.addEventListener("load", () => gateImg.classList.remove("is-missing"));
     if (gateImg.complete && gateImg.naturalWidth === 0) {
       tryNextImage();
     }
 
-    // 2. 右下角透明度與濾鏡控制面板
-    const rootStyle = document.documentElement.style;
-    const bgToolToggle = document.getElementById("bgToolToggle");
-    const bgToolPanel = document.getElementById("bgToolPanel");
-    bgToolToggle.addEventListener("click", () => {
-      const open = bgToolPanel.classList.toggle("open");
-      bgToolToggle.setAttribute("aria-expanded", String(open));
-    });
-
-    const bgOpacityRange = document.getElementById("bgOpacityRange");
-    const bgOpacityVal = document.getElementById("bgOpacityVal");
-    bgOpacityRange.addEventListener("input", () => {
-      const v = bgOpacityRange.value;
-      rootStyle.setProperty("--bg-opacity", (v / 100).toFixed(2));
-      bgOpacityVal.textContent = `${v}%`;
-    });
-
-    const cardAlphaRange = document.getElementById("cardAlphaRange");
-    const cardAlphaVal = document.getElementById("cardAlphaVal");
-    cardAlphaRange.addEventListener("input", () => {
-      const v = Number(cardAlphaRange.value);
-      rootStyle.setProperty("--card-alpha", (v / 100).toFixed(2));
-      rootStyle.setProperty("--input-alpha", (Math.min(94, v + 14) / 100).toFixed(2));
-      cardAlphaVal.textContent = `${v}%`;
-    });
-
-    document.querySelectorAll(".theme-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.body.dataset.theme = btn.dataset.setTheme;
-        document.querySelectorAll(".theme-pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
-    });
-
-    document.getElementById("bgUpload").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => { gateImg.src = ev.target.result; };
-      reader.readAsDataURL(file);
-    });
-
-    // 3. 導覽列捲動樣式
+    // 2. 導覽列樣式與背景閱讀態切換（離開首頁後背景自動再柔化淡出）
     const topNav = document.getElementById("topNav");
-    const updateNav = () => topNav.classList.toggle("scrolled", window.scrollY > 50);
-    window.addEventListener("scroll", updateNav, { passive: true });
-    updateNav();
+    const heroEl = document.getElementById("top");
 
-    // 4. 典禮精簡倒數（2027-03-28 08:00 台灣時間）
+    function updateScrollState() {
+      const y = window.scrollY;
+      topNav.classList.toggle("scrolled", y > 50);
+      const readThreshold = heroEl ? Math.max(200, heroEl.offsetHeight * 0.42) : 280;
+      document.body.classList.toggle("is-reading", y > readThreshold);
+    }
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+    updateScrollState();
+
+    // 3. 典禮倒數（屆期後自動停止計時器）
     const targetTime = new Date("2027-03-28T08:00:00+08:00").getTime();
     const heroCountdown = document.getElementById("heroCountdown");
     const cdDays = document.getElementById("cdDays");
     const cdHours = document.getElementById("cdHours");
     const cdMins = document.getElementById("cdMins");
     const cdSecs = document.getElementById("cdSecs");
+    let cdTimer = null;
 
     function updateCountdown() {
       const diff = targetTime - Date.now();
       if (diff <= 0) {
         heroCountdown.innerHTML = `<strong style="color:#8f2d27;">典禮吉辰已屆・感恩諸山長老與十方大德蒞臨護持</strong>`;
+        if (cdTimer) {
+          clearInterval(cdTimer);
+          cdTimer = null;
+        }
         return;
       }
       cdDays.textContent = Math.floor(diff / 86400000);
@@ -1441,11 +1633,22 @@
       cdSecs.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
     }
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    if (targetTime > Date.now()) {
+      cdTimer = setInterval(updateCountdown, 1000);
+    }
 
-    // 5. 人數與車輛加減 + 同步列印專用回函表格
+    // 4. 人數與車輛加減 + 同步列印專用回函表格
+    const form = document.getElementById("rsvpForm");
+    const formError = document.getElementById("formError");
+    const attendeeGrid = document.getElementById("attendeeGrid");
     const attendeeInputs = Array.from(document.querySelectorAll(".attendee-input"));
     const totalEl = document.getElementById("totalAttendees");
+    const textFieldIds = ["orgName", "contactName", "templeCode", "mobile", "landline", "remarks"];
+    const numberFieldIds = [
+      "cntBhikkhu", "cntBhikkhuni", "cntSiksamana",
+      "cntSramanera", "cntSramanerika", "cntMaleLay", "cntFemaleLay",
+      "cntSedan", "cntVan", "cntBus"
+    ];
 
     const getVal = (id) => {
       const n = parseInt(document.getElementById(id).value, 10);
@@ -1453,12 +1656,43 @@
     };
     const getStr = (id) => document.getElementById(id).value.trim();
 
+    function clearInvalid(...ids) {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove("is-invalid");
+        el.removeAttribute("aria-invalid");
+      });
+    }
+
+    function markInvalid(...ids) {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("is-invalid");
+        el.setAttribute("aria-invalid", "true");
+      });
+    }
+
+    function clearError() {
+      formError.classList.remove("show");
+      formError.textContent = "";
+      clearInvalid("orgName", "contactName", "mobile", "landline");
+      attendeeGrid.classList.remove("is-invalid-group");
+    }
+
     function recalcTotal() {
       const sum = attendeeInputs.reduce((acc, input) => {
         const n = parseInt(input.value, 10);
         return acc + (Number.isFinite(n) && n > 0 ? n : 0);
       }, 0);
       totalEl.textContent = sum;
+      if (sum > 0) {
+        attendeeGrid.classList.remove("is-invalid-group");
+        if (formError.classList.contains("show") && formError.textContent.includes("參加人數")) {
+          clearError();
+        }
+      }
       syncPrintSheet(sum);
       return sum;
     }
@@ -1504,6 +1738,18 @@
     });
 
     document.querySelectorAll(".stepper input").forEach((input) => {
+      input.addEventListener("keydown", (e) => {
+        if (["e", "E", "+", "-", "."].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+      // 防止在頁面捲動時滑鼠滾輪誤改人數與車輛數字
+      input.addEventListener("wheel", (e) => {
+        if (document.activeElement === input) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      input.addEventListener("focus", () => input.select());
       input.addEventListener("input", () => {
         if (input.value !== "" && parseInt(input.value, 10) < 0) input.value = 0;
         recalcTotal();
@@ -1514,16 +1760,21 @@
       });
     });
 
-    ["orgName", "contactName", "templeCode", "mobile", "landline", "remarks"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", () => syncPrintSheet());
+    textFieldIds.forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "mobile" || id === "landline") {
+          if (getStr("mobile") || getStr("landline")) clearInvalid("mobile", "landline");
+        } else if (getStr(id)) {
+          clearInvalid(id);
+        }
+        syncPrintSheet();
+      });
     });
 
     window.addEventListener("beforeprint", () => syncPrintSheet());
     syncPrintSheet(0);
 
-    // 6. 送出表單 → 自動寫入 Google 表單
-    const form = document.getElementById("rsvpForm");
-    const formError = document.getElementById("formError");
+    // 5. 送出表單 → 自動寫入 Google 表單（含逾時保護、防重複送出與 Modal 焦點鎖定）
     const submitBtn = document.getElementById("submitBtn");
     const summaryModal = document.getElementById("summaryModal");
     const summaryText = document.getElementById("summaryText");
@@ -1531,19 +1782,45 @@
     const modalSub = document.getElementById("modalSub");
     const modalHint = document.getElementById("modalHint");
     const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    let lastSubmittedSig = null;
+    let copyResetTimer = null;
 
-    function showError(msg) {
+    function showError(msg, focusId, invalidIds) {
       formError.textContent = msg;
       formError.classList.add("show");
+      if (invalidIds && invalidIds.length) markInvalid(...invalidIds);
+      if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el) el.focus({ preventScroll: true });
+      }
       formError.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function clearError() {
-      formError.classList.remove("show");
-      formError.textContent = "";
+    function hasAnyInput() {
+      return textFieldIds.some((id) => getStr(id) !== "") ||
+        numberFieldIds.some((id) => getVal(id) > 0);
     }
 
-    form.addEventListener("reset", () => {
+    function openModal() {
+      summaryModal.classList.add("open");
+      document.body.classList.add("modal-open");
+      closeModalBtn.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (!summaryModal.classList.contains("open")) return;
+      summaryModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      submitBtn.focus({ preventScroll: true });
+    }
+
+    form.addEventListener("reset", (e) => {
+      if (hasAnyInput() && !window.confirm("確定要清除已填寫的所有回函資料嗎？")) {
+        e.preventDefault();
+        return;
+      }
+      lastSubmittedSig = null;
       clearError();
       setTimeout(recalcTotal, 0);
     });
@@ -1579,10 +1856,15 @@
         遊覽車: getVal("cntBus")
       };
 
-      if (!orgName) return showError("請填寫「參加單位」。");
-      if (!contactName) return showError("請填寫「聯絡者」。");
-      if (!mobileRaw && !landlineRaw) return showError("「手機」與「市內電話」請至少填寫一項，以便聯繫（若無可填「無」）。");
-      if (total === 0) return showError("「參加人數」目前為 0 位，請至少填入 1 位參加人員。");
+      if (!orgName) return showError("請填寫「參加單位」。", "orgName", ["orgName"]);
+      if (!contactName) return showError("請填寫「聯絡者」。", "contactName", ["contactName"]);
+      if (!mobileRaw && !landlineRaw) {
+        return showError("「手機」與「市內電話」請至少填寫一項，以便聯繫。", "mobile", ["mobile", "landline"]);
+      }
+      if (total === 0) {
+        attendeeGrid.classList.add("is-invalid-group");
+        return showError("「參加人數」目前為 0 位，請至少填入 1 位參加人員。", "cntBhikkhu");
+      }
 
       const formData = new URLSearchParams();
       formData.append(ENTRY_IDS.orgName, orgName);
@@ -1600,6 +1882,11 @@
       if (vehicles.箱型車 > 0) formData.append(ENTRY_IDS.van, String(vehicles.箱型車));
       if (vehicles.遊覽車 > 0) formData.append(ENTRY_IDS.bus, String(vehicles.遊覽車));
       if (remarks) formData.append(ENTRY_IDS.remarks, remarks);
+
+      const submissionSig = formData.toString();
+      if (lastSubmittedSig === submissionSig && !window.confirm("此筆完全相同的回函剛才已送出過，確定要重複送出嗎？")) {
+        return;
+      }
 
       const attendeeLines = Object.entries(attendees)
         .filter(([, count]) => count > 0)
@@ -1626,51 +1913,87 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "送出中…";
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
         await fetch(GOOGLE_FORM_ACTION, {
           method: "POST",
           mode: "no-cors",
-          body: formData
+          body: formData,
+          signal: controller.signal
         });
+        lastSubmittedSig = submissionSig;
         modalTitle.textContent = "回函已送出";
         modalSub.textContent = "感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。";
         modalHint.innerHTML =
           "您可點選「複製留存內容」或「列印回函」保存傳統表格。若後續人數或車輛有異動，請來電 <strong>049-2931907</strong> 告知。";
       } catch {
         modalTitle.textContent = "送出可能未成功";
-        modalSub.textContent = "目前網路連線異常，請改用以下方式回覆：";
+        modalSub.textContent = "目前網路連線逾時或異常，請改用以下方式回覆：";
         modalHint.innerHTML =
           '請先複製下方內容，或 <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">點此開啟原 Google 表單填寫 ↗</a>，亦可致電 <strong>049-2931907</strong> 告知。';
       } finally {
+        clearTimeout(timeoutId);
         submitBtn.disabled = false;
         submitBtn.textContent = "送出回函（寫入 Google 表單）";
-        summaryModal.classList.add("open");
+        openModal();
       }
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      summaryModal.classList.remove("open");
-    });
+    closeModalBtn.addEventListener("click", closeModal);
 
     summaryModal.addEventListener("click", (e) => {
-      if (e.target === summaryModal) summaryModal.classList.remove("open");
+      if (e.target === summaryModal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!summaryModal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = Array.from(summaryModal.querySelectorAll('a[href], button:not([disabled])'));
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     copySummaryBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(summaryText.textContent);
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(summaryText);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        document.execCommand("copy");
-        sel.removeAllRanges();
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(summaryText.textContent);
+          copied = true;
+        } catch {
+          copied = false;
+        }
       }
-      const orig = copySummaryBtn.textContent;
-      copySummaryBtn.textContent = "已複製內容";
-      setTimeout(() => { copySummaryBtn.textContent = orig; }, 1800);
+      if (!copied) {
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(summaryText);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          copied = document.execCommand("copy");
+          sel.removeAllRanges();
+        } catch {
+          copied = false;
+        }
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copySummaryBtn.textContent = copied ? "已複製內容" : "請長按文字複製";
+      copyResetTimer = setTimeout(() => { copySummaryBtn.textContent = "複製留存內容"; }, 2000);
     });
 
     function printReplyOnly() {
@@ -1681,7 +2004,8 @@
     document.getElementById("printBtn").addEventListener("click", printReplyOnly);
     document.getElementById("printModalBtn").addEventListener("click", () => {
       summaryModal.classList.remove("open");
-      setTimeout(printReplyOnly, 120);
+      document.body.classList.remove("modal-open");
+      printReplyOnly();
     });
   </script>
 </body>
