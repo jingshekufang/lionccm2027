@@ -24,10 +24,11 @@
       --radius-lg: 18px;
       --radius-md: 12px;
 
-      /* 高透明度設定（可透過右下角滑桿即時微調） */
+      /* 高透明度設定（可透過右下角滑桿即時調整） */
       --bg-opacity: 0.86;
       --card-alpha: 0.56;
       --card-blur: 6px;
+      --input-alpha: 0.68;
 
       /* 水墨山門預設濾鏡 */
       --gate-filter: brightness(1.01) contrast(1.02) saturate(1.02);
@@ -69,7 +70,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 螢幕上隱藏列印專用回函表 */
     #printReplySheet {
       display: none;
     }
@@ -310,9 +310,8 @@
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
 
-    .btn:active {
-      transform: translateY(1px);
-    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
     .btn-primary {
       background: linear-gradient(135deg, #9a332b 0%, #7f241e 100%);
@@ -321,7 +320,7 @@
       box-shadow: 0 6px 18px rgba(118, 32, 26, 0.26);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: linear-gradient(135deg, #ac3c33 0%, #8c2822 100%);
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(118, 32, 26, 0.34);
@@ -347,9 +346,7 @@
       color: var(--vermilion);
     }
 
-    .missing-banner.show {
-      display: block;
-    }
+    .missing-banner.show { display: block; }
 
     .scroll-hint {
       position: absolute;
@@ -397,9 +394,7 @@
     }
 
     /* 典禮摘要 + 倒數 */
-    .overview-wrap {
-      margin-bottom: 1.5rem;
-    }
+    .overview-wrap { margin-bottom: 1.5rem; }
 
     .overview-card {
       border: 1px solid rgba(169, 127, 54, 0.42);
@@ -420,9 +415,7 @@
       border-right: 1px solid var(--border-soft);
     }
 
-    .info-item:last-child {
-      border-right: none;
-    }
+    .info-item:last-child { border-right: none; }
 
     .info-label {
       font-family: "Noto Sans TC", sans-serif;
@@ -573,18 +566,9 @@
       text-shadow: 0 1px 8px rgba(255, 252, 245, 0.88);
     }
 
-    .inv-body p {
-      margin: 0 0 0.42rem;
-    }
-
-    .inv-body .inv-break {
-      height: 1.15rem;
-    }
-
-    .inv-highlight {
-      color: var(--vermilion);
-      font-weight: 700;
-    }
+    .inv-body p { margin: 0 0 0.42rem; }
+    .inv-body .inv-break { height: 1.15rem; }
+    .inv-highlight { color: var(--vermilion); font-weight: 700; }
 
     .stacked-chars {
       display: inline-flex;
@@ -640,14 +624,8 @@
       text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
     }
 
-    .inv-notes p {
-      margin: 0.28rem 0;
-    }
-
-    .inv-notes strong {
-      color: var(--vermilion);
-      font-weight: 700;
-    }
+    .inv-notes p { margin: 0.28rem 0; }
+    .inv-notes strong { color: var(--vermilion); font-weight: 700; }
 
     .tel-link {
       color: var(--vermilion);
@@ -657,23 +635,21 @@
       padding-bottom: 1px;
     }
 
-    .tel-link:hover {
-      border-bottom-style: solid;
-    }
+    .tel-link:hover { border-bottom-style: solid; }
 
     /* =====================================================
-       線上回函區（內嵌 Google 表單）
+       線上回函表單區（自動寫入 Google 表單 + 支援列印已填回函）
        ===================================================== */
     .rsvp-card {
       border: 1px solid rgba(169, 127, 54, 0.45);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: clamp(1.5rem, 4.2vw, 2.6rem) clamp(1rem, 3.5vw, 2.4rem);
+      padding: clamp(1.6rem, 4.5vw, 2.8rem);
     }
 
     .rsvp-header {
       text-align: center;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.7rem;
       text-shadow: 0 1px 8px rgba(255, 252, 245, 0.85);
     }
 
@@ -696,7 +672,7 @@
     }
 
     .rsvp-header p {
-      margin: 0.7rem auto 0;
+      margin: 0.72rem auto 0;
       max-width: 600px;
       font-family: "Noto Sans TC", sans-serif;
       font-size: 0.92rem;
@@ -704,57 +680,274 @@
       line-height: 1.75;
     }
 
-    .rsvp-toolbar {
+    .form-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.88rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: rgba(169, 127, 54, 0.12);
+      border: 1px solid rgba(169, 127, 54, 0.35);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+      margin-bottom: 1.6rem;
+    }
+
+    .form-notice-icon {
+      color: var(--vermilion);
+      font-size: 1.1rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .form-section-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.65rem;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: 0.14em;
+      margin: 1.7rem 0 0.95rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-soft);
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+    }
+
+    .form-section-title::before {
+      content: "";
+      width: 4px;
+      height: 1.05em;
+      border-radius: 2px;
+      background: var(--vermilion);
+    }
+
+    .section-hint {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field.span-2 { grid-column: span 2; }
+
+    .field label {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
+    }
+
+    .field-subhint {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: -0.15rem;
+    }
+
+    .req { color: var(--vermilion); margin-left: 0.2rem; }
+    .opt { color: var(--ink-muted); font-size: 0.78rem; font-weight: 400; margin-left: 0.35rem; }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 0.74rem 0.92rem;
+      border-radius: 10px;
+      border: 1px solid rgba(128, 95, 48, 0.36);
+      background: rgba(255, 253, 249, var(--input-alpha));
+      color: var(--ink-dark);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      outline: none;
+      background: rgba(255, 254, 251, 0.94);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.18);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    .count-grid.vehicles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .counter-box {
+      padding: 0.78rem 0.72rem;
+      border: 1px solid rgba(128, 95, 48, 0.30);
+      border-radius: 12px;
+      background: rgba(255, 253, 249, var(--input-alpha));
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .counter-box:focus-within {
+      border-color: var(--gold);
+      background: rgba(255, 254, 251, 0.90);
+      box-shadow: 0 0 0 3px rgba(169, 127, 54, 0.14);
+    }
+
+    .counter-box.total-box {
+      background: rgba(143, 45, 39, 0.10);
+      border-color: rgba(143, 45, 39, 0.38);
+      justify-content: space-between;
+    }
+
+    .counter-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .counter-note {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.7rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      margin-top: -0.2rem;
+    }
+
+    .counter-unit {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(128, 95, 48, 0.30);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 36px;
+      border: none;
+      background: rgba(169, 127, 54, 0.11);
+      color: var(--ink-dark);
+      font-size: 1.12rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .stepper button:hover { background: rgba(169, 127, 54, 0.25); }
+
+    .stepper input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      text-align: center;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      padding: 0.35rem 0.2rem;
+      background: transparent;
+      -moz-appearance: textfield;
+    }
+
+    .stepper input::-webkit-outer-spin-button,
+    .stepper input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .stepper input:focus { outline: none; }
+
+    .total-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.3rem;
+      height: 36px;
+      line-height: 36px;
+    }
+
+    .total-display strong {
+      font-size: 1.62rem;
+      font-weight: 900;
+      color: var(--vermilion);
+    }
+
+    .total-display span {
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .form-error {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      background: rgba(143, 45, 39, 0.12);
+      border: 1px solid rgba(143, 45, 39, 0.38);
+      color: var(--vermilion);
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .form-error.show { display: block; }
+
+    .form-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.75rem;
-      margin: 1.15rem auto 1.4rem;
-    }
-
-    .gform-frame-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(169, 127, 54, 0.42);
-      background: rgba(255, 255, 255, 0.90);
-      box-shadow: 0 8px 26px rgba(48, 34, 18, 0.08);
-    }
-
-    .gform-loading-hint {
-      padding: 0.75rem 1rem;
-      text-align: center;
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      background: rgba(250, 245, 236, 0.85);
-      border-bottom: 1px solid rgba(169, 127, 54, 0.22);
-    }
-
-    .gform-loading-hint a {
-      color: var(--vermilion);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    .gform-iframe {
-      display: block;
-      width: 100%;
-      height: 1180px;
-      border: 0;
-      background: #fff;
+      gap: 0.85rem;
+      margin-top: 1.9rem;
     }
 
     .rsvp-footer-note {
       margin-top: 1.45rem;
       text-align: center;
       font-family: "Noto Sans TC", sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--ink-body);
-      line-height: 1.78;
+      line-height: 1.8;
       text-shadow: 0 1px 6px rgba(255, 252, 245, 0.85);
     }
 
@@ -791,9 +984,7 @@
       text-decoration: none;
     }
 
-    /* =====================================================
-       右下角：背景顯色與透明度調整工具
-       ===================================================== */
+    /* 右下角調整工具 */
     .bg-tool-toggle {
       position: fixed;
       right: 1rem;
@@ -816,10 +1007,7 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .bg-tool-toggle:hover {
-      background: #fffdf8;
-      transform: translateY(-2px);
-    }
+    .bg-tool-toggle:hover { background: #fffdf8; transform: translateY(-2px); }
 
     .bg-tool-panel {
       position: fixed;
@@ -905,17 +1093,87 @@
     .upload-label:hover { background: rgba(169, 127, 54, 0.18); }
     .upload-label input { display: none; }
 
-    /* 淡入動畫 */
+    /* 回函送出確認 Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(34, 22, 12, 0.56);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.8rem 1.6rem;
+      border-radius: 16px;
+      background: #fdf9f1;
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.45rem;
+      color: var(--vermilion);
+      text-align: center;
+      letter-spacing: 0.14em;
+    }
+
+    .modal-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--ink-body);
+      margin: 0 0 1.15rem;
+    }
+
+    .summary-pre {
+      background: #fff;
+      border: 1px solid rgba(128, 95, 48, 0.28);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-family: "Noto Sans TC", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--ink-dark);
+      white-space: pre-wrap;
+      margin: 0 0 1rem;
+    }
+
+    .modal-hint {
+      padding: 0.72rem 0.92rem;
+      border-radius: 8px;
+      background: rgba(169, 127, 54, 0.12);
+      font-size: 0.82rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.75s ease, transform 0.75s ease;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -931,7 +1189,8 @@
       .info-item:nth-child(2) { border-right: none; }
       .info-item:nth-child(1),
       .info-item:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
-      .gform-iframe { height: 1260px; }
+      .count-grid { grid-template-columns: repeat(2, 1fr); }
+      .count-grid.vehicles { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
@@ -939,16 +1198,17 @@
       .top-nav { padding: 0.72rem 0.9rem; }
       .nav-links a:not(.nav-cta) { display: none; }
       .hero { min-height: 90svh; padding-bottom: 3.4rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: span 1; }
       .info-grid { grid-template-columns: 1fr; }
       .info-item { border-right: none; border-bottom: 1px solid var(--border-soft); }
       .info-item:last-child { border-bottom: none; }
       .inv-signature-row { justify-content: center; }
-      .gform-iframe { height: 1380px; }
       .bg-tool-toggle { padding: 0.5rem 0.82rem; font-size: 0.75rem; }
     }
 
     /* =====================================================
-       列印模式：只印出「回函」標準空白表格（供寄紙本手寫）
+       列印模式：只印出「回函」標準表格（自動帶入已填資料）
        ===================================================== */
     @page {
       margin: 12mm;
@@ -983,38 +1243,11 @@
         gap: 6mm;
       }
 
-      .pr-title-area {
-        flex: 1;
-        text-align: center;
-      }
-
-      .pr-event {
-        font-size: 15pt;
-        letter-spacing: 0.14em;
-        margin-bottom: 1.5mm;
-      }
-
-      .pr-heading {
-        font-size: 28pt;
-        font-weight: 900;
-        letter-spacing: 0.6em;
-        padding-left: 0.6em;
-        line-height: 1.1;
-      }
-
-      .pr-online-note {
-        text-align: right;
-        font-size: 9.5pt;
-        line-height: 1.55;
-        white-space: nowrap;
-        padding-bottom: 1mm;
-      }
-
-      .pr-online-note strong {
-        font-size: 11pt;
-        display: block;
-        margin-bottom: 0.5mm;
-      }
+      .pr-title-area { flex: 1; text-align: center; }
+      .pr-event { font-size: 15pt; letter-spacing: 0.14em; margin-bottom: 1.5mm; }
+      .pr-heading { font-size: 28pt; font-weight: 900; letter-spacing: 0.6em; padding-left: 0.6em; line-height: 1.1; }
+      .pr-online-note { text-align: right; font-size: 9.5pt; line-height: 1.55; white-space: nowrap; padding-bottom: 1mm; }
+      .pr-online-note strong { font-size: 11pt; display: block; margin-bottom: 0.5mm; }
 
       .pr-table {
         width: 100%;
@@ -1039,100 +1272,38 @@
         padding: 3.5mm 1.5mm !important;
       }
 
-      .pr-cell-pad {
-        height: 14mm;
-        padding: 3mm 4mm !important;
-      }
+      .pr-cell-pad { padding: 3.5mm 4mm !important; font-size: 12.5pt; min-height: 12mm; height: 12mm; }
 
-      .pr-inner {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-      }
-
-      .pr-inner td {
-        border: 1pt solid #000;
-        padding: 3mm 2.5mm;
-        font-size: 12pt;
-        vertical-align: middle;
-      }
-
+      .pr-inner { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .pr-inner td { border: 1pt solid #000; padding: 2.8mm 2.5mm; font-size: 12pt; vertical-align: middle; }
       .pr-inner tr:first-child > * { border-top: none; }
       .pr-inner tr:last-child > * { border-bottom: none; }
       .pr-inner tr > *:first-child { border-left: none; }
       .pr-inner tr > *:last-child { border-right: none; }
 
-      .pr-sub-label {
-        text-align: center;
-        font-weight: 600;
-        font-size: 12pt;
-        letter-spacing: 0.05em;
-      }
+      .pr-sub-label { text-align: center; font-weight: 600; font-size: 12pt; letter-spacing: 0.05em; }
+      .pr-count-cell { display: flex; align-items: center; justify-content: space-between; font-size: 12pt; white-space: nowrap; min-height: 7.5mm; }
+      .pr-count-val { font-weight: 700; min-width: 2em; text-align: center; display: inline-block; }
+      .pr-total-td { background: #ededed !important; }
 
-      .pr-count-cell {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12pt;
-        min-height: 8mm;
-        white-space: nowrap;
-      }
+      .pr-vehicles { display: flex; align-items: center; justify-content: space-around; padding: 3.2mm 3mm; font-size: 12.5pt; }
+      .pr-blank-line { display: inline-block; min-width: 16mm; border-bottom: 1pt solid #000; text-align: center; font-weight: 700; line-height: 1.25; margin: 0 1mm; }
 
-      .pr-total-td {
-        background: #ededed !important;
-      }
+      .pr-remarks-box { padding: 3mm 4mm !important; min-height: 22mm; height: 22mm; vertical-align: top !important; font-size: 11.5pt; line-height: 1.6; white-space: pre-wrap; }
 
-      .pr-vehicles {
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-        padding: 4mm 3mm;
-        font-size: 12.5pt;
-      }
-
-      .pr-blank-line {
-        display: inline-block;
-        width: 18mm;
-        border-bottom: 1pt solid #000;
-        margin: 0 1.2mm;
-      }
-
-      .pr-remarks-box {
-        height: 24mm;
-      }
-
-      .pr-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-top: 3.5mm;
-        font-size: 10.5pt;
-        line-height: 1.7;
-        gap: 6mm;
-      }
-
-      .pr-code {
-        white-space: nowrap;
-        font-size: 10.5pt;
-      }
-
-      .pr-code-line {
-        display: inline-block;
-        width: 24mm;
-        border-bottom: 1pt solid #000;
-        margin-left: 1mm;
-      }
+      .pr-footer { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 3.5mm; font-size: 10.5pt; line-height: 1.7; gap: 6mm; }
+      .pr-code { white-space: nowrap; font-size: 10.5pt; }
+      .pr-code-line { display: inline-block; min-width: 24mm; border-bottom: 1pt solid #000; text-align: center; font-weight: 700; }
     }
   </style>
 </head>
 <body data-theme="ink">
 
-  <!-- 正常網頁顯示區（列印時隱藏） -->
   <div id="webApp">
 
     <!-- 水墨山門固定背景圖層 -->
     <div class="gate-backdrop" aria-hidden="true">
-      <!-- 若您在 GitHub 上使用的圖片檔名不同，請同步修改下方 src -->
+      <!-- 若您在 GitHub 上的實際圖檔名不同，請同步修改下方 src -->
       <img id="gateImage" src="gate-watercolor.png" alt="埔里正覺精舍水墨山門" />
     </div>
     <div class="gate-tint" aria-hidden="true"></div>
@@ -1162,7 +1333,7 @@
           <span>農曆二月廿一日 上午八時</span>
         </div>
         <div class="hero-actions">
-          <a href="#invitation" class="btn btn-outline-dark">敬邀函</a>
+          <a href="#invitation" class="btn btn-outline-dark">恭閱敬邀函</a>
           <a href="#rsvp" class="btn btn-primary">填寫線上回函</a>
         </div>
         <div class="missing-banner" id="missingBanner">
@@ -1292,55 +1463,186 @@
           </svg>
         </div>
 
-        <!-- 線上回函區（內嵌 Google 表單） -->
+        <!-- 線上回函表單（送出自動寫入 Google 表單 + 支援列印傳統回函） -->
         <section id="rsvp" class="section-block reveal">
           <div class="rsvp-card glass-surface">
             <div class="rsvp-header">
               <div class="kicker">正覺精舍 新舊任住持交接陞座典禮</div>
-              <h2>線上回函</h2>
+              <h2>回　函</h2>
               <p>
-                敬請優先於下方表單線上回覆（填畢直接按「提交」即可送至精舍統計），線上回覆後，毋須再寄回函。<br />
-                若不便線上回覆，可點擊「列印空白回函」寄回，或來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知。
+                每一單位敬請由一位代表填寫，並於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。<br />
+                線上送出後資料將直接寫入精舍 Google 表單統計，<strong>毋須再寄回函</strong>；所填資料僅供本次典禮聯繫與籌備之用。
               </p>
             </div>
 
-            <div class="rsvp-toolbar">
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                在新分頁開啟 Google 表單 ↗
-              </a>
-              <button type="button" class="btn btn-outline-dark" id="printBtn">
-                列印空白回函
-              </button>
+            <div class="form-notice">
+              <span class="form-notice-icon" aria-hidden="true">❖</span>
+              <div>填妥後可按<strong>「送出回函」</strong>直接傳送至 Google 表單；若欲保留紙本或寄回，也可點<strong>「列印回函」</strong>，<strong>只會印出標準傳統回函表格</strong>（自動帶入已填資料）。</div>
             </div>
 
-            <div class="gform-frame-wrap">
-              <div class="gform-loading-hint">
-                若表單載入較慢或手機瀏覽不易捲動，請
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer">點此開啟獨立填寫頁面</a>
+            <form id="rsvpForm" novalidate>
+              <div class="form-section-title">參加單位與聯絡資訊</div>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="orgName">參加單位<span class="req">*</span></label>
+                  <input type="text" id="orgName" name="orgName" placeholder="請輸入寺院、精舍或團體名稱" required />
+                </div>
+
+                <div class="field">
+                  <label for="contactName">聯絡者<span class="req">*</span></label>
+                  <input type="text" id="contactName" name="contactName" placeholder="請輸入法號或姓名" required />
+                </div>
+
+                <div class="field">
+                  <label for="templeCode">精舍編號<span class="opt">（選填・僅供紙本列印留存）</span></label>
+                  <input type="text" id="templeCode" name="templeCode" placeholder="若有編號請填寫" />
+                </div>
+
+                <div class="field">
+                  <label for="mobile">手機<span class="opt">（與市話至少填一項）</span></label>
+                  <input type="tel" id="mobile" name="mobile" placeholder="例如：0912-345-678" />
+                  <span class="field-subhint">沒有請留空或填「無」（送出時會自動填「無」）</span>
+                </div>
+
+                <div class="field">
+                  <label for="landline">市內電話</label>
+                  <input type="tel" id="landline" name="landline" placeholder="請含區碼，例如：049-2931907" />
+                  <span class="field-subhint">沒有請留空或填「無」（送出時會自動填「無」）</span>
+                </div>
               </div>
-              <iframe
-                class="gform-iframe"
-                src="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform?embedded=true"
-                title="正覺精舍 新舊任住持交接陞座典禮 線上回函"
-                loading="lazy"
-                frameborder="0"
-                marginheight="0"
-                marginwidth="0"
-              >正在載入回函表單…</iframe>
-            </div>
+
+              <div class="form-section-title">
+                參加人數
+                <span class="section-hint">沒有請填 0</span>
+              </div>
+              <div class="count-grid">
+                <div class="counter-box">
+                  <div class="counter-label"><span>比丘</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntBhikkhu" aria-label="減少比丘人數">−</button>
+                    <input type="number" id="cntBhikkhu" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntBhikkhu" aria-label="增加比丘人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>比丘尼</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntBhikkhuni" aria-label="減少比丘尼人數">−</button>
+                    <input type="number" id="cntBhikkhuni" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntBhikkhuni" aria-label="增加比丘尼人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>式叉摩那</span><span class="counter-unit">位</span></div>
+                  <div class="counter-note">學法女，二年學六法，尚未受具足戒者</div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntSiksamana" aria-label="減少式叉摩那人數">−</button>
+                    <input type="number" id="cntSiksamana" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntSiksamana" aria-label="增加式叉摩那人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>沙彌</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntSramanera" aria-label="減少沙彌人數">−</button>
+                    <input type="number" id="cntSramanera" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntSramanera" aria-label="增加沙彌人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>沙彌尼</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntSramanerika" aria-label="減少沙彌尼人數">−</button>
+                    <input type="number" id="cntSramanerika" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntSramanerika" aria-label="增加沙彌尼人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>男居士</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntMaleLay" aria-label="減少男居士人數">−</button>
+                    <input type="number" id="cntMaleLay" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntMaleLay" aria-label="增加男居士人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>女居士</span><span class="counter-unit">位</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntFemaleLay" aria-label="減少女居士人數">−</button>
+                    <input type="number" id="cntFemaleLay" class="attendee-input" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntFemaleLay" aria-label="增加女居士人數">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box total-box">
+                  <div class="counter-label"><span>合計</span><span class="counter-unit">自動加總</span></div>
+                  <div class="total-display">
+                    <strong id="totalAttendees">0</strong>
+                    <span>位</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section-title">
+                車輛與備註
+                <span class="section-hint">沒有的車種可以留空白（0）</span>
+              </div>
+              <div class="count-grid vehicles">
+                <div class="counter-box">
+                  <div class="counter-label"><span>轎車</span><span class="counter-unit">輛</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntSedan" aria-label="減少轎車數量">−</button>
+                    <input type="number" id="cntSedan" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntSedan" aria-label="增加轎車數量">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>箱型車</span><span class="counter-unit">輛</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntVan" aria-label="減少箱型車數量">−</button>
+                    <input type="number" id="cntVan" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntVan" aria-label="增加箱型車數量">＋</button>
+                  </div>
+                </div>
+
+                <div class="counter-box">
+                  <div class="counter-label"><span>遊覽車</span><span class="counter-unit">輛</span></div>
+                  <div class="stepper">
+                    <button type="button" data-step="-1" data-target="cntBus" aria-label="減少遊覽車數量">−</button>
+                    <input type="number" id="cntBus" min="0" value="0" inputmode="numeric" />
+                    <button type="button" data-step="1" data-target="cntBus" aria-label="增加遊覽車數量">＋</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top: 1rem;">
+                <label for="remarks">備註<span class="opt">（選填）</span></label>
+                <textarea id="remarks" name="remarks" placeholder="若有特殊交通需求、素食禁忌、抵達時間或其他說明，請填寫於此"></textarea>
+              </div>
+
+              <div class="form-error" id="formError" role="alert"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">送出回函（寫入 Google 表單）</button>
+                <button type="button" class="btn btn-outline-dark" id="printBtn">列印回函</button>
+                <button type="reset" class="btn btn-outline-dark" id="resetBtn">重設表單</button>
+              </div>
+            </form>
 
             <p class="rsvp-footer-note">
-              敬請於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。<br />
-              若有任何疑問，歡迎致電埔里正覺精舍：<a href="tel:0492931907" class="tel-link">049-2931907</a>
+              如需協助，請來電埔里正覺精舍：<a href="tel:0492931907" class="tel-link">049-2931907</a><br />
+              （若欲改用原始表單頁面填寫，亦可
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單 ↗</a>）
             </p>
           </div>
         </section>
-
       </div>
     </main>
 
@@ -1390,10 +1692,27 @@
       </label>
     </div>
 
+    <!-- 送出完成 Modal -->
+    <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <h3 id="modalTitle">回函已送出</h3>
+        <p class="modal-sub" id="modalSub">感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。</p>
+        <pre class="summary-pre" id="summaryText"></pre>
+        <div class="modal-hint" id="modalHint">
+          您可點選「複製內容」留存備查，或點「列印回函」印出傳統表格留存。若後續人數或車輛有異動，請來電 <strong>049-2931907</strong> 告知。
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="copySummaryBtn">複製留存內容</button>
+          <button type="button" class="btn btn-outline-dark" id="printModalBtn">列印回函</button>
+          <button type="button" class="btn btn-outline-dark" id="closeModalBtn">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /#webApp -->
 
   <!-- =====================================================
-       列印專用：僅印出空白標準「回函」表格（寄紙本手寫用）
+       列印專用：僅印出此傳統「回函」表格（自動帶入已填資料）
        ===================================================== -->
   <section id="printReplySheet" aria-label="列印專用回函表格">
     <div class="pr-header">
@@ -1411,7 +1730,7 @@
       <tbody>
         <tr>
           <th class="pr-th">參加單位</th>
-          <td class="pr-cell-pad"></td>
+          <td class="pr-cell-pad" id="prOrgName"></td>
         </tr>
         <tr>
           <th class="pr-th">聯絡者</th>
@@ -1424,13 +1743,13 @@
               </colgroup>
               <tbody>
                 <tr>
-                  <td rowspan="2"></td>
+                  <td rowspan="2" id="prContactName" style="padding:3mm 4mm;font-size:13pt;"></td>
                   <td class="pr-sub-label">手機</td>
-                  <td></td>
+                  <td id="prMobile" style="padding:2.6mm 3.5mm;"></td>
                 </tr>
                 <tr>
                   <td class="pr-sub-label">市內電話</td>
-                  <td></td>
+                  <td id="prLandline" style="padding:2.6mm 3.5mm;"></td>
                 </tr>
               </tbody>
             </table>
@@ -1448,16 +1767,16 @@
               </colgroup>
               <tbody>
                 <tr>
-                  <td><div class="pr-count-cell"><span>比丘</span><span>位</span></div></td>
-                  <td><div class="pr-count-cell"><span>比丘尼</span><span>位</span></div></td>
-                  <td><div class="pr-count-cell"><span>式叉摩那</span><span>位</span></div></td>
-                  <td><div class="pr-count-cell"><span>沙彌</span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>比丘</span><span><span class="pr-count-val" id="prBhikkhu"></span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>比丘尼</span><span><span class="pr-count-val" id="prBhikkhuni"></span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>式叉摩那</span><span><span class="pr-count-val" id="prSiksamana"></span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>沙彌</span><span><span class="pr-count-val" id="prSramanera"></span>位</span></div></td>
                 </tr>
                 <tr>
-                  <td><div class="pr-count-cell"><span>沙彌尼</span><span>位</span></div></td>
-                  <td><div class="pr-count-cell"><span>男居士</span><span>位</span></div></td>
-                  <td><div class="pr-count-cell"><span>女居士</span><span>位</span></div></td>
-                  <td class="pr-total-td"><div class="pr-count-cell"><span><strong>合計</strong></span><span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>沙彌尼</span><span><span class="pr-count-val" id="prSramanerika"></span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>男居士</span><span><span class="pr-count-val" id="prMaleLay"></span>位</span></div></td>
+                  <td><div class="pr-count-cell"><span>女居士</span><span><span class="pr-count-val" id="prFemaleLay"></span>位</span></div></td>
+                  <td class="pr-total-td"><div class="pr-count-cell"><span><strong>合計</strong></span><span><span class="pr-count-val" id="prTotal"></span>位</span></div></td>
                 </tr>
               </tbody>
             </table>
@@ -1467,15 +1786,15 @@
           <th class="pr-th">車輛</th>
           <td>
             <div class="pr-vehicles">
-              <span>轎車<span class="pr-blank-line"></span>輛</span>
-              <span>箱型車<span class="pr-blank-line"></span>輛</span>
-              <span>遊覽車<span class="pr-blank-line"></span>輛</span>
+              <span>轎車<span class="pr-blank-line" id="prSedan"></span>輛</span>
+              <span>箱型車<span class="pr-blank-line" id="prVan"></span>輛</span>
+              <span>遊覽車<span class="pr-blank-line" id="prBus"></span>輛</span>
             </div>
           </td>
         </tr>
         <tr>
           <th class="pr-th">備註</th>
-          <td class="pr-remarks-box"></td>
+          <td class="pr-remarks-box" id="prRemarks"></td>
         </tr>
       </tbody>
     </table>
@@ -1486,13 +1805,37 @@
         若不便線上回覆，敬請寄回本函，或來電 049-2931907 告知。
       </div>
       <div class="pr-code">
-        精舍編號<span class="pr-code-line"></span>
+        精舍編號<span class="pr-code-line" id="prTempleCode"></span>
       </div>
     </div>
   </section>
 
   <script>
-    // 1. 背景圖片備援載入（含已完成但失敗的檢查，避免快取 404 時卡住）
+    /**
+     * Google 表單自動寫入設定（已依您提供的預先填寫連結對應）
+     */
+    const GOOGLE_FORM_ACTION =
+      "https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/formResponse";
+
+    const ENTRY_IDS = {
+      orgName: "entry.26891843",        // 參加單位 *
+      contactName: "entry.1869141234",  // 聯絡者 *
+      mobile: "entry.932729785",        // 手機 *（空白送出「無」）
+      landline: "entry.719453428",      // 市內電話 *（空白送出「無」）
+      bhikkhu: "entry.403868717",       // 比丘人數 *
+      bhikkhuni: "entry.1254038366",    // 比丘尼人數 *
+      siksamana: "entry.186726290",     // 式叉摩那人數 *
+      sramanera: "entry.1188266815",    // 沙彌人數 *
+      sramanerika: "entry.1202275868",  // 沙彌尼人數 *
+      maleLay: "entry.355790723",       // 男居士人數 *
+      femaleLay: "entry.1371110241",    // 女居士人數 *
+      sedan: "entry.1620200639",        // 轎車輛數
+      van: "entry.971680724",           // 箱型車輛數
+      bus: "entry.1405856100",          // 遊覽車輛數
+      remarks: "entry.1862440727"       // 備註
+    };
+
+    // 1. 背景圖片備援載入
     const gateImg = document.getElementById("gateImage");
     const missingBanner = document.getElementById("missingBanner");
     const fallbackSrcs = ["gate-watercolor.png", "gate-watercolor.jpg", "gate.jpg"];
@@ -1541,6 +1884,7 @@
     cardAlphaRange.addEventListener("input", () => {
       const v = Number(cardAlphaRange.value);
       rootStyle.setProperty("--card-alpha", (v / 100).toFixed(2));
+      rootStyle.setProperty("--input-alpha", (Math.min(94, v + 12) / 100).toFixed(2));
       cardAlphaVal.textContent = `${v}%`;
     });
 
@@ -1556,9 +1900,7 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        gateImg.src = ev.target.result;
-      };
+      reader.onload = (ev) => { gateImg.src = ev.target.result; };
       reader.readAsDataURL(file);
     });
 
@@ -1609,8 +1951,247 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 6. 列印空白紙本回函
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    // 6. 人數與車輛加減 + 同步列印專用回函表格
+    const attendeeInputs = Array.from(document.querySelectorAll(".attendee-input"));
+    const totalEl = document.getElementById("totalAttendees");
+
+    const getVal = (id) => {
+      const n = parseInt(document.getElementById(id).value, 10);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    const getStr = (id) => document.getElementById(id).value.trim();
+
+    function recalcTotal() {
+      const sum = attendeeInputs.reduce((acc, input) => {
+        const n = parseInt(input.value, 10);
+        return acc + (Number.isFinite(n) && n > 0 ? n : 0);
+      }, 0);
+      totalEl.textContent = sum;
+      syncPrintSheet(sum);
+      return sum;
+    }
+
+    function syncPrintSheet(precomputedTotal) {
+      const total = typeof precomputedTotal === "number"
+        ? precomputedTotal
+        : attendeeInputs.reduce((acc, input) => acc + Math.max(0, parseInt(input.value, 10) || 0), 0);
+
+      document.getElementById("prOrgName").textContent = getStr("orgName");
+      document.getElementById("prContactName").textContent = getStr("contactName");
+      document.getElementById("prMobile").textContent = getStr("mobile");
+      document.getElementById("prLandline").textContent = getStr("landline");
+      document.getElementById("prTempleCode").textContent = getStr("templeCode");
+      document.getElementById("prRemarks").textContent = getStr("remarks");
+
+      const numText = (id) => {
+        const v = getVal(id);
+        return v > 0 ? String(v) : "";
+      };
+
+      document.getElementById("prBhikkhu").textContent = numText("cntBhikkhu");
+      document.getElementById("prBhikkhuni").textContent = numText("cntBhikkhuni");
+      document.getElementById("prSiksamana").textContent = numText("cntSiksamana");
+      document.getElementById("prSramanera").textContent = numText("cntSramanera");
+      document.getElementById("prSramanerika").textContent = numText("cntSramanerika");
+      document.getElementById("prMaleLay").textContent = numText("cntMaleLay");
+      document.getElementById("prFemaleLay").textContent = numText("cntFemaleLay");
+      document.getElementById("prTotal").textContent = total > 0 ? String(total) : "";
+
+      document.getElementById("prSedan").textContent = numText("cntSedan");
+      document.getElementById("prVan").textContent = numText("cntVan");
+      document.getElementById("prBus").textContent = numText("cntBus");
+    }
+
+    document.querySelectorAll(".stepper button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const step = parseInt(btn.dataset.step, 10);
+        input.value = Math.max(0, (parseInt(input.value, 10) || 0) + step);
+        recalcTotal();
+      });
+    });
+
+    document.querySelectorAll(".stepper input").forEach((input) => {
+      input.addEventListener("input", () => {
+        if (input.value !== "" && parseInt(input.value, 10) < 0) input.value = 0;
+        recalcTotal();
+      });
+      input.addEventListener("blur", () => {
+        input.value = Math.max(0, parseInt(input.value, 10) || 0);
+        recalcTotal();
+      });
+    });
+
+    ["orgName", "contactName", "templeCode", "mobile", "landline", "remarks"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => syncPrintSheet());
+    });
+
+    window.addEventListener("beforeprint", () => syncPrintSheet());
+    syncPrintSheet(0);
+
+    // 7. 送出表單 → 自動寫入 Google 表單
+    const form = document.getElementById("rsvpForm");
+    const formError = document.getElementById("formError");
+    const submitBtn = document.getElementById("submitBtn");
+    const summaryModal = document.getElementById("summaryModal");
+    const summaryText = document.getElementById("summaryText");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalHint = document.getElementById("modalHint");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.add("show");
+      formError.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function clearError() {
+      formError.classList.remove("show");
+      formError.textContent = "";
+    }
+
+    form.addEventListener("reset", () => {
+      clearError();
+      setTimeout(recalcTotal, 0);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const orgName = getStr("orgName");
+      const contactName = getStr("contactName");
+      const templeCode = getStr("templeCode");
+      const mobileRaw = getStr("mobile");
+      const landlineRaw = getStr("landline");
+      const mobileToSend = mobileRaw || "無";
+      const landlineToSend = landlineRaw || "無";
+      const remarks = getStr("remarks");
+
+      const attendees = {
+        比丘: getVal("cntBhikkhu"),
+        比丘尼: getVal("cntBhikkhuni"),
+        式叉摩那: getVal("cntSiksamana"),
+        沙彌: getVal("cntSramanera"),
+        沙彌尼: getVal("cntSramanerika"),
+        男居士: getVal("cntMaleLay"),
+        女居士: getVal("cntFemaleLay")
+      };
+
+      const total = recalcTotal();
+
+      const vehicles = {
+        轎車: getVal("cntSedan"),
+        箱型車: getVal("cntVan"),
+        遊覽車: getVal("cntBus")
+      };
+
+      if (!orgName) return showError("請填寫「參加單位」。");
+      if (!contactName) return showError("請填寫「聯絡者」。");
+      if (!mobileRaw && !landlineRaw) return showError("「手機」與「市內電話」請至少填寫一項，以便聯繫（若無可填「無」）。");
+      if (total === 0) return showError("「參加人數」目前為 0 位，請至少填入 1 位參加人員。");
+
+      const formData = new URLSearchParams();
+      formData.append(ENTRY_IDS.orgName, orgName);
+      formData.append(ENTRY_IDS.contactName, contactName);
+      formData.append(ENTRY_IDS.mobile, mobileToSend);
+      formData.append(ENTRY_IDS.landline, landlineToSend);
+      formData.append(ENTRY_IDS.bhikkhu, String(attendees.比丘));
+      formData.append(ENTRY_IDS.bhikkhuni, String(attendees.比丘尼));
+      formData.append(ENTRY_IDS.siksamana, String(attendees.式叉摩那));
+      formData.append(ENTRY_IDS.sramanera, String(attendees.沙彌));
+      formData.append(ENTRY_IDS.sramanerika, String(attendees.沙彌尼));
+      formData.append(ENTRY_IDS.maleLay, String(attendees.男居士));
+      formData.append(ENTRY_IDS.femaleLay, String(attendees.女居士));
+      if (vehicles.轎車 > 0) formData.append(ENTRY_IDS.sedan, String(vehicles.轎車));
+      if (vehicles.箱型車 > 0) formData.append(ENTRY_IDS.van, String(vehicles.箱型車));
+      if (vehicles.遊覽車 > 0) formData.append(ENTRY_IDS.bus, String(vehicles.遊覽車));
+      if (remarks) formData.append(ENTRY_IDS.remarks, remarks);
+
+      const attendeeLines = Object.entries(attendees)
+        .filter(([, count]) => count > 0)
+        .map(([k, v]) => `${k} ${v} 位`)
+        .join("、");
+
+      const vehicleLines = Object.entries(vehicles)
+        .filter(([, count]) => count > 0)
+        .map(([k, v]) => `${k} ${v} 輛`)
+        .join("、") || "無";
+
+      summaryText.textContent = [
+        "【埔里 正覺精舍 新舊任住持交接陞座典禮 回函】",
+        `參加單位：${orgName}${templeCode ? `（精舍編號：${templeCode}）` : ""}`,
+        `聯絡者：${contactName}`,
+        `手機：${mobileToSend}`,
+        `市內電話：${landlineToSend}`,
+        `參加人數：${attendeeLines}（合計 ${total} 位）`,
+        `車輛：${vehicleLines}`,
+        `備註：${remarks || "無"}`,
+        `填寫時間：${new Date().toLocaleString("zh-TW", { hour12: false })}`
+      ].join("\n");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送出中…";
+
+      try {
+        await fetch(GOOGLE_FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        });
+        modalTitle.textContent = "回函已送出";
+        modalSub.textContent = "感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。";
+        modalHint.innerHTML =
+          "您可點選「複製留存內容」或「列印回函」保存傳統表格。若後續人數或車輛有異動，請來電 <strong>049-2931907</strong> 告知。";
+      } catch {
+        modalTitle.textContent = "送出可能未成功";
+        modalSub.textContent = "目前網路連線異常，請改用以下方式回覆：";
+        modalHint.innerHTML =
+          '請先複製下方內容，或 <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">點此開啟原 Google 表單填寫 ↗</a>，亦可致電 <strong>049-2931907</strong> 告知。';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出回函（寫入 Google 表單）";
+        summaryModal.classList.add("open");
+      }
+    });
+
+    // Modal 操作
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      summaryModal.classList.remove("open");
+    });
+
+    summaryModal.addEventListener("click", (e) => {
+      if (e.target === summaryModal) summaryModal.classList.remove("open");
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryText.textContent);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(summaryText);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+      }
+      const orig = copySummaryBtn.textContent;
+      copySummaryBtn.textContent = "已複製內容";
+      setTimeout(() => { copySummaryBtn.textContent = orig; }, 1800);
+    });
+
+    function printReplyOnly() {
+      syncPrintSheet();
+      window.print();
+    }
+
+    document.getElementById("printBtn").addEventListener("click", printReplyOnly);
+    document.getElementById("printModalBtn").addEventListener("click", () => {
+      summaryModal.classList.remove("open");
+      setTimeout(printReplyOnly, 120);
+    });
   </script>
 </body>
 </html>
