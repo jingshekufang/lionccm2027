@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="only light" />
-  <meta name="theme-color" content="#f7f2e7" />
+  <meta name="theme-color" content="#f4efe2" />
   <meta name="format-detection" content="telephone=no" />
   <title>埔里 正覺精舍｜新舊任住持交接陞座典禮</title>
   <meta name="description" content="埔里正覺精舍謹定於公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時，隆重舉行新舊任住持交接陞座典禮，敬請諸山長老、法師大德、護法檀信親臨觀禮。" />
@@ -12,8 +12,8 @@
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:title" content="埔里 正覺精舍｜新舊任住持交接陞座典禮" />
   <meta property="og:description" content="公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時舉行，敬請諸山長老、法師大德、護法檀信親臨觀禮，並於元月三十一日前線上回覆。" />
-  <!-- 正式上線取得網址後，請取消下方註解並填入完整圖片網址，以利 LINE / 社群分享顯示預覽圖 -->
-  <!-- <meta property="og:image" content="https://您的網域/gate.jpg" /> -->
+  <meta property="og:url" content="https://jingshekufang.github.io/lionccm2027/" />
+  <meta property="og:image" content="https://jingshekufang.github.io/lionccm2027/gate.jpg" />
   <link rel="preload" as="image" href="gate.webp" type="image/webp" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%238c2b24'/%3E%3Crect x='7' y='7' width='50' height='50' fill='none' stroke='%23fdf4e3' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fdf4e3'%3E%E6%AD%A3%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
       --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-print: "Noto Serif TC", "PMingLiU", "DFKai-SB", serif;
 
-      --paper-base: #f7f2e7;
+      --paper-base: #f4efe2;
       --paper-card: rgba(253, 250, 242, var(--card-alpha));
       --env-paper-light: #f0e6d2;
       --env-paper-mid: #eadcc4;
@@ -43,7 +43,7 @@
       --ink-dark: #21170f;
       --ink-body: #33251a;
       --ink-muted: #5d4b3c;
-      --ink-subtle: #7a6959;
+      --ink-subtle: #675647;
 
       --gold: #a57c38;
       --gold-bright: #d4b06b;
@@ -71,7 +71,7 @@
       --bg-parallax: 0px;
 
       /* 宣紙卡片與輸入框透明度 */
-      --card-alpha: 0.90;
+      --card-alpha: 0.93;
       --card-blur: 11px;
       --input-alpha: 0.96;
 
@@ -86,11 +86,13 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html {
-      font-size: 19px;
+      font-size: 118.75%;
       background: var(--paper-base);
       scroll-behavior: smooth;
+      scroll-padding-top: calc(5.2rem + env(safe-area-inset-top));
       scrollbar-width: thin;
       scrollbar-color: rgba(165, 124, 56, 0.42) #f1eadb;
+      scrollbar-gutter: stable;
     }
 
     ::-webkit-scrollbar { width: 9px; height: 9px; }
@@ -210,6 +212,12 @@
       will-change: transform;
       filter: blur(var(--bg-blur-hero)) brightness(1.02) contrast(0.96) saturate(var(--bg-sat-hero));
       transition: opacity 0.65s ease, filter 0.65s ease;
+      animation: gateSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes gateSettle {
+      from { scale: 1.035; }
+      to   { scale: 1; }
     }
 
     body.is-reading .gate-backdrop img {
@@ -263,7 +271,7 @@
       justify-content: space-between;
       gap: 0.75rem;
       padding: max(0.68rem, env(safe-area-inset-top)) max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right)) 0.68rem max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
-      background: linear-gradient(180deg, rgba(247, 242, 231, 0.72) 0%, rgba(247, 242, 231, 0.24) 68%, transparent 100%);
+      background: linear-gradient(180deg, rgba(247, 242, 231, 0.84) 0%, rgba(247, 242, 231, 0.34) 68%, transparent 100%);
       border-bottom: 1px solid transparent;
       transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
     }
@@ -409,12 +417,25 @@
       width: var(--p-size, 10px);
       height: calc(var(--p-size, 10px) * 0.72);
       border-radius: 75% 0 75% 0;
-      background: radial-gradient(circle at 30% 30%, rgba(247, 216, 210, 0.92), rgba(214, 152, 148, 0.62));
-      box-shadow: inset -1px -1px 2px rgba(176, 98, 96, 0.22);
+      background: radial-gradient(circle at 30% 30%, rgba(247, 216, 210, 0.90), rgba(214, 152, 148, 0.58));
+      box-shadow: inset -1px -1px 2px rgba(176, 98, 96, 0.20);
       filter: blur(var(--p-blur, 0px));
       opacity: 0;
       will-change: transform, opacity;
       animation: petalDrift var(--p-dur, 18s) linear var(--p-delay, 0s) infinite;
+    }
+
+    .petal.is-white {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 254, 249, 0.94), rgba(232, 224, 206, 0.64));
+      box-shadow: inset -1px -1px 2px rgba(176, 160, 134, 0.20);
+    }
+
+    .petal.is-mote {
+      width: var(--p-size, 5px);
+      height: var(--p-size, 5px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 214, 152, 0.88) 0%, rgba(212, 176, 107, 0) 72%);
+      box-shadow: none;
     }
 
     @keyframes scrollUnfold {
@@ -452,8 +473,28 @@
         0 4px 0 -1px rgba(244, 236, 220, 0.86),
         0 5px 0 -1px rgba(165, 124, 56, 0.24),
         var(--shadow-card);
-      animation: scrollUnfold 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: scrollUnfold 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    @keyframes heroItemIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow,
+    .hero-title,
+    .hero-subtitle,
+    .hero-date-pill,
+    .hero-meta-row,
+    .hero-actions {
+      animation: heroItemIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-eyebrow   { animation-delay: 0.08s; }
+    .hero-title     { animation-delay: 0.14s; }
+    .hero-subtitle  { animation-delay: 0.20s; }
+    .hero-date-pill { animation-delay: 0.26s; }
+    .hero-meta-row  { animation-delay: 0.32s; }
+    .hero-actions   { animation-delay: 0.38s; }
 
     .hero-side-note {
       position: absolute;
@@ -470,13 +511,23 @@
     }
 
     .hero-side-note::after {
-      content: "";
-      display: inline-block;
-      width: 1px;
-      height: 22px;
-      margin-top: 0.55rem;
-      vertical-align: middle;
-      background: linear-gradient(180deg, rgba(165, 124, 56, 0.58), transparent);
+      content: "吉";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: horizontal-tb;
+      width: 19px;
+      height: 19px;
+      margin-top: 0.58rem;
+      border-radius: 2px;
+      border: 1px solid rgba(140, 43, 36, 0.68);
+      background: rgba(140, 43, 36, 0.08);
+      color: var(--vermilion);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+      opacity: 0.92;
     }
 
     .hero-eyebrow {
@@ -745,8 +796,6 @@
 
     .glass-surface {
       background-color: var(--paper-card);
-      backdrop-filter: blur(var(--card-blur));
-      -webkit-backdrop-filter: blur(var(--card-blur));
     }
 
     .lotus-divider {
@@ -777,12 +826,20 @@
     }
 
     .divider-gem {
-      width: 5px;
-      height: 5px;
+      position: relative;
+      width: 7px;
+      height: 7px;
       transform: rotate(45deg);
-      border: 1px solid var(--gold);
-      opacity: 0.72;
+      border: 1px solid rgba(165, 124, 56, 0.72);
+      opacity: 0.84;
       flex-shrink: 0;
+    }
+
+    .divider-gem::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      background: rgba(140, 43, 36, 0.72);
     }
 
     .section-block { margin-bottom: 1.9rem; scroll-margin-top: calc(4.8rem + env(safe-area-inset-top)); }
@@ -802,8 +859,10 @@
       --seal-op: 0;
       --seal-scale: 1;
       --seal-y: 0px;
-      --flap-deg: -172deg;
+      --flap-deg: 172deg;
       --flap-op: 0;
+      --flap-front-bright: 1;
+      --flap-back-bright: 1;
       --flap-shadow: 0;
       --flap-shadow-sy: 1;
       --letter-y: 0px;
@@ -838,6 +897,10 @@
       pointer-events: none;
     }
 
+    html.js-envelope .env-stage.is-opened .env-seal-disc {
+      animation: none;
+    }
+
     html.js-envelope .env-stage .invitation-outer {
       position: relative;
       z-index: 3;
@@ -859,7 +922,7 @@
       right: calc(-1 * var(--env-bleed));
       bottom: -56px;
       z-index: 0;
-      border-radius: 6px;
+      border-radius: 2px 2px 6px 6px;
       opacity: var(--back-op);
       pointer-events: none;
       border: 1px solid rgba(128, 95, 48, 0.34);
@@ -874,8 +937,8 @@
         linear-gradient(
           180deg,
           var(--env-liner-top) 0%,
-          var(--env-liner-bot) 210px,
-          var(--env-paper-deep) 248px,
+          var(--env-liner-bot) calc(var(--env-flap-h) - 14px),
+          var(--env-paper-deep) calc(var(--env-flap-h) + 24px),
           var(--env-paper-mid) 100%
         );
       box-shadow:
@@ -887,8 +950,8 @@
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 224px;
-      border-radius: 6px 6px 0 0;
+      height: var(--env-flap-h);
+      border-radius: 2px 2px 0 0;
       background-image:
         repeating-linear-gradient(45deg, rgba(229, 194, 122, 0.09) 0 1px, transparent 1px 16px),
         repeating-linear-gradient(-45deg, rgba(229, 194, 122, 0.09) 0 1px, transparent 1px 16px),
@@ -899,7 +962,7 @@
     .env-back::after {
       content: "";
       position: absolute;
-      inset: 222px 0 auto 0;
+      inset: calc(var(--env-flap-h) - 2px) 0 auto 0;
       height: 10px;
       background: linear-gradient(180deg, rgba(56, 18, 12, 0.22) 0%, transparent 100%);
       pointer-events: none;
@@ -917,7 +980,6 @@
       opacity: var(--pocket-op);
       transform: translate3d(0, var(--pocket-y), 0);
       will-change: transform, opacity;
-      filter: drop-shadow(0 -2px 6px rgba(46, 32, 16, 0.09));
     }
 
     .env-pocket-mouth {
@@ -925,6 +987,7 @@
       width: 100%;
       height: var(--env-flap-h);
       display: block;
+      filter: drop-shadow(0 -2px 5px rgba(46, 32, 16, 0.08));
     }
 
     .env-pocket-svg {
@@ -954,9 +1017,61 @@
         radial-gradient(ellipse 65% 45% at 50% 8%, rgba(255, 253, 247, 0.36) 0%, transparent 72%),
         linear-gradient(90deg, rgba(255, 252, 244, 0.34) 0%, rgba(226, 209, 182, 0.10) 49.6%, rgba(92, 62, 28, 0.04) 50%, rgba(214, 194, 162, 0.22) 100%),
         linear-gradient(180deg, var(--env-paper-light) 0%, var(--env-paper-mid) 52%, var(--env-paper-deep) 100%);
+      overflow: hidden;
       box-shadow:
         inset 0 1px 0 rgba(255, 253, 246, 0.55),
         inset 0 -22px 40px rgba(72, 48, 22, 0.085);
+    }
+
+    .env-pocket-body::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(165, 124, 56, 0.24);
+      outline: 1px solid rgba(255, 253, 246, 0.48);
+      outline-offset: -3px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .env-pocket-body::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 170px;
+      background:
+        linear-gradient(156deg, rgba(128, 95, 48, 0.055) 0 49.4%, rgba(255, 253, 246, 0.42) 49.6% 50%, transparent 50.4%) left bottom / 50% 100% no-repeat,
+        linear-gradient(-156deg, rgba(128, 95, 48, 0.055) 0 49.4%, rgba(255, 253, 246, 0.42) 49.6% 50%, transparent 50.4%) right bottom / 50% 100% no-repeat;
+      pointer-events: none;
+    }
+
+    .env-pocket-watermark {
+      position: absolute;
+      top: 382px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(184px, 46%);
+      height: auto;
+      color: rgba(128, 95, 48, 0.085);
+      filter: drop-shadow(0 1px 0 rgba(255, 253, 246, 0.72));
+      pointer-events: none;
+    }
+
+    .env-pocket-corner-tag {
+      position: absolute;
+      top: 496px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      color: rgba(93, 75, 60, 0.66);
+      padding-bottom: 0.16rem;
+      border-bottom: 1px solid rgba(165, 124, 56, 0.34);
+      pointer-events: none;
     }
 
     /* 袋面典雅直書題簽（符傳統封口面禮俗：謹緘） */
@@ -982,6 +1097,8 @@
         0 8px 20px rgba(46, 32, 16, 0.10);
       border-radius: 2px;
       text-align: center;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .env-pl-sub {
@@ -1037,7 +1154,7 @@
       right: calc(-1 * var(--env-bleed));
       height: var(--env-flap-h);
       z-index: 9;
-      perspective: 1650px;
+      perspective: 1900px;
       pointer-events: none;
     }
 
@@ -1051,13 +1168,13 @@
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
       transform: rotateX(var(--flap-deg));
-      opacity: var(--flap-op);
       will-change: transform;
     }
 
     .env-flap-face {
       position: absolute;
       inset: 0;
+      opacity: var(--flap-op);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
     }
@@ -1066,13 +1183,13 @@
 
     .env-flap-front {
       transform: translateZ(1px);
-      filter: drop-shadow(0 3px 6px rgba(46, 32, 16, 0.14));
+      filter: brightness(var(--flap-front-bright, 1)) drop-shadow(0 3px 6px rgba(46, 32, 16, 0.14));
     }
 
-    /* 背面以 rotateY(180deg) 旋轉：搭配外層 rotateX(-172deg) 後尖端朝上、方向精準 */
+    /* 背面以 rotateY(180deg) 旋轉：搭配外層 rotateX(172deg) 朝讀者掀開，尖端朝上 */
     .env-flap-back {
       transform: rotateY(180deg) translateZ(1px);
-      filter: drop-shadow(0 -2px 8px rgba(46, 32, 16, 0.16));
+      filter: brightness(var(--flap-back-bright, 1)) drop-shadow(0 -2px 8px rgba(46, 32, 16, 0.16));
     }
 
     /* 封口朱紅圓印封緘（可點擊直接展函） */
@@ -1163,19 +1280,21 @@
     }
 
     .env-seal-hint {
-      font-family: var(--font-sans);
-      font-size: 0.81rem;
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      padding: 0.18rem 0.68rem;
-      border-radius: 999px;
-      background: rgba(253, 249, 240, 0.94);
+      letter-spacing: 0.22em;
+      padding: 0.22rem 0.82rem 0.22rem 1.04rem;
+      border-radius: 2px;
+      background: rgba(253, 249, 240, 0.96);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(165, 124, 56, 0.4);
-      color: var(--ink-muted);
+      border: 1px solid rgba(165, 124, 56, 0.50);
+      outline: 1px solid rgba(255, 253, 248, 0.82);
+      outline-offset: -3px;
+      color: var(--ink-dark);
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(46, 32, 16, 0.09);
+      box-shadow: 0 2px 8px rgba(46, 32, 16, 0.10);
     }
 
     /* =====================================================
@@ -1183,6 +1302,7 @@
        ===================================================== */
     .invitation-outer {
       position: relative;
+      background-color: rgba(253, 251, 245, var(--card-alpha));
       padding: 11px;
       border-radius: var(--radius-card);
       box-shadow:
@@ -1233,7 +1353,7 @@
 
     .inv-watermark {
       position: absolute;
-      top: 50%;
+      top: 41%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: min(440px, 76%);
@@ -1263,6 +1383,19 @@
       text-shadow:
         0 1px 0 rgba(255, 253, 248, 0.78),
         0 2px 6px rgba(140, 43, 36, 0.08);
+    }
+
+    .inv-title:focus { outline: none; }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .inv-title {
+        background: linear-gradient(180deg, #9c3027 0%, #86261f 55%, #6f1d17 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.78));
+      }
     }
 
     .inv-title-rule {
@@ -1310,6 +1443,7 @@
       line-break: strict;
       overflow-wrap: break-word;
       hanging-punctuation: allow-end;
+      text-wrap: pretty;
     }
 
     .inv-body p { margin: 0 0 0.42rem; }
@@ -1331,7 +1465,7 @@
     .dh-mark {
       display: inline;
       font-size: 0.62em;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1;
       letter-spacing: 0;
       vertical-align: 0.68em;
@@ -1346,17 +1480,23 @@
       margin: 0 0.02em 0 0.12em;
     }
 
+    /* ZJ_POLISH_PATCH_V3 */
     .stacked-chars {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      line-height: 1.02;
-      font-size: 0.62em;
-      font-weight: 700;
-      margin: 0 0.14em;
-      transform: translateY(-0.06em);
+      display: inline-block;
+      font-size: 0.66em;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: 0;
+      color: var(--ink-dark);
+      text-align: center;
+      vertical-align: -0.365em;
+      margin: 0 0.16em;
+      white-space: nowrap;
+    }
+
+    .stacked-chars > span {
+      display: block;
+      line-height: 1.12;
     }
 
     .inv-prayer {
@@ -1366,6 +1506,8 @@
       letter-spacing: 0.12em;
       text-shadow: 0 1px 0 rgba(255, 253, 248, 0.72);
     }
+
+    .inv-wish-lead { margin-top: 0.72rem !important; }
 
     .inv-signature-row {
       max-width: 740px;
@@ -1381,12 +1523,25 @@
       line-height: 1.5;
     }
 
+    .inv-date-em {
+      color: var(--ink-dark);
+      font-weight: 700;
+    }
+
     .inv-sig-main {
       display: block;
       font-size: clamp(1.16rem, 2.5vw, 1.5rem);
       font-weight: 700;
       color: var(--vermilion);
       letter-spacing: 0.14em;
+    }
+
+    .inv-sig-verb {
+      margin-left: 0.68em;
+      font-size: 0.86em;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.16em;
     }
 
     .inv-sig-date {
@@ -1478,9 +1633,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.25rem 0.52rem;
+      padding-bottom: 0.34rem;
     }
-
-    .temple-info-grid dd { padding-bottom: 0.34rem; }
     .temple-info-grid dt:not(:nth-last-child(2)),
     .temple-info-grid dd:not(:last-child) {
       border-bottom: 1px dotted rgba(165, 124, 56, 0.24);
@@ -1532,6 +1686,7 @@
        ===================================================== */
     .rsvp-card {
       position: relative;
+      background-color: rgba(249, 243, 230, var(--card-alpha));
       border: 1px solid var(--gold-line);
       border-radius: var(--radius-card);
       box-shadow:
@@ -1579,6 +1734,121 @@
       line-height: 1.8;
       line-break: strict;
       text-wrap: pretty;
+    }
+
+    .rsvp-timeline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.35rem;
+      max-width: 720px;
+      margin: 0 auto 1.35rem;
+      padding: 0.82rem 0.9rem;
+      border-top: 1px solid rgba(165, 124, 56, 0.24);
+      border-bottom: 1px solid rgba(165, 124, 56, 0.24);
+      background: rgba(165, 124, 56, 0.03);
+      font-family: var(--font-sans);
+    }
+
+    .tl-step {
+      flex: 0 1 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.14rem;
+      color: var(--ink-subtle);
+      min-width: 0;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-bottom: 0.22rem;
+      border: 1.5px solid rgba(165, 124, 56, 0.58);
+      background: #fdfaf2;
+    }
+
+    .tl-rail {
+      flex: 1 1 28px;
+      height: 1px;
+      margin-top: 5px;
+      min-width: 14px;
+      background: linear-gradient(90deg, rgba(165, 124, 56, 0.32), rgba(165, 124, 56, 0.52), rgba(165, 124, 56, 0.32));
+    }
+
+    .tl-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+    }
+
+    .tl-label {
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .tl-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--vermilion);
+      line-height: 1.25;
+      min-height: 1em;
+    }
+
+    .tl-step.is-active .tl-dot {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 3px rgba(140, 43, 36, 0.16);
+    }
+
+    .tl-step.is-active .tl-date,
+    .tl-step.is-active .tl-label {
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .tl-step.is-done .tl-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .noscript-note {
+      margin-top: 1.1rem;
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--vermilion);
+      background: rgba(140, 43, 36, 0.06);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--ink-dark);
+      line-height: 1.7;
+    }
+
+    .footer-share-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--vermilion);
+      font-weight: 600;
+      border-bottom: 1px dashed rgba(140, 43, 36, 0.38);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .footer-share-btn:hover {
+      border-bottom-style: solid;
+      border-bottom-color: var(--vermilion);
+    }
+
+    @media (max-width: 720px) {
+      .rsvp-timeline { padding: 0.68rem 0.38rem; gap: 0.15rem; }
+      .tl-date { font-size: 0.74rem; letter-spacing: 0.01em; }
+      .tl-label { font-size: 0.76rem; }
+      .tl-sub { font-size: 0.72rem; }
+      .tl-rail { min-width: 10px; }
     }
 
     .phase-banner {
@@ -1673,6 +1943,42 @@
       font-weight: 400;
       letter-spacing: 0.03em;
       color: var(--ink-subtle);
+    }
+
+    .form-section-title.has-num::before { display: none; }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.56em;
+      height: 1.56em;
+      border: 1px solid rgba(140, 43, 36, 0.56);
+      border-radius: 2px;
+      background: rgba(140, 43, 36, 0.06);
+      box-shadow: inset 0 0 0 2px rgba(253, 250, 242, 0.85);
+      color: var(--vermilion);
+      font-family: var(--font-serif);
+      font-size: 0.78em;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--ink-subtle);
+      border-color: rgba(128, 95, 48, 0.34);
+      border-style: dashed;
+      font-weight: 500;
+    }
+
+    .btn-quiet:hover:not(:disabled) {
+      background: rgba(140, 43, 36, 0.06);
+      color: var(--vermilion);
+      border-color: rgba(140, 43, 36, 0.45);
+      border-style: solid;
     }
 
     .contact-row-1 {
@@ -1978,24 +2284,6 @@
 
     .form-error.show { display: block; animation: fadeSoft 0.24s ease both; }
 
-    .btn-gold-outline {
-      background: rgba(253, 248, 236, 0.94);
-      color: var(--vermilion);
-      border-color: rgba(140, 43, 36, 0.46);
-      box-shadow:
-        inset 0 0 0 1px rgba(165, 124, 56, 0.22),
-        0 2px 6px rgba(46, 32, 16, 0.06);
-    }
-
-    .btn-gold-outline:hover:not(:disabled) {
-      background: #fffcf3;
-      border-color: var(--vermilion);
-      box-shadow:
-        inset 0 0 0 1px rgba(165, 124, 56, 0.34),
-        0 4px 12px rgba(96, 26, 21, 0.12);
-      transform: translateY(-1px);
-    }
-
     .saved-draft-banner {
       display: none;
       align-items: center;
@@ -2045,23 +2333,6 @@
     .form-actions-sub { margin-top: 0.72rem; }
     .form-actions-sub .btn { padding: 0.52rem 1.48rem; font-size: 0.94rem; }
 
-    .prefill-fallback {
-      display: none;
-      margin: 0.95rem auto 0;
-      max-width: 620px;
-      padding: 0.56rem 0.95rem;
-      border-radius: var(--radius-ui);
-      border: 1px dashed rgba(165, 124, 56, 0.44);
-      background: rgba(165, 124, 56, 0.055);
-      text-align: center;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      line-height: 1.62;
-    }
-
-    .prefill-fallback.show { display: block; }
-
     .rsvp-footer-note {
       margin-top: 1.45rem;
       padding-top: 1.15rem;
@@ -2082,7 +2353,7 @@
       z-index: 2;
       padding: 2rem max(1.25rem, env(safe-area-inset-right)) calc(2.6rem + env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
       text-align: center;
-      background-color: rgba(250, 245, 234, var(--card-alpha));
+      background-color: rgba(241, 233, 218, var(--card-alpha));
       backdrop-filter: blur(var(--card-blur));
       -webkit-backdrop-filter: blur(var(--card-blur));
       color: var(--ink-body);
@@ -2350,7 +2621,7 @@
         --env-flap-h: 158px;
         --env-bleed: 4px;
       }
-      html { font-size: 17px; }
+      html { font-size: 106.25%; }
       .gate-backdrop img { object-position: 58% 36%; }
       .top-nav { padding: max(0.56rem, env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) 0.56rem max(0.85rem, env(safe-area-inset-left)); }
       .top-nav.scrolled { padding: max(0.5rem, env(safe-area-inset-top)) max(0.85rem, env(safe-area-inset-right)) 0.5rem max(0.85rem, env(safe-area-inset-left)); }
@@ -2374,7 +2645,8 @@
       .env-seal-disc { width: 60px; height: 60px; }
       .env-seal-char { font-size: 1.44rem; }
       .temple-info-grid { grid-template-columns: 1fr; gap: 0.1rem 0; }
-      .temple-info-grid dt { border-bottom: none; padding-bottom: 0; }
+      .temple-info-grid dt,
+      .temple-info-grid dt:not(:nth-last-child(2)) { border-bottom: none; padding-bottom: 0; }
       .temple-info-grid dd { margin-bottom: 0.42rem; }
       .contact-row-1,
       .contact-row-2,
@@ -2410,12 +2682,174 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
         transition-duration: 0.01ms !important;
       }
       .hero-petals,
       .hero-scroll-cue { display: none !important; }
       html.js-reveal .reveal-block { opacity: 1 !important; transform: none !important; }
     }
+
+    /* === ZJ_POLISH_PATCH_V1：精修質感、無障礙、信封啟封光暈與表單引導 === */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .inv-title::selection {
+      -webkit-text-fill-color: var(--ink-dark);
+      color: var(--ink-dark);
+      background: rgba(165, 124, 56, 0.24);
+    }
+
+    @media (forced-colors: active) {
+      .inv-title { background: none; color: CanvasText; }
+    }
+
+    /* 埔里手工「灑金棉宣」極淡霧面泥金微粒 */
+    .invitation-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 1.5px at 8% 12%, rgba(188, 146, 70, 0.20), transparent),
+        radial-gradient(3px 1.8px at 91% 9%, rgba(188, 146, 70, 0.16), transparent),
+        radial-gradient(1.6px 1.6px at 14% 38%, rgba(188, 146, 70, 0.14), transparent),
+        radial-gradient(2.5px 1.4px at 86% 42%, rgba(188, 146, 70, 0.15), transparent),
+        radial-gradient(1.8px 2.2px at 19% 76%, rgba(188, 146, 70, 0.13), transparent),
+        radial-gradient(2.8px 1.5px at 82% 84%, rgba(188, 146, 70, 0.16), transparent),
+        radial-gradient(1.5px 1.5px at 52% 6%, rgba(188, 146, 70, 0.12), transparent),
+        radial-gradient(2px 1.2px at 44% 94%, rgba(188, 146, 70, 0.13), transparent);
+      background-size: 100% 100%;
+    }
+
+    .inv-watermark {
+      opacity: 0.042;
+      -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 32%, transparent 74%);
+    }
+
+    .inv-body { hanging-punctuation: first allow-end; }
+
+    /* 進入閱讀區後暫停首屏外花瓣動畫，省電更順暢 */
+    body.is-reading .petal { animation-play-state: paused; }
+
+    /* 揭封時的淡金暈環擴散 */
+    .env-seal-btn::before {
+      content: "";
+      position: absolute;
+      top: 0.2rem;
+      left: 50%;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 176, 107, 0.85);
+      transform: translateX(-50%) scale(var(--seal-ring-scale, 1));
+      opacity: var(--seal-ring-op, 0);
+      pointer-events: none;
+    }
+
+    /* 表單焦點與合計 > 0 溫潤回饋 */
+    .field label { transition: color 0.2s ease; }
+    .field:focus-within label { color: var(--vermilion); }
+
+    .inline-counter.total-row.is-positive {
+      background: linear-gradient(180deg, rgba(140, 43, 36, 0.095) 0%, rgba(165, 124, 56, 0.105) 100%);
+      border-top-color: rgba(140, 43, 36, 0.34);
+      border-bottom-color: rgba(140, 43, 36, 0.72);
+    }
+
+    /* 下方附註降噪，增加表單呼吸留白 */
+    .rsvp-login-hint {
+      border-left: none;
+      border-top: 1px dashed rgba(165, 124, 56, 0.34);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding: 0.85rem 0.25rem 0;
+    }
+
+    @media (max-width: 720px) {
+      .env-pocket-watermark { top: 326px; width: 152px; }
+      .env-pocket-corner-tag { top: 422px; }
+      .env-seal-btn::before { width: 60px; height: 60px; }
+      .inv-sig-main { font-size: clamp(0.95rem, 4.4vw, 1.08rem); }
+    }
+
+    /* 矮筆電首屏讓山門照片多留白呼吸 */
+    @media (max-height: 760px) and (min-width: 721px) {
+      .hero { padding-top: 4.3rem; }
+      .hero-card { padding: 1.15rem 2.4rem 1.25rem; }
+      .hero-date-pill { margin: 0.56rem auto 0.38rem; }
+      .hero-meta-row { margin-bottom: 0.72rem; }
+    }
+
+    /* === ZJ_POLISH_PATCH_V2：錦紋連貫、雙層疊紙、右上關閉鍵與層級微修 === */
+    .env-flap-brocade {
+      position: absolute;
+      inset: 0;
+      clip-path: url(#envFlapClip);
+      background:
+        repeating-linear-gradient(45deg, rgba(229, 194, 122, 0.13) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(-45deg, rgba(229, 194, 122, 0.13) 0 1px, transparent 1px 16px),
+        radial-gradient(ellipse 75% 70% at 50% 34%, rgba(255, 226, 172, 0.14) 0%, transparent 72%),
+        linear-gradient(180deg, #561913 0%, #76261f 56%, #8c3329 100%);
+      pointer-events: none;
+    }
+
+    .env-flap-trim { position: relative; z-index: 1; }
+
+    .inv-title-rule { position: relative; z-index: 1; }
+
+    .invitation-outer {
+      box-shadow:
+        0 4px 0 -1px rgba(248, 242, 228, 0.94),
+        0 5px 0 -1px rgba(140, 43, 36, 0.24),
+        0 9px 0 -2px rgba(242, 233, 214, 0.88),
+        0 10px 0 -2px rgba(165, 124, 56, 0.22),
+        var(--shadow-card);
+    }
+
+    .inv-signature-row { gap: 0.72rem; }
+    .hero-side-note::after { margin: 0.58rem auto 0; }
+
+    .modal-box { position: relative; }
+    .modal-close-x {
+      position: absolute;
+      top: 0.78rem;
+      right: 0.82rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(165, 124, 56, 0.32);
+      border-radius: 50%;
+      background: rgba(255, 253, 248, 0.88);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .modal-close-x:hover {
+      background: rgba(140, 43, 36, 0.08);
+      border-color: rgba(140, 43, 36, 0.45);
+      color: var(--vermilion);
+    }
+
+    .footer-meta .nowrap-chunk { white-space: nowrap; }
 
     /* =====================================================
        13. 列印模式：強制直向 A4 單一扁平表格
@@ -2447,6 +2881,8 @@
         width: 100% !important;
         max-width: 100% !important;
         padding: 6mm 7mm !important;
+        border: 0.9pt dashed #666 !important;
+        border-radius: 1mm;
         font-family: var(--font-print);
         color: #000;
         -webkit-print-color-adjust: exact;
@@ -2456,6 +2892,7 @@
       }
 
       .pr-cut-tip { font-size: 8pt; color: #555; margin-bottom: 2mm; letter-spacing: 0.06em; }
+      .pr-date-line { font-size: 8.8pt; color: #222; letter-spacing: 0.04em; margin-top: 1.2mm; white-space: nowrap; }
 
       .pr-header {
         display: grid;
@@ -2489,7 +2926,7 @@
       .pr-online-note strong { font-size: 9.8pt; display: block; margin-bottom: 0.5mm; }
       .pr-qr-img { width: 17mm; height: 17mm; display: block; margin: 1mm 0 0 auto; }
 
-      .pr-table-wrap { width: 100%; border: 1.8pt solid #000; break-inside: avoid; page-break-inside: avoid; }
+      .pr-table-wrap { width: 100%; border: 1.8pt solid #000; outline: 0.7pt solid #000; outline-offset: 1.4pt; break-inside: avoid; page-break-inside: avoid; }
       .pr-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; }
       .pr-table th,
       .pr-table td {
@@ -2519,7 +2956,7 @@
         white-space: nowrap;
       }
       .pr-count-val { font-weight: 700; min-width: 1.6em; text-align: center; display: inline-block; }
-      .pr-total-td { background: #ededed !important; }
+      .pr-total-td { background: #ededed !important; font-weight: 700; }
 
       .pr-vehicles { display: flex; align-items: center; justify-content: space-around; padding: 3.4mm 2.5mm; font-size: 11.8pt; }
       .pr-blank-line { display: inline-block; min-width: 15mm; border-bottom: 1pt solid #000; text-align: center; font-weight: 700; line-height: 1.25; margin: 0 1mm; }
@@ -2555,12 +2992,12 @@
 
     <header class="hero" id="top">
       <div class="hero-petals" aria-hidden="true">
-        <span class="petal" style="left:11%; --p-size:11px; --p-dx:120px; --p-rot:210deg; --p-dur:19s; --p-delay:-3s; --p-op:0.36; --p-blur:0px;"></span>
-        <span class="petal" style="left:26%; --p-size:7px;  --p-dx:165px; --p-rot:-190deg; --p-dur:25s; --p-delay:-11s; --p-op:0.24; --p-blur:0.9px;"></span>
-        <span class="petal" style="left:45%; --p-size:9px;  --p-dx:110px; --p-rot:260deg; --p-dur:21s; --p-delay:-7s; --p-op:0.28; --p-blur:0.3px;"></span>
-        <span class="petal" style="left:64%; --p-size:6px;  --p-dx:-75px; --p-rot:195deg; --p-dur:27s; --p-delay:-18s; --p-op:0.20; --p-blur:1.1px;"></span>
-        <span class="petal" style="left:78%; --p-size:10px; --p-dx:-96px; --p-rot:-220deg; --p-dur:23s; --p-delay:-15s; --p-op:0.28; --p-blur:0.2px;"></span>
-        <span class="petal" style="left:89%; --p-size:8px;  --p-dx:-68px; --p-rot:240deg; --p-dur:26s; --p-delay:-5s; --p-op:0.22; --p-blur:0.7px;"></span>
+        <span class="petal is-white" style="left:10%; --p-size:11px; --p-dx:110px; --p-rot:210deg; --p-dur:20s; --p-delay:-3s; --p-op:0.42; --p-blur:0px;"></span>
+        <span class="petal is-mote"  style="left:23%; --p-size:8px;  --p-dx:75px;  --p-rot:0deg;    --p-dur:28s; --p-delay:-11s; --p-op:0.46; --p-blur:1.2px;"></span>
+        <span class="petal"          style="left:41%; --p-size:9px;  --p-dx:105px; --p-rot:250deg; --p-dur:22s; --p-delay:-7s; --p-op:0.24; --p-blur:0.4px;"></span>
+        <span class="petal is-white" style="left:66%; --p-size:8px;  --p-dx:-72px; --p-rot:195deg; --p-dur:26s; --p-delay:-18s; --p-op:0.34; --p-blur:0.8px;"></span>
+        <span class="petal is-mote"  style="left:79%; --p-size:7px;  --p-dx:-60px; --p-rot:0deg;    --p-dur:30s; --p-delay:-15s; --p-op:0.42; --p-blur:1.4px;"></span>
+        <span class="petal"          style="left:90%; --p-size:8px;  --p-dx:-64px; --p-rot:-220deg; --p-dur:25s; --p-delay:-5s; --p-op:0.20; --p-blur:0.6px;"></span>
       </div>
 
       <div class="hero-card laid-paper">
@@ -2584,11 +3021,11 @@
             <span>加入行事曆：</span>
             <a class="cal-btn" id="googleCalLink" target="_blank" rel="noopener noreferrer" href="#">Google 日曆</a>
             <span class="cal-sep" aria-hidden="true">｜</span>
-            <button type="button" class="cal-btn" id="downloadIcsBtn">下載 .ics</button>
+            <button type="button" class="cal-btn" id="downloadIcsBtn" title="下載 .ics 行事曆檔">手機行事曆</button>
           </div>
         </div>
         <div class="hero-actions">
-          <a href="#invitation" class="btn btn-outline-dark">敬邀函</a>
+          <a href="#invitation" class="btn btn-outline-dark">恭閱敬邀函</a>
           <a href="#rsvp" class="btn btn-primary" id="heroCtaBtn">填寫線上回函</a>
         </div>
       </div>
@@ -2642,7 +3079,7 @@
                   <circle cx="24.6" cy="95.4" r="2.6" fill="currentColor"/>
                 </svg>
 
-                <h2 class="inv-title" id="invTitle">敬邀</h2>
+                <h2 class="inv-title" id="invTitle" tabindex="-1">敬邀</h2>
                 <div class="inv-title-rule" aria-hidden="true"><span></span></div>
 
                 <div class="inv-body">
@@ -2653,9 +3090,9 @@
                   <p>領眾薰修，培育僧材，不遺餘力。今任期屆滿，</p>
                   <p>功成身退，山門法脈續傳，特禮請</p>
                   <p><span class="inv-highlight dharma-name"><span class="dh-mark dh-up">上</span>天<span class="dh-mark dh-down">下</span>因法師</span>接任第十二任住持。</p>
-                  <p>謹定於公元二〇二七年三月二十八日</p>
-                  <p>（農曆二月廿一日）星期日上午八時，</p>
-                  <p>於敝精舍隆重舉行<span class="stacked-chars" aria-label="新舊"><span>新</span><span>舊</span></span>任住持交接陞座典禮。</p>
+                  <p class="inv-date-em">謹定於公元二〇二七年三月二十八日</p>
+                  <p class="inv-date-em">（農曆二月廿一日）星期日上午八時，</p>
+                  <p>於敝精舍隆重舉行<span class="sr-only">新舊</span><span class="stacked-chars" aria-hidden="true"><span>新</span><span>舊</span></span>任住持交接陞座典禮。</p>
 
                   <div class="inv-break"></div>
 
@@ -2663,13 +3100,13 @@
                   <p>恭請諸山長老、法師大德、護法檀信親臨觀禮，</p>
                   <p>共襄盛舉，同霑法益，以此功德迴向</p>
                   <p class="inv-prayer"><span class="nowrap-chunk">佛日增輝　法輪常轉</span><span class="couplet-sep" aria-hidden="true">　</span><span class="nowrap-chunk">律海澄清　四眾安和</span></p>
-                  <p>恭　祝</p>
+                  <p class="inv-wish-lead">恭　祝</p>
                   <p>身躬康泰　道業圓成</p>
                 </div>
 
                 <div class="inv-signature-row">
                   <div class="inv-sig-text">
-                    <span class="inv-sig-main">埔里 正覺精舍　敬邀</span>
+                    <span class="inv-sig-main">埔里 正覺精舍<span class="inv-sig-verb">敬邀</span></span>
                     <span class="inv-sig-date">歲次丁未年仲春</span>
                   </div>
                   <!-- 若有實體印章去背 PNG（如 seal.png），可取代下方 SVG 為：<img class="seal-stamp" src="seal.png" alt="正覺精舍印章" /> -->
@@ -2677,7 +3114,7 @@
                     <defs>
                       <filter id="sealInk" x="-10%" y="-10%" width="120%" height="120%">
                         <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise"/>
-                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G"/>
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.82" xChannelSelector="R" yChannelSelector="G"/>
                       </filter>
                     </defs>
                     <g filter="url(#sealInk)">
@@ -2685,10 +3122,10 @@
                       <rect x="8.5" y="8.5" width="47" height="47" fill="none" stroke="#fdf4e3" stroke-width="1.6"/>
                       <line x1="32" y1="10.5" x2="32" y2="53.5" stroke="#fdf4e3" stroke-opacity="0.32" stroke-width="0.9"/>
                       <line x1="10.5" y1="32" x2="53.5" y2="32" stroke="#fdf4e3" stroke-opacity="0.32" stroke-width="0.9"/>
-                      <text x="42.5" y="26.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">正</text>
-                      <text x="42.5" y="48.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">覺</text>
-                      <text x="21.5" y="26.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">精</text>
-                      <text x="21.5" y="48.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">舍</text>
+                      <text x="42.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">正</text>
+                      <text x="42.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">覺</text>
+                      <text x="21.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">精</text>
+                      <text x="21.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">舍</text>
                       <circle cx="14" cy="11" r="0.85" fill="#fdf4e3" opacity="0.55"/>
                       <circle cx="51" cy="52" r="0.9" fill="#fdf4e3" opacity="0.5"/>
                       <circle cx="54" cy="22" r="0.65" fill="#fdf4e3" opacity="0.45"/>
@@ -2700,7 +3137,7 @@
                 <div class="inv-notes">
                   <p><strong>敬及：</strong>午前謹備素筵供眾。</p>
                   <p class="note-no-flower"><strong>備註：</strong>懇辭花圈、花籃、喜幛。</p>
-                  <p>內附回函，請於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。或者來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知，謝謝！</p>
+                  <p>隨函敬附回函，請於<strong>元月三十一日前</strong>（國曆 1 月 31 日）於下方回覆，以俾安排籌備工作。或者來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知，謝謝！</p>
 
                   <div class="temple-info-box">
                     <dl class="temple-info-grid">
@@ -2757,11 +3194,20 @@
                   <path d="M 0 0 L 500 132 L 1000 0" fill="none" stroke="rgba(165, 124, 56, 0.62)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
                   <path d="M 0 4 L 500 136 L 1000 4" fill="none" stroke="rgba(255, 253, 246, 0.65)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
                   <path d="M 0 11 L 500 143 L 1000 11" fill="none" stroke="rgba(165, 124, 56, 0.18)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-                  <line x1="0" y1="0" x2="0" y2="224" stroke="rgba(128, 95, 48, 0.36)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-                  <line x1="1000" y1="0" x2="1000" y2="224" stroke="rgba(128, 95, 48, 0.36)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                  <line x1="0.5" y1="0" x2="0.5" y2="224" stroke="rgba(128, 95, 48, 0.36)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+                  <line x1="999.5" y1="0" x2="999.5" y2="224" stroke="rgba(128, 95, 48, 0.36)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
                 </svg>
               </div>
-              <div class="env-pocket-body"></div>
+              <div class="env-pocket-body">
+                <svg class="env-pocket-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="60" cy="60" r="46"/>
+                  <circle cx="60" cy="60" r="39"/>
+                  <circle cx="60" cy="60" r="12"/>
+                  <circle cx="60" cy="60" r="5"/>
+                  <path d="M60 6v42M60 72v42M6 60h42M72 60h42M21.8 21.8l29.7 29.7M68.5 68.5l29.7 29.7M98.2 21.8L68.5 51.5M51.5 68.5L21.8 98.2"/>
+                </svg>
+                <span class="env-pocket-corner-tag">歲次丁未・仲春謹啟</span>
+              </div>
               <div class="env-pocket-label">
                 <span class="env-pl-sub">歲次丁未・謹緘</span>
                 <span class="env-pl-main">埔里 正覺精舍</span>
@@ -2795,29 +3241,13 @@
                   </svg>
                 </div>
                 <div class="env-flap-face env-flap-back">
-                  <svg viewBox="0 0 1000 224" preserveAspectRatio="none">
+                  <div class="env-flap-brocade" aria-hidden="true"></div>
+                  <svg class="env-flap-trim" viewBox="0 0 1000 224" preserveAspectRatio="none">
                     <defs>
-                      <linearGradient id="envFlapInner" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#561913"/>
-                        <stop offset="56%" stop-color="#76261f"/>
-                        <stop offset="100%" stop-color="#8c3329"/>
-                      </linearGradient>
-                      <radialGradient id="envLinerSheen" cx="50%" cy="32%" r="60%">
-                        <stop offset="0%" stop-color="rgba(255, 226, 172, 0.14)"/>
-                        <stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>
-                      </radialGradient>
-                      <pattern id="envLinerPattern" width="32" height="32" patternUnits="userSpaceOnUse">
-                        <path d="M16 2 L30 16 L16 30 L2 16 Z" fill="none" stroke="rgba(229, 194, 122, 0.24)" stroke-width="1"/>
-                        <circle cx="16" cy="16" r="2.2" fill="rgba(229, 194, 122, 0.18)"/>
-                        <circle cx="0" cy="0" r="1.2" fill="rgba(229, 194, 122, 0.15)"/>
-                        <circle cx="32" cy="0" r="1.2" fill="rgba(229, 194, 122, 0.15)"/>
-                        <circle cx="0" cy="32" r="1.2" fill="rgba(229, 194, 122, 0.15)"/>
-                        <circle cx="32" cy="32" r="1.2" fill="rgba(229, 194, 122, 0.15)"/>
-                      </pattern>
+                      <clipPath id="envFlapClip" clipPathUnits="objectBoundingBox">
+                        <path d="M 0 0 L 1 0 L 0.548 0.9018 Q 0.5 0.9911 0.452 0.9018 Z"/>
+                      </clipPath>
                     </defs>
-                    <path d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="url(#envFlapInner)"/>
-                    <path d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="url(#envLinerPattern)"/>
-                    <path d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="url(#envLinerSheen)"/>
                     <path d="M 28 10 L 972 10 L 538 188 Q 500 204 462 188 Z" fill="none" stroke="rgba(229, 194, 122, 0.60)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
                   </svg>
                 </div>
@@ -2830,7 +3260,7 @@
                 <span class="env-seal-ring" aria-hidden="true"></span>
                 <span class="env-seal-char">正</span>
               </span>
-              <span class="env-seal-hint">輕滑展箋・或點此啟封</span>
+              <span class="env-seal-hint">輕滑・或點此啟封</span>
             </button>
 
           </div>
@@ -2858,9 +3288,30 @@
               <h2 id="rsvpHeading">回　函</h2>
               <div class="inv-title-rule rsvp-rule" aria-hidden="true"><span></span></div>
               <p>
-                每一單位敬請由一位代表填寫，並於<strong>元月三十一日前</strong>回覆，以俾安排籌備工作。<br />
-                線上送出後資料將直接寫入精舍 Google 表單統計，<strong>毋須再寄回函</strong>；所填資料僅供本次典禮聯繫與籌備之用。
+                每一單位敬請由一位代表填寫，並於<strong>元月三十一日前</strong>（國曆 1 月 31 日）回覆，以俾安排籌備工作。<br />
+                線上送出後資料將自動登記並防重複（同單位與聯絡電話重送將自動更新為最新資料）；<strong>毋須再寄回函</strong>，所填資料僅供本次典禮聯繫與籌備之用。
               </p>
+            </div>
+
+            <div class="rsvp-timeline" id="rsvpTimeline" aria-label="典禮籌備時程">
+              <div class="tl-step" data-step="reply">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date">即日起</span>
+                <span class="tl-label">線上／來電回覆</span>
+                <span class="tl-sub" id="tlDeadlineSub"></span>
+              </div>
+              <span class="tl-rail" aria-hidden="true"></span>
+              <div class="tl-step" data-step="deadline">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date">國曆 1/31（農 12/24）</span>
+                <span class="tl-label">回函截止</span>
+              </div>
+              <span class="tl-rail" aria-hidden="true"></span>
+              <div class="tl-step" data-step="ceremony">
+                <span class="tl-dot" aria-hidden="true"></span>
+                <span class="tl-date">國曆 3/28（農 2/21）</span>
+                <span class="tl-label">陞座典禮 08:00</span>
+              </div>
             </div>
 
             <div class="phase-banner" id="phaseBanner" role="status"></div>
@@ -2873,43 +3324,43 @@
 
             <div class="form-notice">
               <span class="form-notice-icon" aria-hidden="true">❖</span>
-              <div>填妥後按<strong>「送出回函」</strong>即可傳送至 Google 表單；若欲印出寄回，請按<strong>「列印回函」</strong>（<strong>只會印出標準傳統回函表格</strong>）。</div>
+              <div>填妥後按<strong>「送出回函」</strong>即可完成登記；日後若人數或電話需更正，以<strong>相同「參加單位＋聯絡電話」修改重送</strong>即可自動更新。若欲印出寄回，請按<strong>「列印回函」</strong>（<strong>只會印出標準傳統回函表格</strong>）。</div>
             </div>
 
             <form id="rsvpForm" novalidate>
-              <div class="form-section-title">參加單位與聯絡資訊</div>
+              <div class="form-section-title has-num"><span class="sec-num" aria-hidden="true">壹</span>參加單位與聯絡資訊</div>
 
               <div class="contact-row-1">
                 <div class="field">
                   <label for="orgName">參加單位<span class="req">*</span></label>
-                  <input type="text" id="orgName" name="orgName" autocomplete="organization" enterkeyhint="next" placeholder="請輸入寺院、精舍或團體名稱" required />
+                  <input type="text" id="orgName" name="orgName" autocomplete="organization" enterkeyhint="next" maxlength="80" placeholder="請輸入寺院、精舍或團體名稱" required />
                 </div>
                 <div class="field">
                   <label for="contactName">聯絡者<span class="req">*</span></label>
-                  <input type="text" id="contactName" name="contactName" autocomplete="name" enterkeyhint="next" placeholder="請輸入法號或姓名" required />
+                  <input type="text" id="contactName" name="contactName" autocomplete="name" enterkeyhint="next" maxlength="50" placeholder="請輸入法號或姓名" required />
                 </div>
               </div>
 
               <div class="contact-row-2">
                 <div class="field">
                   <label for="mobile">手機</label>
-                  <input type="tel" id="mobile" name="mobile" autocomplete="tel" enterkeyhint="next" placeholder="0912-345-678" />
-                  <span class="field-subhint">與市話至少填寫一項</span>
+                  <input type="tel" id="mobile" name="mobile" autocomplete="tel-national" enterkeyhint="next" maxlength="30" placeholder="0912-345-678" aria-describedby="mobileHint" />
+                  <span class="field-subhint" id="mobileHint">與市話至少填寫一項</span>
                 </div>
                 <div class="field">
                   <label for="landline">市內電話</label>
-                  <input type="tel" id="landline" name="landline" autocomplete="off" enterkeyhint="next" placeholder="如 049-2931907" />
-                  <span class="field-subhint">未填寫將自動記為「無」</span>
+                  <input type="tel" id="landline" name="landline" autocomplete="off" enterkeyhint="next" maxlength="30" placeholder="如 049-2931907" aria-describedby="landlineHint" />
+                  <span class="field-subhint" id="landlineHint">請含區碼（分機請寫於備註）；未填寫自動記為「無」</span>
                 </div>
                 <div class="field">
                   <label for="templeCode">精舍編號<span class="opt">（選填）</span></label>
-                  <input type="text" id="templeCode" name="templeCode" enterkeyhint="next" placeholder="僅供紙本列印" />
-                  <span class="field-subhint">不寫入 Google 表單</span>
+                  <input type="text" id="templeCode" name="templeCode" enterkeyhint="next" maxlength="24" placeholder="僅供紙本列印" aria-describedby="templeCodeHint" />
+                  <span class="field-subhint" id="templeCodeHint">不寫入 Google 表單</span>
                 </div>
               </div>
 
-              <div class="form-section-title">
-                參加人數
+              <div class="form-section-title has-num">
+                <span class="sec-num" aria-hidden="true">貳</span>參加人數
                 <span class="section-hint">沒有請填 0</span>
               </div>
 
@@ -3012,8 +3463,8 @@
                 </div>
               </div>
 
-              <div class="form-section-title">
-                車輛與備註
+              <div class="form-section-title has-num">
+                <span class="sec-num" aria-hidden="true">參</span>車輛與備註
                 <span class="section-hint">沒有的車種可以留空白（0）</span>
               </div>
 
@@ -3057,7 +3508,7 @@
 
               <div class="inline-remark-row">
                 <label for="remarks">備註<span class="opt">（選填）</span></label>
-                <input type="text" id="remarks" name="remarks" enterkeyhint="done" placeholder="特殊交通需求、素食禁忌、抵達時間或其他說明" />
+                <input type="text" id="remarks" name="remarks" enterkeyhint="done" maxlength="300" placeholder="特殊交通需求、素食禁忌、抵達時間或其他說明" />
               </div>
 
               <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
@@ -3065,27 +3516,29 @@
               <div class="rsvp-login-hint">
                 <span class="rlh-icon" aria-hidden="true">❖</span>
                 <div>
-                  <strong>日後如需自行修改回覆：</strong>填妥後建議改按「<strong>帶入 Google 表單（可編輯）↗</strong>」前往官方頁面提交，並將完成畫面上的「<strong>編輯回覆</strong>」連結<strong>加入書籤或複製留存</strong>（免登入亦可使用；關閉分頁後將無法找回）。長輩或不方便跳轉者，直接按「<strong>送出回函</strong>」即可完成登記。
+                  <strong>免登入・可隨時更正：</strong>送出後若漏寫區碼或人數變動，只需在本頁用<strong>相同「參加單位＋聯絡電話」修改再送出</strong>，系統會自動覆蓋並備份舊紀錄，不會重複計算。同寺院若有不同代表各自登記，請先核對車輛與人數。
                 </div>
               </div>
 
               <div class="form-actions form-actions-primary">
-                <button type="submit" class="btn btn-primary" id="submitBtn">送出回函（免登入直接登記）</button>
-                <button type="button" class="btn btn-gold-outline" id="prefillGoogleBtn">帶入 Google 表單（可編輯）↗</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">送出回函</button>
               </div>
               <div class="form-actions form-actions-sub">
                 <button type="button" class="btn btn-outline-dark" id="printBtn">列印回函</button>
-                <button type="reset" class="btn btn-outline-dark" id="resetBtn">重設表單</button>
+                <button type="reset" class="btn btn-quiet" id="resetBtn">重設表單</button>
               </div>
-
-              <p class="prefill-fallback" id="prefillFallback" role="status">
-                已產生預填連結；若未自動開啟新分頁，請 <a id="prefillFallbackLink" target="_blank" rel="noopener noreferrer" class="tel-link">點此前往 Google 表單提交 ↗</a>
-              </p>
             </form>
+            <noscript>
+              <div class="noscript-note">
+                您的瀏覽器未啟用 JavaScript，無法直接於此送出或列印回函；請改用
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">Google 表單頁面填寫 ↗</a>
+                ，或來電 <a href="tel:0492931907" class="tel-link">049-2931907</a> 告知，謝謝！
+              </div>
+            </noscript>
 
             <p class="rsvp-footer-note">
               如需協助，請來電埔里正覺精舍：<a href="tel:0492931907" class="tel-link">049-2931907</a>（傳真 049-2930526）<br />
-              （若欲改用原始表單頁面填寫，亦可
+              （若因網路環境限制無法送出，亦可改為
               <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單 ↗</a>）
             </p>
           </div>
@@ -3099,12 +3552,14 @@
         埔里 正覺精舍　新舊任住持交接陞座典禮<br />
         公元二〇二七年三月二十八日（農曆二月廿一日）星期日上午八時<br />
         <a href="https://maps.app.goo.gl/H7RDjH3uQLt7pWG48" target="_blank" rel="noopener noreferrer">545018 南投縣埔里鎮獅子路 1-6 號</a>　｜　電話：<a href="tel:0492931907">049-2931907</a>　｜　傳真：049-2930526<br />
-        接聽時段：早 07:00–07:30｜午 11:50–12:30｜晚 17:00–18:00　｜　<a href="#top">返回頂端 ↑</a>
+        接聽時段：早 07:00–07:30｜午 11:50–12:30｜晚 17:00–18:00<br />
+        <span class="nowrap-chunk"><button type="button" class="footer-share-btn" id="shareInviteBtn">轉寄邀請函</button></span>　｜　<span class="nowrap-chunk"><a href="#top">返回頂端 ↑</a></span>
       </div>
     </footer>
 
     <div class="modal-overlay" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-box">
+        <button type="button" class="modal-close-x" id="closeModalXBtn" aria-label="關閉視窗">×</button>
         <h3 id="modalTitle">回函已送出</h3>
         <p class="modal-sub" id="modalSub">感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。</p>
 
@@ -3119,10 +3574,10 @@
             <svg class="receipt-seal-mini" viewBox="0 0 64 64" aria-hidden="true">
               <rect x="4" y="4" width="56" height="56" rx="2" fill="#962922"/>
               <rect x="8.5" y="8.5" width="47" height="47" fill="none" stroke="#fdf4e3" stroke-width="1.8"/>
-              <text x="42.5" y="26.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">正</text>
-              <text x="42.5" y="48.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">覺</text>
-              <text x="21.5" y="26.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">精</text>
-              <text x="21.5" y="48.5" text-anchor="middle" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">舍</text>
+              <text x="42.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">正</text>
+              <text x="42.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">覺</text>
+              <text x="21.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">精</text>
+              <text x="21.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#fdf4e3" font-family="Noto Serif TC, serif" font-size="16" font-weight="700">舍</text>
             </svg>
           </div>
         </div>
@@ -3161,11 +3616,12 @@
   </div><!-- /#webApp -->
 
   <section id="printReplySheet" aria-label="列印專用回函表格">
-    <div class="pr-cut-tip">沿虛線剪下或對折寄回　／　已完成線上回覆者毋須再寄回函</div>
+    <div class="pr-cut-tip">✂ 沿虛線剪下或對折裝入標準信封寄回　／　已完成線上回覆者毋須再寄回函</div>
     <div class="pr-header">
       <div aria-hidden="true"></div>
       <div class="pr-title-area">
         <div class="pr-event">正覺精舍　新舊任住持交接陞座典禮</div>
+        <div class="pr-date-line">2027年3月28日（農曆二月廿一日）上午八時</div>
         <div class="pr-heading">回函</div>
       </div>
       <div class="pr-online-note">
@@ -3235,7 +3691,7 @@
 
     <div class="pr-footer">
       <div>
-        敬請於元月三十一日前回覆，以俾安排籌備工作。若不便線上回覆，請寄回本函或來電告知。<br />
+        敬請於元月三十一日前（國曆 1 月 31 日）回覆，以俾安排籌備工作。若不便線上回覆，請寄回本函或來電告知。<br />
         寄回地址：545018 南投縣埔里鎮獅子路 1-6 號（埔里正覺精舍）<br />
         電話：049-2931907　｜　傳真：049-2930526（接聽：早 07:00–07:30｜午 11:50–12:30｜晚 17:00–18:00）
       </div>
@@ -3276,9 +3732,11 @@
         bgFallbacks: ["gate.webp", "gate.png", "gate.jpg"],
         receiptFilename: "正覺精舍_陞座典禮_回函確認帖.png",
         googleForm: {
+          /* ZJ_GAS_DEDUP_PATCH_V3 */
+          gasUrl: "https://script.google.com/macros/s/AKfycbzDqM78FvUs8hrm2pzd_-avRFNYQCqTVPxFLotvzZR9-lHFQcLg_rXQAzLy81L4-2eO/exec",
           actionUrl: `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`,
           viewUrl: `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`,
-          timeoutMs: 12000,
+          timeoutMs: 25000,
           entryIds: {
             orgName: "entry.26891843",
             contactName: "entry.1869141234",
@@ -3340,11 +3798,19 @@
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
       const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+      const toHalfWidth = (str) =>
+        String(str || "").replace(/[\uFF01-\uFF5E]/g, (ch) =>
+          String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+        );
       const toNonNegInt = (val) => {
-        const n = parseInt(val, 10);
+        const s = String(val || "").replace(/[\uFF01-\uFF5E]/g, (ch) =>
+          String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
+        ).trim();
+        if (!s) return 0;
+        const n = /^\d+$/.test(s) ? parseInt(s, 10) : Math.floor(Number(s));
         return Number.isFinite(n) && n > 0 ? n : 0;
       };
-      const getStr = (id) => $(id).value.trim();
+      const getStr = (id) => $(id).value.replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
       const getCount = (id) => toNonNegInt($(id).value);
 
       const formatIcsUtc = (date) =>
@@ -3466,7 +3932,8 @@
           const probe = window.innerHeight * 0.34;
           const rsvpTop = rsvpSection ? rsvpSection.getBoundingClientRect().top : Infinity;
           const invTop = invSection ? invSection.getBoundingClientRect().top : Infinity;
-          const inRsvp = rsvpTop <= probe;
+          const nearBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+          const inRsvp = rsvpTop <= probe || nearBottom;
           const inInv = !inRsvp && invTop <= probe;
           navInvLink.classList.toggle("is-active", inInv);
           navRsvpLink.classList.toggle("is-active", inRsvp);
@@ -3507,14 +3974,59 @@
 
         document.documentElement.classList.add("js-envelope");
 
-        sealBtn.addEventListener("click", () => {
-          invitationSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        let scrollRaf = 0;
+        let stopOnUser = null;
+        const cancelAutoScroll = () => {
+          if (scrollRaf) {
+            window.cancelAnimationFrame(scrollRaf);
+            scrollRaf = 0;
+          }
+          if (stopOnUser) {
+            window.removeEventListener("wheel", stopOnUser);
+            window.removeEventListener("touchstart", stopOnUser);
+            window.removeEventListener("pointerdown", stopOnUser);
+            stopOnUser = null;
+          }
+        };
+
+        const ceremonialOpen = (focusTitle = false) => {
+          cancelAutoScroll();
+          const marginTop = parseFloat(getComputedStyle(invitationSection).scrollMarginTop) || 0;
+          const fromY = window.scrollY;
+          const toY = Math.max(0, invitationSection.getBoundingClientRect().top + fromY - marginTop);
+          const dist = toY - fromY;
+          if (Math.abs(dist) < 2) {
+            if (focusTitle) $("invTitle")?.focus({ preventScroll: true });
+            return;
+          }
+
+          const duration = 950;
+          const t0 = performance.now();
+          stopOnUser = () => cancelAutoScroll();
+          window.addEventListener("wheel", stopOnUser, { passive: true });
+          window.addEventListener("touchstart", stopOnUser, { passive: true });
+          window.addEventListener("pointerdown", stopOnUser, { passive: true });
+
+          const step = (now) => {
+            const k = clamp01((now - t0) / duration);
+            window.scrollTo({ top: fromY + dist * easeInOutCubic(k), behavior: "instant" });
+            if (k < 1) {
+              scrollRaf = window.requestAnimationFrame(step);
+            } else {
+              cancelAutoScroll();
+              if (focusTitle) $("invTitle")?.focus({ preventScroll: true });
+            }
+          };
+          scrollRaf = window.requestAnimationFrame(step);
+        };
+
+        sealBtn.addEventListener("click", (e) => ceremonialOpen(e.detail === 0));
+        stage.querySelector(".env-pocket-label")?.addEventListener("click", () => {
+          if (!stage.classList.contains("is-opened")) ceremonialOpen(false);
         });
 
         invitationSection.querySelector(".invitation-outer")?.addEventListener("focusin", () => {
-          if (!stage.classList.contains("is-opened")) {
-            invitationSection.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          if (!stage.classList.contains("is-opened")) ceremonialOpen(false);
         });
 
         let ticking = false;
@@ -3522,48 +4034,62 @@
           const vh = window.innerHeight || 800;
           const rect = stage.getBoundingClientRect();
 
-          // 錨點跳轉至 #invitation 時 scroll-margin-top 約 86px，endY >= 108 確保落地必為完全展開
+          // 待朱印與題簽完整入鏡後再啟封（endY >= 108 確保錨點落地時必完全展開）
           const marginTop = parseFloat(getComputedStyle(invitationSection).scrollMarginTop) || 0;
-          const endY = Math.max(108, vh * 0.16, marginTop + 16);
-          const startY = Math.max(endY + 300, vh * 0.80);
+          const endY = Math.max(108, marginTop + 16);
+          const startY = Math.max(endY + 260, vh * 0.45);
           const p = clamp01((startY - rect.top) / (startY - endY));
 
-          // 1. 朱印封緘揭封（0.03 -> 0.28）
-          const sealP = easeInOutCubic(clamp01((p - 0.03) / 0.25));
+          // 1. 朱印封緘揭封（0.00 -> 0.20）與淡金暈環擴散（0.02 -> 0.26）
+          const sealP = easeInOutCubic(clamp01(p / 0.20));
           const sealOpacity = 1 - sealP;
-          const sealScale = 1 + sealP * 0.14;
-          const sealLift = -sealP * 16;
+          const sealScale = 1 + sealP * 0.16;
+          const sealLift = -sealP * 12;
 
-          // 2. 3D 圓舌上蓋翻開（0.10 -> 0.56），0.66 -> 0.96 柔和淡去（翻轉過程保持 opacity: 1 避免壓平 3D）
+          const ringP = clamp01((p - 0.01) / 0.25);
+          const ringOp = Math.sin(ringP * Math.PI) * 0.62;
+          const ringScale = 1 + ringP * 0.72;
+
+          // 2. 3D 圓舌上蓋「朝讀者向前掀開」（0.10 -> 0.56），0.64 -> 0.94 柔淡
           const flapOpenP = easeInOutCubic(clamp01((p - 0.10) / 0.46));
-          const flapDeg = -172 * flapOpenP;
-          const flapBehind = flapDeg <= -90;
-          const flapFade = 1 - easeOutCubic(clamp01((p - 0.66) / 0.30));
-          const flapShadow =
-            (0.14 + Math.sin(flapOpenP * Math.PI) * 0.22) *
-            (1 - easeOutCubic(clamp01((p - 0.36) / 0.22)));
+          const flapDeg = 172 * flapOpenP;
+          const flapRad = (flapDeg * Math.PI) / 180;
+          const flapBehind = flapDeg >= 90;
+          const flapFade = 1 - easeOutCubic(clamp01((p - 0.64) / 0.30));
 
-          // 3. 敬邀函卡片緩緩抽出（0.26 -> 0.88）
-          const letterP = easeInOutCubic(clamp01((p - 0.26) / 0.62));
+          // 紙面隨翻轉角度微微背光／迎光
+          const frontBright = 1 - Math.sin(Math.min(Math.PI / 2, flapRad)) * 0.14;
+          const backBright = 0.88 + Math.sin(Math.max(0, flapRad - Math.PI / 2)) * 0.14;
+
+          // 前袋陰影僅於 0° -> 90° 間投射，過 90° 立刻歸零
+          const cosFront = Math.max(0, Math.cos(flapRad));
+          const flapShadow = (0.16 + Math.sin(flapOpenP * Math.PI) * 0.18) * cosFront;
+
+          // 3. 敬邀函卡片緩緩抽出（0.28 -> 0.86）
+          const letterP = easeInOutCubic(clamp01((p - 0.28) / 0.58));
           const letterY = (1 - letterP) * 44;
-          const letterScale = 0.972 + letterP * 0.028;
+          const letterScale = 0.974 + letterP * 0.026;
 
-          // 4. 信封前袋口下沉淡出（0.30 -> 0.86）
-          const pocketSlideP = easeInOutCubic(clamp01((p - 0.30) / 0.56));
-          const pocketY = pocketSlideP * 68;
-          const pocketOpacity = 1 - easeOutCubic(clamp01((p - 0.44) / 0.40));
+          // 4. 信封前袋口輕微下沉淡出（0.34 -> 0.82）
+          const pocketSlideP = easeInOutCubic(clamp01((p - 0.34) / 0.48));
+          const pocketY = pocketSlideP * 48;
+          const pocketOpacity = 1 - easeOutCubic(clamp01((p - 0.44) / 0.38));
 
-          // 5. 信封背襯與深朱內裡隨之淡出（0.62 -> 0.96）
-          const backOpacity = 1 - easeOutCubic(clamp01((p - 0.62) / 0.34));
+          // 5. 信封背襯與深朱內裡淡出（0.60 -> 0.94）
+          const backOpacity = 1 - easeOutCubic(clamp01((p - 0.60) / 0.34));
 
           const s = stage.style;
           s.setProperty("--seal-op", sealOpacity.toFixed(3));
           s.setProperty("--seal-scale", sealScale.toFixed(3));
           s.setProperty("--seal-y", `${sealLift.toFixed(1)}px`);
+          s.setProperty("--seal-ring-op", ringOp.toFixed(3));
+          s.setProperty("--seal-ring-scale", ringScale.toFixed(3));
           s.setProperty("--flap-deg", `${flapDeg.toFixed(2)}deg`);
           s.setProperty("--flap-op", flapFade.toFixed(3));
+          s.setProperty("--flap-front-bright", frontBright.toFixed(3));
+          s.setProperty("--flap-back-bright", backBright.toFixed(3));
           s.setProperty("--flap-shadow", flapShadow.toFixed(3));
-          s.setProperty("--flap-shadow-sy", Math.max(0.16, Math.cos(flapOpenP * Math.PI * 0.48)).toFixed(3));
+          s.setProperty("--flap-shadow-sy", Math.max(0.06, cosFront).toFixed(3));
           s.setProperty("--letter-y", `${letterY.toFixed(1)}px`);
           s.setProperty("--letter-scale", letterScale.toFixed(4));
           s.setProperty("--pocket-y", `${pocketY.toFixed(1)}px`);
@@ -3576,6 +4102,8 @@
           const sealActive = sealOpacity > 0.25;
           sealBtn.classList.toggle("is-hidden", !sealActive);
           sealBtn.tabIndex = sealActive ? 0 : -1;
+          const plaqueEl = stage.querySelector(".env-pocket-label");
+          if (plaqueEl) plaqueEl.style.pointerEvents = pocketOpacity > 0.25 ? "auto" : "none";
 
           ticking = false;
         };
@@ -3629,6 +4157,7 @@
         const ctaBtn = $("heroCtaBtn");
         const bannerEl = $("phaseBanner");
         let timerId = null;
+        let onVisChange = null;
 
         const update = () => {
           const now = Date.now();
@@ -3642,12 +4171,14 @@
             bannerEl.innerHTML =
               "❖ 本次新舊任住持交接陞座典禮已圓滿完成，感恩諸山長老、法師大德與護法檀信親臨觀禮；以下線上回函僅供留存紀念。";
             const subBtn = $("submitBtn");
-            const preBtn = $("prefillGoogleBtn");
             if (subBtn) { subBtn.disabled = true; subBtn.textContent = "典禮已圓滿（停止收函）"; }
-            if (preBtn) preBtn.disabled = true;
             if (timerId) {
               clearInterval(timerId);
               timerId = null;
+            }
+            if (onVisChange) {
+              document.removeEventListener("visibilitychange", onVisChange);
+              onVisChange = null;
             }
             return;
           }
@@ -3655,13 +4186,20 @@
           if (now > deadlineMs) {
             bannerEl.classList.add("show");
             bannerEl.innerHTML =
-              `❖ 線上回函已於<strong>元月三十一日</strong>截止。若人數或車輛尚需補登或異動，請務必來電 <strong>${CONFIG.temple.phone}</strong> 確認，以便精舍妥善安排籌備工作。`;
+              `❖ 線上回函已於<strong>元月三十一日（國曆 1 月 31 日）</strong>截止。若人數或車輛尚需補登或異動，請務必來電 <strong>${CONFIG.temple.phone}</strong> 確認，以便精舍妥善安排籌備工作。`;
           } else {
             bannerEl.classList.remove("show");
           }
 
           if (diffStart <= 0) {
             countdownEl.innerHTML = "<strong>典禮吉辰已屆・謹祝法會圓滿吉祥</strong>";
+            ctaBtn.textContent = "精舍交通與資訊";
+            ctaBtn.setAttribute("href", "#invitation");
+            bannerEl.classList.add("show");
+            bannerEl.innerHTML =
+              `❖ 今日（國曆 3 月 28 日／農曆二月廿一日）<strong>上午八時</strong>於敝精舍舉行陞座典禮，謹祝法會圓滿吉祥；如需臨時聯繫請致電 <strong>${CONFIG.temple.phone}</strong>。`;
+            const subBtn = $("submitBtn");
+            if (subBtn) { subBtn.disabled = true; subBtn.textContent = "典禮進行中（停止收函）"; }
             return;
           }
 
@@ -3671,17 +4209,19 @@
           } else {
             const hours = Math.floor((diffStart % 86400000) / 3600000);
             const mins = Math.floor((diffStart % 3600000) / 60000);
-            countdownEl.innerHTML =
-              `距典禮尚餘 <span class="cd-unit"><strong>${hours}</strong> 時</span> <span class="cd-unit"><strong>${mins}</strong> 分</span>`;
+            countdownEl.innerHTML = (hours === 0 && mins === 0)
+              ? "<strong>典禮即將開始・敬請入座</strong>"
+              : `距典禮尚餘 <span class="cd-unit"><strong>${hours}</strong> 時</span> <span class="cd-unit"><strong>${mins}</strong> 分</span>`;
           }
         };
 
         update();
         if (Date.now() < endMs) {
           timerId = setInterval(update, 60000);
-          document.addEventListener("visibilitychange", () => {
+          onVisChange = () => {
             if (!document.hidden) update();
-          });
+          };
+          document.addEventListener("visibilitychange", onVisChange);
         }
       }
 
@@ -3815,12 +4355,16 @@
           if (!summaryModal.classList.contains("open")) return;
           summaryModal.classList.remove("open");
           syncScrollLock();
+          const fallbackBtn = $("printBtn");
           const target =
-            summaryReturnFocus && summaryReturnFocus !== document.body && typeof summaryReturnFocus.focus === "function"
+            summaryReturnFocus &&
+            summaryReturnFocus !== document.body &&
+            !summaryReturnFocus.disabled &&
+            typeof summaryReturnFocus.focus === "function"
               ? summaryReturnFocus
-              : $("submitBtn");
+              : fallbackBtn;
           summaryReturnFocus = null;
-          target.focus({ preventScroll: true });
+          target?.focus({ preventScroll: true });
         };
 
         confirmOkBtn.addEventListener("click", () => resolveConfirm(true));
@@ -3839,6 +4383,7 @@
         bindBackdropClose(confirmModal, () => resolveConfirm(false));
 
         closeSummaryBtn.addEventListener("click", closeSummary);
+        $("closeModalXBtn")?.addEventListener("click", closeSummary);
         bindBackdropClose(summaryModal, closeSummary);
 
         document.addEventListener("keydown", (e) => {
@@ -3912,21 +4457,49 @@
         let currentBlobUrl = null;
 
         const wrapCanvasText = (ctx, text, maxWidth) => {
+          const noLineStart = /^[，。、；：！？）》」』】〉〕．·,.;:!?)}\]]$/;
+          const noLineEnd = /^[（《「『【〈〔([{]$/;
+          const tokens = String(text || "").match(/\n|[A-Za-z0-9][A-Za-z0-9+\-./:]*|[\s\S]/gu) || [];
           const lines = [];
           let line = "";
-          for (const ch of String(text || "")) {
-            if (ch === "\n") {
+
+          const pushToken = (tok) => {
+            if (ctx.measureText(tok).width > maxWidth) {
+              for (const ch of tok) {
+                const next = line + ch;
+                if (ctx.measureText(next).width > maxWidth && line) {
+                  lines.push(line);
+                  line = ch;
+                } else {
+                  line = next;
+                }
+              }
+              return;
+            }
+            const next = line + tok;
+            if (ctx.measureText(next).width > maxWidth && line) {
+              const chars = Array.from(line);
+              const lastCh = chars[chars.length - 1];
+              if ((noLineStart.test(tok) || noLineEnd.test(lastCh)) && chars.length > 1) {
+                chars.pop();
+                lines.push(chars.join(""));
+                line = lastCh + tok;
+              } else {
+                lines.push(line);
+                line = tok;
+              }
+            } else {
+              line = next;
+            }
+          };
+
+          for (const tok of tokens) {
+            if (tok === "\n") {
               lines.push(line);
               line = "";
               continue;
             }
-            const next = line + ch;
-            if (ctx.measureText(next).width > maxWidth && line) {
-              lines.push(line);
-              line = ch;
-            } else {
-              line = next;
-            }
+            pushToken(tok);
           }
           if (line) lines.push(line);
           return lines.length ? lines : [""];
@@ -3961,10 +4534,10 @@
           ctx.font = '700 26px "Noto Serif TC", "PMingLiU", serif';
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("正", 16, -15);
-          ctx.fillText("覺", 16, 17);
-          ctx.fillText("精", -16, -15);
-          ctx.fillText("舍", -16, 17);
+          ctx.fillText("正", 16, -16);
+          ctx.fillText("覺", 16, 16);
+          ctx.fillText("精", -16, -16);
+          ctx.fillText("舍", -16, 16);
           ctx.fillStyle = "rgba(253, 244, 227, 0.48)";
           ctx.beginPath(); ctx.arc(-32, -33, 1.3, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(28, 32, 1.4, 0, Math.PI * 2); ctx.fill();
@@ -4023,9 +4596,27 @@
               ctx.fillRect(x, 0, 1, H);
             }
 
-            for (let i = 0; i < 650; i += 1) {
-              ctx.fillStyle = i % 2 === 0 ? "rgba(165, 124, 56, 0.045)" : "rgba(100, 76, 48, 0.035)";
-              ctx.fillRect((i * 197) % W, (i * 353) % H, (i % 3) + 1, 1);
+            const seeded = (n) => {
+              const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+              return x - Math.floor(x);
+            };
+            for (let i = 0; i < 900; i += 1) {
+              const px = Math.floor(seeded(i * 2 + 1) * W);
+              const py = Math.floor(seeded(i * 2 + 2) * H);
+              const pw = seeded(i * 2 + 3) > 0.72 ? 2 : 1;
+              ctx.fillStyle = i % 2 === 0 ? "rgba(165, 124, 56, 0.045)" : "rgba(100, 76, 48, 0.034)";
+              ctx.fillRect(px, py, pw, 1);
+            }
+
+            // 邊框內緣極淡「灑金」泥金點綴
+            for (let i = 0; i < 32; i += 1) {
+              const gx = 68 + Math.floor(seeded(5000 + i * 3) * (W - 136));
+              const gy = 68 + Math.floor(seeded(5001 + i * 3) * (H - 136));
+              if (gx > 110 && gx < W - 110 && gy > 130 && gy < H - 150) continue;
+              const gw = 2 + Math.floor(seeded(5002 + i * 3) * 3.2);
+              const gh = 1.5 + Math.floor(seeded(5003 + i * 3) * 2.2);
+              ctx.fillStyle = i % 2 === 0 ? "rgba(188, 146, 70, 0.24)" : "rgba(212, 176, 107, 0.18)";
+              ctx.fillRect(gx, gy, gw, gh);
             }
 
             // 外硃砂框、內細金框與四角細折角
@@ -4086,7 +4677,7 @@
             // 回函欄位內容
             let curY = 344;
             ctx.textAlign = "left";
-            wrappedRows.forEach((row) => {
+            wrappedRows.forEach((row, idx) => {
               ctx.fillStyle = "#7a6959";
               ctx.font = '600 30px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
               ctx.fillText(row.label, padX, curY);
@@ -4095,6 +4686,18 @@
               ctx.font = '400 32px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
               row.lines.forEach((line, i) => ctx.fillText(line, valueX, curY + i * lineH));
               curY += row.lines.length * lineH + rowGap;
+
+              if (idx < wrappedRows.length - 1) {
+                ctx.save();
+                ctx.setLineDash([3, 6]);
+                ctx.strokeStyle = "rgba(165, 124, 56, 0.28)";
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(padX, curY - 46);
+                ctx.lineTo(W - padX, curY - 46);
+                ctx.stroke();
+                ctx.restore();
+              }
             });
 
             // 頁尾與篆印
@@ -4115,18 +4718,20 @@
 
             renderSealOnCanvas(ctx, W - padX - 88, footY + 26);
 
-            const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-            if (!blob) return;
-
-            if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-            currentBlobUrl = URL.createObjectURL(blob);
-            previewImg.src = currentBlobUrl;
+            previewImg.src = canvas.toDataURL("image/png");
             previewWrap.classList.add("show");
             previewWrap.scrollIntoView({
               behavior: REDUCED_MOTION ? "auto" : "smooth",
               block: "nearest"
             });
 
+            const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+            if (!blob) {
+              showToast("圖片已顯示於上方，請長按或右鍵儲存");
+              return;
+            }
+            if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+            currentBlobUrl = URL.createObjectURL(blob);
             triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
             setButtonTempLabel(saveImgBtn, "已產生確認帖圖片", "儲存確認帖圖片", 2200);
             showToast("確認帖圖片已產生，可長按或自下載資料夾儲存");
@@ -4147,40 +4752,65 @@
 
         $("printModalBtn").addEventListener("click", () => {
           modals.closeSummary();
-          printReplyOnly();
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(printReplyOnly);
+          });
         });
 
-        const showResult = ({ ok, receiptItems }) => {
+        const showResult = ({ ok, receiptItems, status = "", sameOrgWarning = false, opaqueFallback = false, existingTime = "", errorMsg = "", usedGas = false }) => {
           receiptRows.innerHTML = "";
           receiptItems.forEach(([label, val]) => {
-            const dt = document.createElement("dt");
-            dt.textContent = label;
-            const dd = document.createElement("dd");
-            dd.textContent = val;
+            const dt = document.createElement("dt"); dt.textContent = label;
+            const dd = document.createElement("dd"); dd.textContent = val;
             receiptRows.append(dt, dd);
           });
           previewWrap.classList.remove("show");
           previewImg.removeAttribute("src");
-
+          const plainStatus = !ok
+            ? "未確認送達（請協助登記）"
+            : status === "updated"
+              ? "已更新覆蓋"
+              : status === "duplicate_ignored"
+                ? "先前已登記（未重複寫入）"
+                : opaqueFallback
+                  ? "已送出請求"
+                  : "已登記";
           currentPlainText = [
             `【${CONFIG.temple.name} 新舊任住持交接陞座典禮 回函】`,
+            `狀態：${plainStatus}`,
             ...receiptItems.map(([k, v]) => `${k}：${v}`)
           ].join("\n");
+          const warnHtml = sameOrgWarning
+            ? `<div style="margin-top:0.55rem;padding:0.45rem 0.7rem;border-left:3px solid #8c2b24;background:rgba(140,43,36,0.08);color:#5c1d18;"><strong>⚠ 同單位提醒：</strong>偵測到貴單位另有其他代表登記。若屬同團同行，請確認人數與車輛是否重複計算，或來電 <strong>${CONFIG.temple.phone}</strong> 核對。</div>`
+            : "";
 
-          if (ok) {
-            currentReceipt = { statusText: "線上回函確認帖（已傳送）", rows: receiptItems };
+          if (ok && status === "updated") {
+            currentReceipt = { statusText: "線上回函確認帖（已更新覆蓋）", rows: receiptItems };
+            modalTitle.textContent = "回函已更新";
+            modalSub.textContent = "已依相同「參加單位＋聯絡電話」更新原有登記（舊紀錄已自動備份），不會重複計算！";
+            modalHint.innerHTML = `可儲存確認帖圖片或列印留存。後續若有異動可再於本頁更新或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+          } else if (ok && status === "duplicate_ignored") {
+            const tNote = existingTime ? `（首次登記於 ${existingTime}）` : "";
+            currentReceipt = { statusText: "線上回函確認帖（先前已登記）", rows: receiptItems };
+            modalTitle.textContent = "先前已登記（未重複寫入）";
+            modalSub.textContent = `完全相同的資料已在案${tNote}，本次未重複新增，敬請放心。`;
+            modalHint.innerHTML = `如需調整人數、車輛或補填電話，修改欄位後按下「更新此筆回函」即可，或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+          } else if (ok && opaqueFallback) {
+            currentReceipt = { statusText: "線上回函確認帖（已送出請求）", rows: receiptItems };
             modalTitle.textContent = "回函已送出";
-            modalSub.textContent = "感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。";
-            modalHint.innerHTML =
-              `您可點選「儲存確認帖圖片」轉傳 LINE 回報，或點選「列印回函」保存傳統表格。若日後人數或車輛有異動，請來電 <strong>${CONFIG.temple.phone}</strong> 告知；若於 Google 表單頁面提交並留有「編輯回覆」連結，亦可直接點擊該連結修改。`;
+            modalSub.textContent = "資料已傳送（受瀏覽器跨網域限制未讀回狀態，系統會自動去重合併）。";
+            modalHint.innerHTML = `若先前已送出同一筆資料會自動合併。建議儲存圖片留存；如有疑問請來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+          } else if (ok) {
+            currentReceipt = { statusText: "線上回函確認帖（已登記）", rows: receiptItems };
+            modalTitle.textContent = "回函已送出";
+            modalSub.textContent = `感恩您的回覆！資料已登記至${usedGas ? "正覺精舍統計表" : "正覺精舍 Google 表單"}，毋須再寄回函。`;
+            modalHint.innerHTML = `可儲存確認帖圖片或列印表格。日後如有異動，以相同「參加單位＋聯絡電話」於本頁更新，或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
           } else {
-            currentReceipt = { statusText: "回函內容留存（網路異常未確認送達）", rows: receiptItems };
+            currentReceipt = { statusText: "回函內容留存（未確認送達）", rows: receiptItems };
             modalTitle.textContent = "送出可能未成功";
-            modalSub.textContent = "目前網路連線逾時或異常，請改用以下方式回覆：";
-            modalHint.innerHTML =
-              `請先複製下方內容，或 <a href="${CONFIG.googleForm.viewUrl}" target="_blank" rel="noopener noreferrer" class="tel-link">點此開啟原 Google 表單填寫 ↗</a>，亦可致電 <strong>${CONFIG.temple.phone}</strong> 告知。`;
+            modalSub.textContent = `目前連線逾時或伺服器異常${errorMsg ? `（${errorMsg}）` : ""}；稍候重送系統會自動防重複：`;
+            modalHint.innerHTML = `建議稍候再重試，或先複製內容並 <a href="${CONFIG.googleForm.viewUrl}" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單備援 ↗</a>，亦可致電 <strong>${CONFIG.temple.phone}</strong>。`;
           }
-
           modals.openSummary();
         };
 
@@ -4203,144 +4833,156 @@
         const attendeeGrid = $("attendeeGrid");
         const totalEl = $("totalAttendees");
         const submitBtn = $("submitBtn");
-        const prefillGoogleBtn = $("prefillGoogleBtn");
         const resetBtn = $("resetBtn");
-        const prefillFallback = $("prefillFallback");
-        const prefillFallbackLink = $("prefillFallbackLink");
         const savedDraftBanner = $("savedDraftBanner");
-        const defaultSubmitText = submitBtn.textContent;
+        const defaultSubmitText = "送出回函";
         const STORAGE_KEY = "zhengjue_2027_rsvp_last";
+        const PENDING_SUB_KEY = "zhengjue_2027_pending_sub";
 
-        let lastSubmittedSig = null;
-        let isConfirmedReset = false;
-        let isSubmitting = false;
-        let prevTotal = 0;
+        const isGasMode = () => typeof CONFIG.googleForm.gasUrl === "string" && CONFIG.googleForm.gasUrl.trim().startsWith("https://script.google.com/");
+        const isCeremonyOver = () => Date.now() >= Date.parse(CONFIG.dates.lifecycleEnd);
+        const normOrgLocal = (s) => toHalfWidth(s).replace(/[\s\u3000\u200B-\u200D\uFEFF]+/g, "");
+        const countDigits = (s) => toHalfWidth(s).replace(/\D/g, "").length;
+        const phoneDigitsLocal = (s) => {
+          const d = toHalfWidth(s).replace(/\D/g, "");
+          if (d.length < 6) return "";
+          return (d.length === 9 && d[0] === "9") ? "0" + d : d;
+        };
+        const unitKeyOf = (org, mob, tel) => {
+          const o = normOrgLocal(org), p = phoneDigitsLocal(mob) || phoneDigitsLocal(tel);
+          return o && p ? `${o}|${p}` : "";
+        };
+        const makeSubId = () => (window.crypto && typeof window.crypto.randomUUID === "function")
+          ? "zj-" + window.crypto.randomUUID()
+          : "zj-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 
-        const toggleInvalid = (ids, invalid) => {
-          ids.forEach((id) => {
-            const el = $(id);
-            if (!el) return;
-            el.classList.toggle("is-invalid", invalid);
-            if (invalid) el.setAttribute("aria-invalid", "true");
-            else el.removeAttribute("aria-invalid");
-          });
+        let lastSubmittedSig = null, isConfirmedReset = false, isSubmitting = false, prevTotal = 0;
+
+        window.addEventListener("beforeunload", (e) => {
+          if (!isSubmitting) return;
+          e.preventDefault();
+          e.returnValue = "";
+        });
+
+        const readLocalDraft = () => {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            return parsed && typeof parsed === "object" && parsed.fields ? parsed : null;
+          } catch { return null; }
+        };
+        const getCurrentUnitKey = () => unitKeyOf(getStr("orgName"), getStr("mobile"), getStr("landline"));
+        const getDraftSig = () => [
+          normOrgLocal(getStr("orgName")), getStr("contactName"),
+          phoneDigitsLocal(getStr("mobile")) || "無", phoneDigitsLocal(getStr("landline")) || "無",
+          getStr("templeCode"), ...ALL_COUNT_FIELDS.map(({ id }) => String(getCount(id))), getStr("remarks")
+        ].join("\x1f");
+        const getOrCreatePendingSubId = (sig) => {
+          try {
+            const p = JSON.parse(localStorage.getItem(PENDING_SUB_KEY) || "null");
+            if (p && p.sig === sig && typeof p.id === "string" && p.id) return p.id;
+            const id = makeSubId();
+            localStorage.setItem(PENDING_SUB_KEY, JSON.stringify({ sig, id }));
+            return id;
+          } catch { return makeSubId(); }
+        };
+        const clearPendingSubId = () => { try { localStorage.removeItem(PENDING_SUB_KEY); } catch { /* 略過 */ } };
+        const isSameAsSubmitted = (curSig) => {
+          const d = readLocalDraft();
+          return Boolean(lastSubmittedSig === curSig || (d && d.mode === "submit" && d.sig && d.sig === curSig));
+        };
+        const isSameUnitAsDraft = (curUnitKey) => {
+          if (!curUnitKey) return false;
+          const d = readLocalDraft();
+          if (!d || d.mode !== "submit") return false;
+          const savedKey = d.unitKey || unitKeyOf(d.fields.orgName, d.fields.mobile, d.fields.landline);
+          return Boolean(savedKey && savedKey === curUnitKey);
+        };
+        const updateSubmitLock = () => {
+          if (isSubmitting || isCeremonyOver()) return;
+          const curSig = getDraftSig(), same = isSameAsSubmitted(curSig);
+          submitBtn.disabled = same;
+          if (same) submitBtn.textContent = "此筆資料已送出（修改欄位後可更新）";
+          else if (isSameUnitAsDraft(getCurrentUnitKey())) submitBtn.textContent = "更新此筆回函";
+          else submitBtn.textContent = defaultSubmitText;
         };
 
+        const toggleInvalid = (ids, invalid) => ids.forEach((id) => {
+          const el = $(id); if (!el) return;
+          el.classList.toggle("is-invalid", invalid);
+          if (invalid) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+        });
         const clearError = () => {
-          errorEl.classList.remove("show");
-          errorEl.textContent = "";
+          errorEl.classList.remove("show"); errorEl.textContent = "";
           toggleInvalid(["orgName", "contactName", "mobile", "landline"], false);
           attendeeGrid.classList.remove("is-invalid-group");
         };
-
         const showError = (msg, focusId, invalidIds = []) => {
-          errorEl.textContent = msg;
-          errorEl.classList.add("show");
+          errorEl.textContent = msg; errorEl.classList.add("show");
           if (invalidIds.length) toggleInvalid(invalidIds, true);
-          const focusTarget = focusId ? $(focusId) : null;
-          if (focusTarget) {
-            focusTarget.focus({ preventScroll: true });
-            focusTarget.scrollIntoView({
-              behavior: REDUCED_MOTION ? "auto" : "smooth",
-              block: "center"
-            });
-          } else {
-            errorEl.scrollIntoView({
-              behavior: REDUCED_MOTION ? "auto" : "smooth",
-              block: "center"
-            });
-          }
+          const target = focusId ? $(focusId) : null;
+          if (target) target.focus({ preventScroll: true });
+          (target || errorEl).scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center" });
         };
-
-        const syncCounterStates = () => {
-          ALL_COUNT_FIELDS.forEach(({ id }) => {
-            const card = $(id)?.closest(".inline-counter");
-            if (card) card.classList.toggle("is-filled", getCount(id) > 0);
-          });
-        };
-
+        const syncCounterStates = () => ALL_COUNT_FIELDS.forEach(({ id }) => {
+          $(id)?.closest(".inline-counter")?.classList.toggle("is-filled", getCount(id) > 0);
+        });
         const recalcTotal = (animateBump = true) => {
-          if (animateBump) prefillFallback.classList.remove("show");
           const sum = ATTENDEE_FIELDS.reduce((acc, f) => acc + getCount(f.id), 0);
-          totalEl.textContent = sum;
-          syncCounterStates();
-
+          totalEl.textContent = sum; syncCounterStates();
+          totalEl.closest(".total-row")?.classList.toggle("is-positive", sum > 0);
           if (animateBump && !REDUCED_MOTION && sum !== prevTotal) {
-            totalEl.classList.remove("is-bumped");
-            void totalEl.offsetWidth;
-            totalEl.classList.add("is-bumped");
+            totalEl.classList.remove("is-bumped"); void totalEl.offsetWidth; totalEl.classList.add("is-bumped");
           }
           prevTotal = sum;
-
           if (sum > 0) {
             attendeeGrid.classList.remove("is-invalid-group");
-            if (errorEl.classList.contains("show") && errorEl.textContent.includes("參加人數")) {
-              clearError();
-            }
+            if (errorEl.classList.contains("show") && errorEl.textContent.includes("參加人數")) clearError();
           }
-          syncPrintSheet(sum);
+          syncPrintSheet(sum); updateSubmitLock();
           return sum;
         };
-
-        const hasAnyInput = () =>
-          TEXT_PRINT_MAP.some(([id]) => getStr(id) !== "") ||
-          ALL_COUNT_FIELDS.some((f) => getCount(f.id) > 0);
+        const hasAnyInput = () => TEXT_PRINT_MAP.some(([id]) => getStr(id) !== "") || ALL_COUNT_FIELDS.some((f) => getCount(f.id) > 0);
 
         const buildPayload = () => {
           const entryIds = CONFIG.googleForm.entryIds;
-          const orgName = getStr("orgName");
-          const contactName = getStr("contactName");
-          const templeCode = getStr("templeCode");
-          const mobileRaw = getStr("mobile");
-          const landlineRaw = getStr("landline");
-          const mobile = mobileRaw || "無";
-          const landline = landlineRaw || "無";
-          const remarks = getStr("remarks");
-
-          const attendeeEntries = ATTENDEE_FIELDS.map((f) => ({
-            ...f,
-            count: getCount(f.id)
-          }));
-          const vehicleEntries = VEHICLE_FIELDS.map((f) => ({
-            ...f,
-            count: getCount(f.id)
-          }));
+          const orgName = getStr("orgName"), contactName = getStr("contactName"), templeCode = getStr("templeCode");
+          const mobileRaw = toHalfWidth(getStr("mobile")), landlineRaw = toHalfWidth(getStr("landline"));
+          const mobile = mobileRaw || "無", landline = landlineRaw || "無", remarks = getStr("remarks");
+          const attendeeEntries = ATTENDEE_FIELDS.map((f) => ({ ...f, count: getCount(f.id) }));
+          const vehicleEntries = VEHICLE_FIELDS.map((f) => ({ ...f, count: getCount(f.id) }));
           const total = recalcTotal(false);
 
           if (!orgName) return { error: ["請填寫「參加單位」。", "orgName", ["orgName"]] };
           if (!contactName) return { error: ["請填寫「聯絡者」。", "contactName", ["contactName"]] };
-          if (!mobileRaw && !landlineRaw) {
-            return { error: ["「手機」與「市內電話」請至少填寫一項，以便聯繫。", "mobile", ["mobile", "landline"]] };
+          if (!mobileRaw && !landlineRaw) return { error: ["「手機」與「市內電話」請至少填寫一項，以便聯繫。", "mobile", ["mobile", "landline"]] };
+          if (countDigits(mobileRaw) < 7 && countDigits(landlineRaw) < 7) {
+            return { error: ["請填入有效的聯絡電話（手機或市內電話至少需含 7 位數字）。", "mobile", ["mobile", "landline"]] };
+          }
+          if (mobileRaw && countDigits(mobileRaw) < 7) {
+            return { error: ["「手機」數字似乎不完整；若無手機請留空白。", "mobile", ["mobile"]] };
+          }
+          if (landlineRaw && countDigits(landlineRaw) < 7) {
+            return { error: ["「市內電話」數字似乎不完整；若無市話請留空白。", "landline", ["landline"]] };
           }
           if (total === 0) {
             attendeeGrid.classList.add("is-invalid-group");
             return { error: ["「參加人數」目前為 0 位，請至少填入 1 位參加人員。", "cntBhikkhu"] };
           }
 
+          const sig = getDraftSig(), unitKey = getCurrentUnitKey(), submissionId = getOrCreatePendingSubId(sig);
+          const payload = { submissionId, orgName, contactName, mobile, landline, templeCode, remarks, total };
+          [...attendeeEntries, ...vehicleEntries].forEach(({ entryKey, count }) => { payload[entryKey] = count; });
+
           const formData = new URLSearchParams();
-          formData.append(entryIds.orgName, orgName);
-          formData.append(entryIds.contactName, contactName);
-          formData.append(entryIds.mobile, mobile);
-          formData.append(entryIds.landline, landline);
-          attendeeEntries.forEach(({ entryKey, count }) => {
-            formData.append(entryIds[entryKey], String(count));
-          });
-          vehicleEntries.forEach(({ entryKey, count }) => {
-            if (count > 0) formData.append(entryIds[entryKey], String(count));
-          });
+          formData.append(entryIds.orgName, orgName); formData.append(entryIds.contactName, contactName);
+          formData.append(entryIds.mobile, mobile); formData.append(entryIds.landline, landline);
+          attendeeEntries.forEach(({ entryKey, count }) => formData.append(entryIds[entryKey], String(count)));
+          vehicleEntries.forEach(({ entryKey, count }) => { if (count > 0) formData.append(entryIds[entryKey], String(count)); });
           if (templeCode && entryIds.templeCode) formData.append(entryIds.templeCode, templeCode);
           if (remarks) formData.append(entryIds.remarks, remarks);
 
-          const attendeeSummary = attendeeEntries
-            .filter(({ count }) => count > 0)
-            .map(({ label, count }) => `${label} ${count} 位`)
-            .join("、");
-
-          const vehicleSummary = vehicleEntries
-            .filter(({ count }) => count > 0)
-            .map(({ label, count }) => `${label} ${count} 輛`)
-            .join("、") || "無";
-
+          const attendeeSummary = attendeeEntries.filter(({ count }) => count > 0).map(({ label, count }) => `${label} ${count} 位`).join("、");
+          const vehicleSummary = vehicleEntries.filter(({ count }) => count > 0).map(({ label, count }) => `${label} ${count} 輛`).join("、") || "無";
           const receiptItems = [
             ["參加單位", `${orgName}${templeCode ? `（精舍編號：${templeCode}）` : ""}`],
             ["聯絡者", contactName],
@@ -4350,274 +4992,185 @@
             ["備註", remarks || "無"],
             ["回覆時間", new Date().toLocaleString("zh-TW", { hour12: false })]
           ];
-
-          return { formData, receiptItems, meta: { orgName, total } };
+          return { payload, formData, receiptItems, meta: { orgName, total }, sig, unitKey };
         };
 
-        const readLocalDraft = () => {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            return parsed && typeof parsed === "object" && parsed.fields ? parsed : null;
-          } catch {
-            return null;
-          }
-        };
-
-        const saveLocalDraft = (mode, orgName, total) => {
+        const saveLocalDraft = (mode, orgName, total, sig, unitKey, status = "") => {
           try {
             const fields = {};
             TEXT_PRINT_MAP.forEach(([id]) => { fields[id] = $(id).value; });
             ALL_COUNT_FIELDS.forEach(({ id }) => { fields[id] = String(getCount(id)); });
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              mode,
-              orgName,
-              total,
-              savedAt: new Date().toLocaleString("zh-TW", { hour12: false }),
-              fields
+              mode, status, sig, unitKey, orgName, total,
+              savedAt: new Date().toLocaleString("zh-TW", { hour12: false }), fields
             }));
-          } catch {
-            // 無痕或受限瀏覽器略過本機儲存
-          }
+          } catch { /* 略過 */ }
           renderSavedBanner();
         };
-
         const clearLocalDraft = () => {
           try { localStorage.removeItem(STORAGE_KEY); } catch { /* 略過 */ }
-          renderSavedBanner();
+          lastSubmittedSig = null; clearPendingSubId(); renderSavedBanner(); updateSubmitLock();
         };
-
         const restoreDraftToForm = (draft) => {
-          TEXT_PRINT_MAP.forEach(([id]) => {
-            if (typeof draft.fields[id] === "string") $(id).value = draft.fields[id];
-          });
-          ALL_COUNT_FIELDS.forEach(({ id }) => {
-            if (draft.fields[id] !== undefined) $(id).value = String(toNonNegInt(draft.fields[id]));
-          });
-          prefillFallback.classList.remove("show");
-          clearError();
-          recalcTotal(false);
-          $("orgName").focus({ preventScroll: true });
-          showToast("已載入上次填寫內容，修改後請重新提交或來電確認");
+          TEXT_PRINT_MAP.forEach(([id]) => { if (typeof draft.fields[id] === "string") $(id).value = draft.fields[id]; });
+          ALL_COUNT_FIELDS.forEach(({ id }) => { if (draft.fields[id] !== undefined) $(id).value = String(toNonNegInt(draft.fields[id])); });
+          clearError(); recalcTotal(false); $("orgName").focus({ preventScroll: true });
+          showToast("已載入上次內容，修改欄位後即可按下「更新此筆回函」");
         };
-
         const renderSavedBanner = () => {
           const draft = readLocalDraft();
           savedDraftBanner.innerHTML = "";
-          if (!draft) {
-            savedDraftBanner.classList.remove("show");
-            return;
-          }
-          const actionLabel = draft.mode === "prefill" ? "開啟 Google 表單預填" : "送出";
-          const textWrap = document.createElement("div");
-          textWrap.className = "saved-draft-text";
-          textWrap.append(`本裝置曾於 ${draft.savedAt || "先前"} ${actionLabel}「`);
-          const orgStrong = document.createElement("strong");
-          orgStrong.textContent = draft.orgName || "未命名單位";
-          textWrap.append(orgStrong, `」（共 ${draft.total || 0} 位）。若需變更且無原編輯連結，請先載入確認或來電 ${CONFIG.temple.phone} 告知，以免重複登記。`);
-
-          const actions = document.createElement("div");
-          actions.className = "saved-draft-actions";
-          const loadBtn = document.createElement("button");
-          loadBtn.type = "button";
-          loadBtn.className = "inline-action-btn";
-          loadBtn.textContent = "載入上次內容";
+          if (!draft) { savedDraftBanner.classList.remove("show"); return; }
+          const label = draft.status === "updated" ? "更新" : (draft.status === "duplicate_ignored" ? "確認登記" : "送出");
+          const textWrap = document.createElement("div"); textWrap.className = "saved-draft-text";
+          textWrap.append(`本裝置曾於 ${draft.savedAt || "先前"} ${label}「`);
+          const orgStrong = document.createElement("strong"); orgStrong.textContent = draft.orgName || "未命名單位";
+          textWrap.append(orgStrong, `」（共 ${draft.total || 0} 位）。若需修改，請按「載入上次內容」調整後重送即可自動更新，不會重複計算。`);
+          const actions = document.createElement("div"); actions.className = "saved-draft-actions";
+          const loadBtn = document.createElement("button"); loadBtn.type = "button"; loadBtn.className = "inline-action-btn"; loadBtn.textContent = "載入上次內容";
           loadBtn.addEventListener("click", () => restoreDraftToForm(draft));
-
-          const clearBtn = document.createElement("button");
-          clearBtn.type = "button";
-          clearBtn.className = "inline-action-btn";
-          clearBtn.textContent = "清除本機紀錄";
-          clearBtn.addEventListener("click", () => {
-            clearLocalDraft();
-            showToast("已清除本機紀錄（不影響已送出的 Google 表單資料）");
-          });
-
-          actions.append(loadBtn, clearBtn);
-          savedDraftBanner.append(textWrap, actions);
-          savedDraftBanner.classList.add("show");
+          const clearBtn = document.createElement("button"); clearBtn.type = "button"; clearBtn.className = "inline-action-btn"; clearBtn.textContent = "清除本機紀錄";
+          clearBtn.addEventListener("click", () => { clearLocalDraft(); showToast("已清除本機紀錄（不影響已登記的統計表資料）"); });
+          actions.append(loadBtn, clearBtn); savedDraftBanner.append(textWrap, actions); savedDraftBanner.classList.add("show");
         };
 
-        const buildPrefillUrl = (formData) => {
-          const url = new URL(CONFIG.googleForm.viewUrl);
-          url.searchParams.set("usp", "pp_url");
-          for (const [k, v] of formData.entries()) {
-            url.searchParams.set(k, v);
-          }
-          let trimmedRemarks = false;
-          if (url.toString().length > 1900 && url.searchParams.has(CONFIG.googleForm.entryIds.remarks)) {
-            url.searchParams.delete(CONFIG.googleForm.entryIds.remarks);
-            trimmedRemarks = true;
-          }
-          return { url: url.toString(), trimmedRemarks };
-        };
-
-        // 加減按鈕與數字框防護（數值實際變動才觸發重算與收起預填連結）
-        $$(".stepper button", form).forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const input = $(btn.dataset.target);
-            const cur = getCount(btn.dataset.target);
-            const next = Math.max(0, cur + parseInt(btn.dataset.step, 10));
-            if (next === cur) return;
-            input.value = String(next);
-            recalcTotal();
-          });
-        });
-
+        $$(".stepper button", form).forEach((btn) => btn.addEventListener("click", () => {
+          const input = $(btn.dataset.target), cur = getCount(btn.dataset.target);
+          const next = Math.max(0, cur + parseInt(btn.dataset.step, 10));
+          if (next === cur) return;
+          input.value = String(next); recalcTotal();
+        }));
         $$(".stepper input", form).forEach((input) => {
           input.placeholder = "0";
-          input.addEventListener("keydown", (e) => {
-            if (["e", "E", "+", "-", "."].includes(e.key)) e.preventDefault();
-          });
-          input.addEventListener("wheel", (e) => {
-            if (document.activeElement === input) e.preventDefault();
-          }, { passive: false });
-          input.addEventListener("focus", () => {
-            if (input.value === "0") input.value = "";
-            else input.select();
-          });
-          input.addEventListener("input", () => {
-            if (input.value !== "" && parseInt(input.value, 10) < 0) input.value = "0";
-            recalcTotal();
-          });
+          input.addEventListener("keydown", (e) => { if (["e", "E", "+", "-", "."].includes(e.key)) e.preventDefault(); });
+          input.addEventListener("wheel", (e) => { if (document.activeElement === input) e.preventDefault(); }, { passive: false });
+          input.addEventListener("focus", () => { if (input.value === "0") input.value = ""; else input.select(); });
+          input.addEventListener("input", () => { if (input.value !== "" && parseInt(input.value, 10) < 0) input.value = "0"; recalcTotal(); });
           input.addEventListener("blur", () => {
-            const prev = input.value;
-            const normalized = String(toNonNegInt(prev));
-            input.value = normalized;
-            recalcTotal(prev !== "" && normalized !== prev);
+            const prev = input.value, normalized = String(toNonNegInt(prev));
+            input.value = normalized; recalcTotal(prev !== "" && normalized !== prev);
           });
         });
 
-        // 文字輸入即時清除紅框；若已無錯誤欄位則自動收起錯誤提示
-        TEXT_PRINT_MAP.forEach(([id]) => {
-          $(id).addEventListener("input", () => {
-            if (id === "mobile" || id === "landline") {
-              if (getStr("mobile") || getStr("landline")) toggleInvalid(["mobile", "landline"], false);
-            } else if (getStr(id)) {
-              toggleInvalid([id], false);
-            }
-            const hasInvalid = Boolean(
-              form.querySelector(".is-invalid") || attendeeGrid.classList.contains("is-invalid-group")
-            );
-            if (!hasInvalid && errorEl.classList.contains("show")) {
-              errorEl.classList.remove("show");
-              errorEl.textContent = "";
-            }
-            prefillFallback.classList.remove("show");
-            syncPrintSheet();
-          });
-        });
-
-        // 重設表單
-        form.addEventListener("reset", async (e) => {
-          if (isConfirmedReset) {
-            isConfirmedReset = false;
-            return;
+        TEXT_PRINT_MAP.forEach(([id]) => $(id).addEventListener("input", () => {
+          if (id === "mobile" || id === "landline") {
+            if (countDigits(getStr("mobile")) >= 7 || countDigits(getStr("landline")) >= 7) toggleInvalid(["mobile", "landline"], false);
+          } else if (getStr(id)) toggleInvalid([id], false);
+          if (!form.querySelector(".is-invalid") && !attendeeGrid.classList.contains("is-invalid-group") && errorEl.classList.contains("show")) {
+            errorEl.classList.remove("show"); errorEl.textContent = "";
           }
+          syncPrintSheet(); updateSubmitLock();
+        }));
+
+        form.addEventListener("reset", async (e) => {
+          if (isConfirmedReset) { isConfirmedReset = false; return; }
           e.preventDefault();
           if (hasAnyInput()) {
-            const ok = await modals.askConfirm("重設表單", "確定要清除目前已填寫的所有回函資料嗎？", "確定清除");
+            const ok = await modals.askConfirm("重設表單", "確定要清除目前已填寫的所有回函資料嗎？（不會刪除已送出的紀錄）", "確定清除");
             if (!ok) return;
           }
-          try {
-            isConfirmedReset = true;
-            form.reset();
-          } finally {
-            isConfirmedReset = false;
-          }
-          lastSubmittedSig = null;
-          prefillFallback.classList.remove("show");
-          clearError();
-          recalcTotal(false);
-          showToast("已清除表單內容");
+          try { isConfirmedReset = true; form.reset(); } finally { isConfirmedReset = false; }
+          lastSubmittedSig = null; clearError(); recalcTotal(false); showToast("已清除表單內容");
         });
 
-        // 送出回函至 Google 表單
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
-          if (isSubmitting) return;
+          if (isSubmitting || isCeremonyOver()) return;
           clearError();
-
           const result = buildPayload();
-          if (result.error) {
-            showError(...result.error);
-            return;
-          }
+          if (result.error) { showError(...result.error); return; }
 
-          const { formData, receiptItems, meta } = result;
-          const sig = formData.toString();
-          if (lastSubmittedSig === sig) {
-            const resend = await modals.askConfirm(
-              "確認重複送出",
-              "此筆完全相同的回函剛才已送出過，確定要再送出一次嗎？",
-              "再次送出"
+          const { payload, formData, receiptItems, meta, sig, unitKey } = result;
+          if (isSameAsSubmitted(sig)) { updateSubmitLock(); showToast("此筆資料先前已送出；如需更新請先修改欄位"); return; }
+
+          if (Date.now() > Date.parse(CONFIG.dates.deadline)) {
+            const lateOk = await modals.askConfirm(
+              "已逾回覆期限",
+              `線上回函已於國曆 1 月 31 日截止，仍要補送／更新此筆回函嗎？送出後請務必再來電 ${CONFIG.temple.phone} 確認。`,
+              "確認補送"
             );
-            if (!resend) return;
+            if (!lateOk) return;
+          }
+          if (meta.total > 300) {
+            const hugeOk = await modals.askConfirm(
+              "請核對參加人數",
+              `您填寫的合計參加人數為 ${meta.total} 位，請確認是否有誤填。若人數無誤，請按「確定送出」。`,
+              "確定送出"
+            );
+            if (!hugeOk) return;
           }
 
-          isSubmitting = true;
-          submitBtn.disabled = true;
-          prefillGoogleBtn.disabled = true;
-          resetBtn.disabled = true;
-          submitBtn.textContent = "送出中…";
-
-          const controller = new AbortController();
+          isSubmitting = true; submitBtn.disabled = true; resetBtn.disabled = true; submitBtn.textContent = "送出中…";
+          const useGas = isGasMode(), controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), CONFIG.googleForm.timeoutMs);
-          let sentOk = false;
+          let outcome = { ok: false, status: "error", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: useGas };
 
           try {
-            await fetch(CONFIG.googleForm.actionUrl, {
-              method: "POST",
-              mode: "no-cors",
-              body: formData,
-              signal: controller.signal
-            });
-            sentOk = true;
-            lastSubmittedSig = sig;
-            saveLocalDraft("submit", meta.orgName, meta.total);
-          } catch {
-            sentOk = false;
-          } finally {
-            clearTimeout(timeoutId);
-            isSubmitting = false;
-            submitBtn.disabled = false;
-            prefillGoogleBtn.disabled = false;
-            resetBtn.disabled = false;
-            submitBtn.textContent = defaultSubmitText;
-            receiptModal.showResult({ ok: sentOk, receiptItems });
-          }
-        });
+            if (useGas) {
+              const gasUrl = CONFIG.googleForm.gasUrl.trim(), bodyStr = JSON.stringify(payload);
+              try {
+                const res = await fetch(gasUrl, {
+                  method: "POST", mode: "cors", redirect: "follow",
+                  headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: bodyStr, signal: controller.signal
+                });
+                const text = await res.text();
+                let data;
+                try { data = JSON.parse(text); } catch {
+                  throw Object.assign(new Error("後端回傳格式異常（請確認部署權限為「所有人」且已啟用新版本）"), { name: "BadResponseError" });
+                }
+                if (!res.ok || !data || !data.ok) {
+                  outcome.errorMsg = data?.message || "伺服器未接受請求";
+                } else {
+                  outcome = { ok: true, status: data.status || "created", sameOrgWarning: Boolean(data.sameOrgWarning), opaqueFallback: false, existingTime: data.existingTime || "", errorMsg: "", usedGas: true };
+                }
+              } catch (err) {
+                if (err && err.name === "TypeError" && navigator.onLine !== false) {
+                  await fetch(gasUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr, signal: controller.signal });
+                  outcome = { ok: true, status: "opaque", sameOrgWarning: false, opaqueFallback: true, existingTime: "", errorMsg: "", usedGas: true };
+                } else {
+                  outcome.errorMsg =
+                    navigator.onLine === false
+                      ? "目前似乎無網路連線"
+                      : (err?.name === "AbortError" ? "連線逾時" : (err?.message || "連線異常"));
+                }
+              }
+            } else {
+              if (isSameUnitAsDraft(unitKey)) {
+                const prev = readLocalDraft(), tag = `[更正前筆 ${prev.savedAt}]`;
+                formData.set(CONFIG.googleForm.entryIds.remarks, payload.remarks ? `${payload.remarks} ${tag}` : tag);
+              }
+              await fetch(CONFIG.googleForm.actionUrl, { method: "POST", mode: "no-cors", body: formData, signal: controller.signal });
+              outcome = { ok: true, status: "created", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: false };
+            }
 
-        prefillGoogleBtn.addEventListener("click", () => {
-          if (isSubmitting) return;
-          clearError();
-          const result = buildPayload();
-          if (result.error) {
-            showError(...result.error);
-            return;
-          }
-          const { formData, meta } = result;
-          const { url, trimmedRemarks } = buildPrefillUrl(formData);
-          saveLocalDraft("prefill", meta.orgName, meta.total);
-          prefillFallbackLink.href = url;
-          prefillFallback.classList.add("show");
-          window.open(url, "_blank", "noopener,noreferrer");
-          if (trimmedRemarks) {
-            showToast("備註較長未預填，請於 Google 表單頁面補上並按下「提交」");
-          } else {
-            showToast("已於新分頁開啟 Google 表單（提交後請保留「編輯回覆」連結）");
+            if (outcome.ok) {
+              lastSubmittedSig = sig; clearPendingSubId();
+              saveLocalDraft("submit", meta.orgName, meta.total, sig, unitKey, outcome.status);
+            }
+          } catch (err) {
+            outcome.ok = false; outcome.errorMsg = err?.name === "AbortError" ? "連線逾時" : "網路異常";
+          } finally {
+            clearTimeout(timeoutId); isSubmitting = false; resetBtn.disabled = false;
+            updateSubmitLock(); receiptModal.showResult({ ...outcome, receiptItems });
           }
         });
 
         $("printBtn").addEventListener("click", printReplyOnly);
         window.addEventListener("beforeprint", () => syncPrintSheet());
-        if (CONFIG.googleForm.entryIds.templeCode) {
-          const tcInput = $("templeCode");
-          const tcHint = tcInput?.parentElement?.querySelector(".field-subhint");
+
+        if (isGasMode() || CONFIG.googleForm.entryIds.templeCode) {
+          const tcInput = $("templeCode"), tcHint = $("templeCodeHint");
           if (tcInput) tcInput.placeholder = "信封有印編號者選填，無則免填";
-          if (tcHint) tcHint.textContent = "將同步寫入 Google 表單";
+          if (tcHint) tcHint.textContent = "將同步寫入精舍統計表";
         }
+        const navInputs = $$("input[type='text'], input[type='tel'], .stepper input", form);
+        navInputs.forEach((inp, idx) => inp.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          if (idx < navInputs.length - 1) navInputs[idx + 1].focus(); else inp.blur();
+        }));
+
         recalcTotal(false);
         renderSavedBanner();
       }
@@ -4629,7 +5182,87 @@
       initScrollEffects();
       initEnvelopeScroll();
       initRevealAnimations();
+      function initTimelineAndShare() {
+        const tl = $("rsvpTimeline");
+        if (tl) {
+          const taipeiDayKey = (ms) =>
+            new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Asia/Taipei",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }).format(new Date(ms));
+          const taipeiDayDiff = (fromMs, toMs) =>
+            Math.round(
+              (Date.parse(`${taipeiDayKey(toMs)}T00:00:00Z`) -
+                Date.parse(`${taipeiDayKey(fromMs)}T00:00:00Z`)) / 86400000
+            );
+
+          let tlTimerId = null;
+          const updateTl = () => {
+            const now = Date.now();
+            const deadlineMs = Date.parse(CONFIG.dates.deadline);
+            const endMs = Date.parse(CONFIG.dates.lifecycleEnd);
+            const stepReply = tl.querySelector('[data-step="reply"]');
+            const stepDeadline = tl.querySelector('[data-step="deadline"]');
+            const stepCeremony = tl.querySelector('[data-step="ceremony"]');
+            const subEl = $("tlDeadlineSub");
+
+            [stepReply, stepDeadline, stepCeremony].forEach((el) => {
+              el?.classList.remove("is-active", "is-done");
+            });
+
+            if (now <= deadlineMs) {
+              stepReply?.classList.add("is-active");
+              const daysLeft = taipeiDayDiff(now, deadlineMs);
+              if (subEl) subEl.textContent = daysLeft >= 1 ? `尚餘 ${daysLeft} 日` : "今日截止";
+            } else if (now < endMs) {
+              stepReply?.classList.add("is-done");
+              stepDeadline?.classList.add("is-done");
+              stepCeremony?.classList.add("is-active");
+              if (subEl) subEl.textContent = "";
+            } else {
+              stepReply?.classList.add("is-done");
+              stepDeadline?.classList.add("is-done");
+              stepCeremony?.classList.add("is-done");
+              if (subEl) subEl.textContent = "";
+              if (tlTimerId) { clearInterval(tlTimerId); tlTimerId = null; }
+            }
+          };
+          updateTl();
+          if (Date.now() < Date.parse(CONFIG.dates.lifecycleEnd)) {
+            tlTimerId = setInterval(updateTl, 60000);
+          }
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) updateTl();
+          });
+        }
+
+        const shareBtn = $("shareInviteBtn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async () => {
+            const shareUrl = location.href.split("#")[0];
+            const shareData = {
+              title: document.title,
+              text: "埔里正覺精舍謹定於 2027 年 3 月 28 日（農曆二月廿一日）上午八時舉行新舊任住持交接陞座典禮，敬請親臨觀禮。",
+              url: shareUrl
+            };
+            if (navigator.share) {
+              try {
+                await navigator.share(shareData);
+                return;
+              } catch (err) {
+                if (err && err.name === "AbortError") return;
+              }
+            }
+            const ok = await copyText(shareUrl);
+            showToast(ok ? "已複製邀請函網址，可直接貼至 LINE 轉寄" : "請複製瀏覽器網址列分享");
+          });
+        }
+      }
+
       initLifecycleAndCountdown();
+      initTimelineAndShare();
       initCalendarLinks();
       initReadingTools();
       const modals = initModals();
