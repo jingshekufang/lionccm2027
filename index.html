@@ -32,8 +32,7 @@
 
   <style>
     /* =====================================================
-       ZJ_CSS_CONSOLIDATED_V12 + ZJ_THOROUGH_OPT_V1（徹底重構：花雨／分層合成／效能／莊嚴層次）
-       1. 設計權杖（色彩、字體、背景與宣紙參數）
+       1. 設計權杖（色彩、字體、背景、宣紙與信封尺寸參數）
        ===================================================== */
     :root {
       color-scheme: only light;
@@ -80,9 +79,11 @@
       --card-alpha: 0.93;
       --input-alpha: 0.96;
 
-      /* 信封尺寸參數 */
+      /* 信封與敬邀函行高尺寸參數 */
       --env-flap-h: 224px;
       --env-bleed: 12px;
+      --env-seal-size: 70px;
+      --inv-lh: 2.2;
     }
 
     /* =====================================================
@@ -149,6 +150,14 @@
       border: 0;
     }
 
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
     .skip-link {
       position: fixed;
       top: -120px;
@@ -199,26 +208,24 @@
         );
     }
 
-    /* 細金 L 型角飾（Hero 與回函卡片呼應敬邀函） */
-    .card-corner {
+    /* 細金／細朱 L 型角飾（純 CSS 漸層繪製，零額外 DOM 節點） */
+    .corner-frame::after {
+      content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(165, 124, 56, 0.56);
-      border-style: solid;
-      border-width: 0;
-      filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.72));
+      inset: var(--corner-inset, 12px);
       pointer-events: none;
-      z-index: 3;
+      z-index: var(--corner-z, 3);
+      background:
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) top left / var(--corner-len, 14px) var(--corner-w, 1.4px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) top left / var(--corner-w, 1.4px) var(--corner-len, 14px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) top right / var(--corner-len, 14px) var(--corner-w, 1.4px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) top right / var(--corner-w, 1.4px) var(--corner-len, 14px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) bottom left / var(--corner-len, 14px) var(--corner-w, 1.4px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) bottom left / var(--corner-w, 1.4px) var(--corner-len, 14px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) bottom right / var(--corner-len, 14px) var(--corner-w, 1.4px) no-repeat,
+        linear-gradient(var(--corner-color, rgba(165, 124, 56, 0.56)), var(--corner-color, rgba(165, 124, 56, 0.56))) bottom right / var(--corner-w, 1.4px) var(--corner-len, 14px) no-repeat;
     }
-    .card-corner.tl { top: 12px; left: 12px; border-top-width: 1.4px; border-left-width: 1.4px; }
-    .card-corner.tr { top: 12px; right: 12px; border-top-width: 1.4px; border-right-width: 1.4px; }
-    .card-corner.bl { bottom: 12px; left: 12px; border-bottom-width: 1.4px; border-left-width: 1.4px; }
-    .card-corner.br { bottom: 12px; right: 12px; border-bottom-width: 1.4px; border-right-width: 1.4px; }
-    .hero-card .card-corner.tl { top: 15px; left: 15px; }
-    .hero-card .card-corner.tr { top: 15px; right: 15px; }
-    .hero-card .card-corner.bl { bottom: 15px; left: 15px; }
-    .hero-card .card-corner.br { bottom: 15px; right: 15px; }
+    .hero-card { --corner-inset: 15px; }
 
     /* =====================================================
        3. 固定背景：水墨山門、晨霧山嵐與宣紙纖維層
@@ -280,10 +287,13 @@
     .gate-tint {
       z-index: 1;
       contain: strict;
-      background:
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E"),
         radial-gradient(ellipse 52% 38% at 48% 16%, rgba(255, 250, 236, 0.28) 0%, transparent 72%),
         radial-gradient(ellipse 88% 72% at 55% 40%, rgba(247, 242, 231, 0.02) 0%, rgba(247, 242, 231, 0.30) 100%),
         linear-gradient(180deg, rgba(247, 242, 231, 0.22) 0%, rgba(247, 242, 231, 0.04) 24%, rgba(247, 242, 231, 0.14) 68%, rgba(247, 242, 231, 0.44) 100%);
+      background-size: 220px 220px, auto, auto, auto;
+      background-repeat: repeat, no-repeat, no-repeat, no-repeat;
     }
 
     /* 埔里晨霧山嵐底暈 */
@@ -307,19 +317,6 @@
     }
 
     body.is-reading .gate-tint::after { opacity: 1; }
-
-    .paper-grain {
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: 100vh;
-      height: 100lvh;
-      z-index: 1;
-      contain: strict;
-      pointer-events: none;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
-    }
 
     /* =====================================================
        4. 頂部導覽列與捲動進度絲線
@@ -346,6 +343,14 @@
         inset 0 -3px 0 rgba(252, 248, 240, 0.92),
         inset 0 -4px 0 rgba(140, 43, 36, 0.14),
         0 8px 26px rgba(46, 32, 16, 0.09);
+    }
+
+    @supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
+      .top-nav.scrolled {
+        background: rgba(252, 248, 240, 0.90);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
     }
 
     .scroll-progress {
@@ -523,7 +528,8 @@
       box-shadow: none;
     }
 
-    body.is-reading .petal {
+    body.is-reading .petal,
+    body.modal-open .petal {
       animation-play-state: paused;
       will-change: auto;
     }
@@ -951,8 +957,8 @@
        ===================================================== */
     html.js-reveal .reveal-block {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.js-reveal .reveal-block.is-visible {
@@ -967,7 +973,6 @@
     }
 
     .container { width: 100%; max-width: 1060px; margin: 0 auto; }
-    .glass-surface { background-color: var(--paper-card); }
 
     .lotus-divider {
       position: relative;
@@ -1058,11 +1063,21 @@
 
     html.js-envelope .env-stage:not(.is-seal-inview) .env-seal-btn::after { animation-play-state: paused; }
     html.js-envelope .env-stage.is-opened .env-seal-btn::after { animation: none; will-change: auto; }
-    html.js-envelope .env-stage.is-opened .env-seal-halo { will-change: auto; }
+
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-flap,
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .invitation-outer {
+      will-change: transform;
+    }
+
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-pocket,
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-flap-shadow,
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-seal-btn,
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-seal-btn::after {
+      will-change: transform, opacity;
+    }
 
     html.js-envelope .env-stage.is-opened .env-flap,
     html.js-envelope .env-stage.is-opened .env-pocket,
-    html.js-envelope .env-stage.is-opened .env-inner-glow,
     html.js-envelope .env-stage.is-opened .env-flap-shadow,
     html.js-envelope .env-stage.is-opened .env-seal-btn {
       will-change: auto;
@@ -1073,7 +1088,6 @@
       z-index: 3;
       transform: none;
       transform-origin: center top;
-      will-change: transform;
     }
 
     html.js-envelope .env-stage.is-opened .invitation-outer {
@@ -1096,7 +1110,6 @@
         rgba(212, 176, 107, 0.14) 44%,
         transparent 76%
       );
-      will-change: opacity;
     }
 
     /* 函套背襯：上段深朱內裡 + 下段溫潤厚紙 */
@@ -1164,7 +1177,6 @@
       pointer-events: none;
       opacity: 0;
       transform: translate3d(0, 0, 0);
-      will-change: transform, opacity;
     }
 
     .env-pocket-mouth {
@@ -1178,6 +1190,7 @@
       display: block;
       width: 100%;
       height: 100%;
+      overflow: visible;
     }
 
     .env-pocket-body {
@@ -1189,7 +1202,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: calc(72px + 2.6rem) 1rem 2rem;
+      padding: calc(var(--env-seal-size) + 2px + 2.6rem) 1rem 2rem;
       gap: clamp(1.3rem, 3.6vh, 2.2rem);
       border-radius: 0 0 6px 6px;
       border-left: 1px solid rgba(128, 95, 48, 0.34);
@@ -1237,19 +1250,12 @@
     .env-pocket-ticks {
       position: absolute;
       inset: 18px;
+      --corner-inset: 0;
+      --corner-w: 1.2px;
+      --corner-color: rgba(165, 124, 56, 0.42);
+      --corner-z: 0;
       pointer-events: none;
     }
-
-    .env-pocket-ticks i {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border: 0 solid rgba(165, 124, 56, 0.42);
-    }
-    .env-pocket-ticks i:nth-child(1) { top: 0; left: 0; border-top-width: 1.2px; border-left-width: 1.2px; }
-    .env-pocket-ticks i:nth-child(2) { top: 0; right: 0; border-top-width: 1.2px; border-right-width: 1.2px; }
-    .env-pocket-ticks i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.2px; border-left-width: 1.2px; }
-    .env-pocket-ticks i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.2px; border-right-width: 1.2px; }
 
     .env-pocket-label {
       position: relative;
@@ -1356,7 +1362,6 @@
       opacity: 0;
       transform: scaleY(1);
       transform-origin: top center;
-      will-change: transform, opacity;
     }
 
     .env-flap-shadow svg { display: block; width: 100%; height: 100%; }
@@ -1384,7 +1389,6 @@
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
       transform: rotateX(172deg);
-      will-change: transform;
     }
 
     .env-flap-face {
@@ -1398,14 +1402,6 @@
     .env-flap-front { transform: translateZ(1px); }
     .env-flap-back { transform: rotateY(180deg) translateZ(1px); }
 
-    .env-flap-trim {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
     /* 封口朱紅圓印封緘 */
     @keyframes sealRingBreath {
       0%   { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.48; }
@@ -1415,7 +1411,7 @@
 
     .env-seal-btn {
       position: absolute;
-      top: calc(var(--env-flap-h) - 34px);
+      top: calc(var(--env-flap-h) - var(--env-seal-size) / 2);
       left: 50%;
       z-index: 10;
       transform: translate3d(-50%, 0, 0);
@@ -1429,7 +1425,6 @@
       color: inherit;
       cursor: pointer;
       touch-action: manipulation;
-      will-change: transform, opacity;
       font-family: var(--font-serif);
     }
 
@@ -1438,12 +1433,11 @@
       position: absolute;
       top: 0.2rem;
       left: 50%;
-      width: 70px;
-      height: 70px;
+      width: var(--env-seal-size);
+      height: var(--env-seal-size);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      will-change: transform, opacity;
     }
 
     .env-seal-halo {
@@ -1468,8 +1462,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 70px;
-      height: 70px;
+      width: var(--env-seal-size);
+      height: var(--env-seal-size);
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #b0382e 0%, #8d221b 48%, #631510 100%);
       border: 1.5px solid rgba(235, 201, 134, 0.72);
@@ -1765,7 +1759,7 @@
       margin: 0 auto;
       font-size: clamp(1.24rem, 2.65vw, 1.54rem);
       font-weight: 500;
-      line-height: 2.2;
+      line-height: var(--inv-lh);
       color: var(--ink-body);
       letter-spacing: 0.06em;
       line-break: strict;
@@ -1780,9 +1774,9 @@
       background-image: repeating-linear-gradient(
         180deg,
         transparent 0,
-        transparent calc(2.2em - 1px),
-        rgba(165, 124, 56, 0.055) calc(2.2em - 1px),
-        rgba(165, 124, 56, 0.055) 2.2em
+        transparent calc(var(--inv-lh) * 1em - 1px),
+        rgba(165, 124, 56, 0.055) calc(var(--inv-lh) * 1em - 1px),
+        rgba(165, 124, 56, 0.055) calc(var(--inv-lh) * 1em)
       );
     }
 
@@ -1795,13 +1789,10 @@
       text-shadow: 0 1px 0 rgba(255, 253, 248, 0.72);
     }
 
-    .dharma-name {
+    .inv-body .dharma-name {
       display: inline-block;
       white-space: nowrap;
       padding-top: 0.22em;
-    }
-
-    .inv-body .dharma-name {
       line-height: 1.45;
       padding-inline: 0.08em;
       padding-bottom: 0.04em;
@@ -1877,8 +1868,9 @@
     }
 
     .inv-sig-text { text-align: right; line-height: 1.5; }
-    .inv-date-em { color: var(--ink-dark); font-weight: 700; }
     .inv-body .inv-date-em {
+      color: var(--ink-dark);
+      font-weight: 700;
       padding-left: 0.65rem;
       border-left: 2.5px solid rgba(140, 43, 36, 0.42);
       background-color: rgba(165, 124, 56, 0.045);
@@ -2105,6 +2097,7 @@
        ===================================================== */
     .rsvp-card {
       position: relative;
+      isolation: isolate;
       background-color: rgba(249, 243, 230, var(--card-alpha));
       border: 1px solid var(--gold-line);
       border-radius: var(--radius-card);
@@ -2116,6 +2109,18 @@
         0 6px 0 -1px rgba(165, 124, 56, 0.22),
         var(--shadow-card);
       padding: clamp(1.75rem, 3.8vw, 2.7rem) clamp(1.3rem, 3.8vw, 2.65rem);
+    }
+
+    .rsvp-card::before {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: -14px;
+      height: 22px;
+      background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(46, 30, 14, 0.14) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .rsvp-header { text-align: center; margin-bottom: 1.35rem; }
@@ -2149,44 +2154,72 @@
 
     .rsvp-header p {
       margin: 0.72rem auto 0;
-      max-width: 740px;
+      max-width: 780px;
       font-family: var(--font-sans);
-      font-size: 1.06rem;
+      font-size: 1.02rem;
+      letter-spacing: 0.02em;
       color: var(--ink-body);
-      line-height: 1.8;
+      line-height: 1.85;
       line-break: strict;
       text-wrap: pretty;
     }
 
+    .rsvp-header p strong { color: var(--ink-dark); }
+    .em-deadline { color: var(--vermilion) !important; font-weight: 700; }
+    .note-subtle { color: var(--ink-muted); font-size: 0.94em; font-weight: 400; }
+    .br-desktop { display: inline; }
+
     .rsvp-timeline {
+      list-style: none;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      gap: 0.35rem;
+      gap: 0;
       max-width: 720px;
       margin: 0 auto 1.35rem;
-      padding: 0.82rem 0.9rem;
+      padding: 0.92rem 1rem 0.86rem;
       border-top: 1px solid rgba(165, 124, 56, 0.24);
       border-bottom: 1px solid rgba(165, 124, 56, 0.24);
-      background: rgba(165, 124, 56, 0.03);
+      background: linear-gradient(90deg, transparent 0%, rgba(165, 124, 56, 0.036) 20%, rgba(165, 124, 56, 0.036) 80%, transparent 100%);
       box-shadow:
         inset 0 1px 0 rgba(255, 253, 248, 0.76),
         inset 0 -1px 0 rgba(255, 253, 248, 0.76);
       font-family: var(--font-sans);
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
     .tl-step {
-      flex: 0 1 190px;
+      position: relative;
+      flex: 1 1 0;
+      max-width: 220px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 0.14rem;
+      padding: 0 0.25rem;
       color: var(--ink-subtle);
       min-width: 0;
     }
 
+    .tl-step:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: calc(50% + 14px);
+      width: calc(100% - 28px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(165, 124, 56, 0.18), rgba(165, 124, 56, 0.56), rgba(165, 124, 56, 0.18));
+      pointer-events: none;
+    }
+
+    .tl-step.is-done + .tl-step::before {
+      background: linear-gradient(90deg, rgba(165, 124, 56, 0.48), rgba(165, 124, 56, 0.78), rgba(165, 124, 56, 0.48));
+    }
+
     .tl-dot {
+      position: relative;
+      z-index: 1;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -2196,17 +2229,17 @@
       transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .tl-rail {
-      flex: 1 1 28px;
-      height: 1px;
-      margin-top: 5px;
-      min-width: 14px;
-      background: linear-gradient(90deg, rgba(165, 124, 56, 0.32), rgba(165, 124, 56, 0.52), rgba(165, 124, 56, 0.32));
-    }
-
     .tl-date { font-size: 0.84rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.35; }
     .tl-label { font-size: 0.86rem; line-height: 1.35; }
     .tl-sub { font-size: 0.78rem; font-weight: 600; color: var(--vermilion); line-height: 1.25; min-height: 1em; }
+    .tl-step.is-active .tl-sub:not(:empty) {
+      margin-top: 0.16rem;
+      padding: 0.08rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 43, 36, 0.24);
+      background: rgba(140, 43, 36, 0.068);
+      letter-spacing: 0.06em;
+    }
 
     .tl-step.is-active .tl-dot {
       border-radius: 1px;
@@ -2288,18 +2321,25 @@
       display: flex;
       align-items: flex-start;
       gap: 0.6rem;
-      padding: 0.8rem 1.05rem;
+      padding: 0.78rem 1.08rem;
       border-radius: 0 var(--radius-ui) var(--radius-ui) 0;
-      background: rgba(165, 124, 56, 0.08);
-      border-left: 3px solid var(--gold);
-      box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.55);
+      background: linear-gradient(90deg, rgba(165, 124, 56, 0.085) 0%, rgba(253, 250, 242, 0.44) 100%);
+      border-top: 1px solid rgba(165, 124, 56, 0.22);
+      border-bottom: 1px solid rgba(165, 124, 56, 0.22);
+      border-left: 2.5px solid var(--gold);
+      box-shadow:
+        inset 1px 0 0 rgba(255, 253, 248, 0.85),
+        inset 3px 0 0 rgba(140, 43, 36, 0.16);
       font-family: var(--font-sans);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       color: var(--ink-body);
-      line-height: 1.65;
-      margin-bottom: 1.4rem;
+      line-height: 1.68;
+      max-width: 860px;
+      margin: 0 auto 1.4rem;
       text-wrap: pretty;
     }
+
+    .form-notice strong { color: var(--ink-dark); }
 
     .form-notice-icon { color: var(--vermilion); font-size: 1.1rem; line-height: 1.5; flex-shrink: 0; }
 
@@ -2315,20 +2355,6 @@
       margin: 1.7rem 0 0.98rem;
       text-shadow: 0 1px 0 rgba(255, 253, 248, 0.78);
     }
-
-    .form-section-title::before {
-      content: "";
-      display: inline-block;
-      width: 3px;
-      height: 0.94em;
-      background: var(--vermilion);
-      box-shadow:
-        1px 0 0 rgba(253, 250, 242, 0.85),
-        2px 0 0 rgba(165, 124, 56, 0.36);
-      flex-shrink: 0;
-    }
-
-    .form-section-title.has-num::before { display: none; }
 
     .form-section-title::after {
       content: "";
@@ -2358,7 +2384,8 @@
       background: linear-gradient(180deg, rgba(140, 43, 36, 0.095) 0%, rgba(140, 43, 36, 0.04) 100%);
       box-shadow:
         inset 0 0 0 2px rgba(253, 250, 242, 0.90),
-        0 1px 0 rgba(255, 253, 248, 0.72);
+        0 1px 0 rgba(255, 253, 248, 0.72),
+        0 2px 6px rgba(140, 43, 36, 0.08);
       color: var(--vermilion);
       font-family: var(--font-serif);
       font-size: 0.78em;
@@ -2418,8 +2445,8 @@
     }
 
     input[type="text"]::placeholder,
-    input[type="tel"]::placeholder { color: rgba(108, 90, 72, 0.70); font-weight: 400; }
-    .stepper input::placeholder { color: rgba(108, 90, 72, 0.64); font-weight: 400; }
+    input[type="tel"]::placeholder { color: rgba(93, 75, 60, 0.78); font-weight: 400; }
+    .stepper input::placeholder { color: rgba(93, 75, 60, 0.68); font-weight: 400; }
 
     input[type="text"]:hover:not(:focus),
     input[type="tel"]:hover:not(:focus) { border-color: rgba(165, 124, 56, 0.62); }
@@ -2532,6 +2559,7 @@
       font-family: var(--font-sans);
       font-size: 1.04rem;
       font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--ink-dark);
       white-space: nowrap;
       flex-shrink: 0;
@@ -2586,6 +2614,7 @@
     .stepper button:first-child { border-right: 1px solid rgba(128, 95, 48, 0.22); }
     .stepper button:last-child { border-left: 1px solid rgba(128, 95, 48, 0.22); }
     .stepper button:hover { background: rgba(165, 124, 56, 0.24); color: var(--vermilion); }
+    .stepper button:focus-visible { outline: 2px solid var(--vermilion); outline-offset: -3px; }
     .stepper button:active { transform: scale(0.92); background: rgba(140, 43, 36, 0.18); }
     .stepper button[aria-disabled="true"] { opacity: 0.36; cursor: default; }
     .stepper button[aria-disabled="true"]:hover { background: rgba(165, 124, 56, 0.12); color: var(--ink-dark); }
@@ -2730,18 +2759,21 @@
     }
 
     .rsvp-login-hint strong { color: var(--ink-dark); }
-    .rlh-icon { color: var(--gold); font-size: 1rem; line-height: 1.58; flex-shrink: 0; }
+    .rlh-icon { color: rgba(140, 43, 36, 0.72); font-size: 1rem; line-height: 1.64; flex-shrink: 0; }
 
     /* 送出按鈕上方靜謐摘要列 */
     .submit-summary {
       margin: 1.05rem auto -0.45rem;
-      padding: 0.5rem 1.05rem;
+      padding: 0.5rem 1.15rem;
       width: fit-content;
       max-width: 100%;
       text-align: center;
-      border-top: 1px solid rgba(165, 124, 56, 0.34);
-      border-bottom: 1px solid rgba(165, 124, 56, 0.34);
-      background: rgba(140, 43, 36, 0.04);
+      border-top: 1px solid rgba(165, 124, 56, 0.36);
+      border-bottom: 1px solid rgba(165, 124, 56, 0.36);
+      background: linear-gradient(90deg, transparent 0%, rgba(140, 43, 36, 0.045) 18%, rgba(140, 43, 36, 0.045) 82%, transparent 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 248, 0.80),
+        inset 0 -1px 0 rgba(255, 253, 248, 0.80);
       font-family: var(--font-sans);
       font-size: 0.94rem;
       font-weight: 600;
@@ -2749,6 +2781,8 @@
       letter-spacing: 0.04em;
       line-height: 1.5;
     }
+
+    .submit-summary .sum-em { color: var(--vermilion); }
 
     .form-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.3rem; }
     .form-actions-primary .btn { min-width: 236px; }
@@ -2839,6 +2873,12 @@
     .footer-meta a { color: var(--vermilion); font-weight: 600; text-decoration: none; border-bottom: 1px dashed rgba(140, 43, 36, 0.38); }
     .footer-meta a:hover { border-bottom-style: solid; border-bottom-color: var(--vermilion); }
     .footer-meta .nowrap-chunk { white-space: nowrap; }
+    .footer-links-row {
+      max-width: 280px;
+      margin: 0.55rem auto 0;
+      padding-top: 0.45rem;
+      border-top: 1px dotted rgba(165, 124, 56, 0.32);
+    }
 
     /* =====================================================
        11. 電子回執帖、確認視窗與輕提示 Toast
@@ -2946,22 +2986,13 @@
       color: var(--ink-body);
     }
 
-    /* 四角細朱折角（與匯出 PNG 呼應） */
-    .receipt-card::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      pointer-events: none;
-      background:
-        linear-gradient(var(--vermilion), var(--vermilion)) top left / 12px 1.2px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) top left / 1.2px 12px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) top right / 12px 1.2px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) top right / 1.2px 12px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) bottom left / 12px 1.2px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) bottom left / 1.2px 12px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) bottom right / 12px 1.2px no-repeat,
-        linear-gradient(var(--vermilion), var(--vermilion)) bottom right / 1.2px 12px no-repeat;
-      opacity: 0.42;
+    /* 四角細朱折角（共用 .corner-frame，與匯出 PNG 呼應） */
+    .receipt-card {
+      --corner-inset: 8px;
+      --corner-len: 12px;
+      --corner-w: 1.2px;
+      --corner-color: rgba(140, 43, 36, 0.42);
+      --corner-z: 0;
     }
 
     .receipt-head {
@@ -3145,7 +3176,7 @@
       }
     }
 
-    @media (min-width: 761px) {
+    @media (min-width: 721px) {
       .invitation-inner { padding-top: clamp(2.5rem, 4.6vw, 3.5rem); }
       .inv-body {
         padding: 0 clamp(0.9rem, 2vw, 1.55rem);
@@ -3155,9 +3186,6 @@
           inset 1px 0 0 rgba(255, 253, 248, 0.50),
           inset -1px 0 0 rgba(255, 253, 248, 0.50);
       }
-    }
-
-    @media (min-width: 721px) {
       .inv-body .inv-date-em { margin-left: calc(-0.65rem - 2.5px); }
       .rsvp-header .kicker {
         display: inline-flex;
@@ -3253,15 +3281,11 @@
       .contact-row-2 .field:last-child { grid-column: 1 / -1; }
     }
 
-    @media (max-width: 760px) {
-      :root { --env-flap-h: 184px; --env-bleed: 8px; }
+    @media (max-width: 720px) {
+      :root { --env-flap-h: 158px; --env-bleed: 4px; --env-seal-size: 60px; }
       .hero-side-note,
       .inv-opening-seal { display: none; }
       .hero-mobile-era { display: inline-flex; }
-    }
-
-    @media (max-width: 720px) {
-      :root { --env-flap-h: 158px; --env-bleed: 4px; }
       html { font-size: 106.25%; }
       .gate-parallax { will-change: auto; }
       .gate-backdrop img { object-position: 58% 36%; }
@@ -3288,16 +3312,7 @@
       .content-stage { padding: 0.7rem 0.7rem 2.8rem; }
       .invitation-outer { padding: 8px; }
       .invitation-inner { padding: 2.1rem 1rem 1.75rem; }
-      .inv-body { line-height: 2.08; }
-      .inv-body p:not(.inv-prayer) {
-        background-image: repeating-linear-gradient(
-          180deg,
-          transparent 0,
-          transparent calc(2.08em - 1px),
-          rgba(165, 124, 56, 0.05) calc(2.08em - 1px),
-          rgba(165, 124, 56, 0.05) 2.08em
-        );
-      }
+      .inv-body { --inv-lh: 2.08; }
       .inv-signature-row {
         position: relative;
         justify-content: center;
@@ -3323,18 +3338,16 @@
       .temple-info-grid dt,
       .temple-info-grid dt:not(:nth-last-child(2)) { border-bottom: none; padding-bottom: 0; }
       .temple-info-grid dd { margin-bottom: 0.42rem; column-gap: 0.9rem; }
-      .env-pocket-body { padding: calc(62px + 2.6rem) 0.85rem 1.8rem; gap: clamp(1.1rem, 3vh, 1.8rem); }
+      .env-pocket-body { padding: calc(var(--env-seal-size) + 2px + 2.6rem) 0.85rem 1.8rem; gap: clamp(1.1rem, 3vh, 1.8rem); }
       .env-pocket-label { padding: 0.88rem 1.2rem 0.98rem; }
       .env-pocket-watermark { width: 152px; }
-      .env-seal-disc { width: 60px; height: 60px; }
-      .env-seal-halo,
-      .env-seal-btn::after { width: 60px; height: 60px; }
       .env-seal-char { font-size: 1.44rem; }
-      .rsvp-timeline { padding: 0.68rem 0.38rem; gap: 0.15rem; }
+      .br-desktop { display: none; }
+      .rsvp-timeline { padding: 0.74rem 0.38rem 0.7rem; }
+      .tl-step:not(:first-child)::before { right: calc(50% + 12px); width: calc(100% - 24px); }
       .tl-date { font-size: 0.74rem; letter-spacing: 0.01em; }
       .tl-label { font-size: 0.76rem; }
       .tl-sub { font-size: 0.72rem; }
-      .tl-rail { min-width: 10px; }
       .contact-row-1,
       .contact-row-2,
       .inline-count-grid.attendees,
@@ -3465,7 +3478,7 @@
       }
       .pr-table tr:first-child > * { border-top: none; }
       .pr-table tr:last-child > * { border-bottom: none; }
-      .pr-table tr > *:first-child { border-left: none; }
+      .pr-table th.pr-th { border-left: none; }
       .pr-table tr > *:last-child { border-right: none; }
 
       .pr-th { text-align: center; font-size: 12.5pt; font-weight: 700; letter-spacing: 0.06em; padding: 3mm 1.5mm; }
@@ -3535,6 +3548,40 @@
 <body>
 
   <div id="webApp">
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="sym-corner" viewBox="0 0 28 28">
+          <path d="M2 26V2h24M2 9h7V2M7 20V7h13"/>
+        </symbol>
+        <symbol id="sym-lotus" viewBox="0 0 24 24">
+          <path d="M12 3.2c1.8 2.6 2.6 5.2 2.6 7.8S13.8 15.2 12 17c-1.8-1.8-2.6-3.4-2.6-6s.8-5.2 2.6-7.8Z"/>
+          <path d="M12 17c-3.4 0-6.8-1.6-7.8-5 2.5-.8 5.2.2 7.8 2.8 2.6-2.6 5.3-3.6 7.8-2.8-1 3.4-4.4 5-7.8 5Z"/>
+          <path d="M6.2 8.2c1.6.9 3.1 2.5 3.9 5M17.8 8.2c-1.6.9-3.1 2.5-3.9 5"/>
+          <path d="M8.2 19.6h7.6"/>
+        </symbol>
+        <symbol id="sym-wheel" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46"/>
+          <circle cx="60" cy="60" r="39"/>
+          <circle cx="60" cy="60" r="12"/>
+          <circle cx="60" cy="60" r="5"/>
+          <path d="M60 6v42M60 72v42M6 60h42M72 60h42M21.8 21.8l29.7 29.7M68.5 68.5l29.7 29.7M98.2 21.8L68.5 51.5M51.5 68.5L21.8 98.2"/>
+        </symbol>
+        <symbol id="sym-seal-art" viewBox="0 0 64 64">
+          <rect x="4" y="4" width="56" height="56" rx="2.6" fill="#8e231c"/>
+          <rect x="8.5" y="8.5" width="47" height="47" fill="none" stroke="#f8eed9" stroke-width="1.6"/>
+          <line x1="32" y1="10.5" x2="32" y2="53.5" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
+          <line x1="10.5" y1="32" x2="53.5" y2="32" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
+          <text x="42.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">正</text>
+          <text x="42.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">覺</text>
+          <text x="21.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">精</text>
+          <text x="21.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">舍</text>
+          <circle cx="14" cy="11" r="0.85" fill="#f8eed9" opacity="0.55"/>
+          <circle cx="51" cy="52" r="0.9" fill="#f8eed9" opacity="0.5"/>
+          <circle cx="54" cy="22" r="0.65" fill="#f8eed9" opacity="0.45"/>
+          <circle cx="12" cy="43" r="0.7" fill="#f8eed9" opacity="0.42"/>
+        </symbol>
+      </defs>
+    </svg>
     <a href="#invitation" class="skip-link">跳至敬邀函內容</a>
 
     <div class="gate-backdrop" aria-hidden="true">
@@ -3545,7 +3592,6 @@
       </div>
     </div>
     <div class="gate-tint" aria-hidden="true"></div>
-    <div class="paper-grain" aria-hidden="true"></div>
 
     <nav class="top-nav" id="topNav" aria-label="主導覽列">
       <a href="#top" class="brand">
@@ -3575,11 +3621,7 @@
         <span class="petal is-mote"                  style="left:93%; --p-size:8px;  --p-dx:-54px; --p-sway:16px;  --p-rot:0deg;    --p-dur:22s; --p-delay:-1.5s; --p-op:0.70;"></span>
       </div>
 
-      <div class="hero-card laid-paper">
-        <span class="card-corner tl" aria-hidden="true"></span>
-        <span class="card-corner tr" aria-hidden="true"></span>
-        <span class="card-corner bl" aria-hidden="true"></span>
-        <span class="card-corner br" aria-hidden="true"></span>
+      <div class="hero-card laid-paper corner-frame">
         <span class="hero-side-note" aria-hidden="true">歲次丁未・二月廿一</span>
         <div class="hero-eyebrow"><span>埔里・正覺精舍</span></div>
         <h1 class="hero-title"><span class="nowrap-chunk">新舊任住持</span><span class="nowrap-chunk">交接陞座典禮</span></h1>
@@ -3646,19 +3688,15 @@
             <div class="env-inner-glow" aria-hidden="true"></div>
 
             <!-- 實際敬邀函卡片 -->
-            <article class="invitation-outer glass-surface laid-paper" aria-labelledby="invTitle">
+            <article class="invitation-outer laid-paper" aria-labelledby="invTitle">
               <div class="invitation-inner">
-                <svg class="corner-mark tl" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 26V2h24M2 9h7V2M7 20V7h13"/></svg>
-                <svg class="corner-mark tr" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 26V2h24M2 9h7V2M7 20V7h13"/></svg>
-                <svg class="corner-mark bl" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 26V2h24M2 9h7V2M7 20V7h13"/></svg>
-                <svg class="corner-mark br" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 26V2h24M2 9h7V2M7 20V7h13"/></svg>
+                <svg class="corner-mark tl" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#sym-corner"/></svg>
+                <svg class="corner-mark tr" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#sym-corner"/></svg>
+                <svg class="corner-mark bl" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#sym-corner"/></svg>
+                <svg class="corner-mark br" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#sym-corner"/></svg>
 
                 <svg class="inv-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="60" cy="60" r="46"/>
-                  <circle cx="60" cy="60" r="39"/>
-                  <circle cx="60" cy="60" r="12"/>
-                  <circle cx="60" cy="60" r="5"/>
-                  <path d="M60 6v42M60 72v42M6 60h42M72 60h42M21.8 21.8l29.7 29.7M68.5 68.5l29.7 29.7M98.2 21.8L68.5 51.5M51.5 68.5L21.8 98.2"/>
+                  <use href="#sym-wheel"/>
                   <circle cx="60" cy="10" r="2.6" fill="currentColor"/>
                   <circle cx="60" cy="110" r="2.6" fill="currentColor"/>
                   <circle cx="10" cy="60" r="2.6" fill="currentColor"/>
@@ -3671,12 +3709,7 @@
 
                 <span class="inv-opening-seal" aria-hidden="true">正法久住</span>
                 <div class="inv-lotus-crest" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                    <path d="M12 3.2c1.8 2.6 2.6 5.2 2.6 7.8S13.8 15.2 12 17c-1.8-1.8-2.6-3.4-2.6-6s.8-5.2 2.6-7.8Z"/>
-                    <path d="M12 17c-3.4 0-6.8-1.6-7.8-5 2.5-.8 5.2.2 7.8 2.8 2.6-2.6 5.3-3.6 7.8-2.8-1 3.4-4.4 5-7.8 5Z"/>
-                    <path d="M6.2 8.2c1.6.9 3.1 2.5 3.9 5M17.8 8.2c-1.6.9-3.1 2.5-3.9 5"/>
-                    <path d="M8.2 19.6h7.6"/>
-                  </svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><use href="#sym-lotus"/></svg>
                 </div>
                 <h2 class="inv-title" id="invTitle" tabindex="-1">敬邀</h2>
                 <div class="inv-title-rule" aria-hidden="true"><span></span></div>
@@ -3717,20 +3750,7 @@
                         <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.82" xChannelSelector="R" yChannelSelector="G"/>
                       </filter>
                     </defs>
-                    <g class="seal-ink-group">
-                      <rect x="4" y="4" width="56" height="56" rx="2.6" fill="#8e231c"/>
-                      <rect x="8.5" y="8.5" width="47" height="47" fill="none" stroke="#f8eed9" stroke-width="1.6"/>
-                      <line x1="32" y1="10.5" x2="32" y2="53.5" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
-                      <line x1="10.5" y1="32" x2="53.5" y2="32" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
-                      <text x="42.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">正</text>
-                      <text x="42.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">覺</text>
-                      <text x="21.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">精</text>
-                      <text x="21.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">舍</text>
-                      <circle cx="14" cy="11" r="0.85" fill="#f8eed9" opacity="0.55"/>
-                      <circle cx="51" cy="52" r="0.9" fill="#f8eed9" opacity="0.5"/>
-                      <circle cx="54" cy="22" r="0.65" fill="#f8eed9" opacity="0.45"/>
-                      <circle cx="12" cy="43" r="0.7" fill="#f8eed9" opacity="0.42"/>
-                    </g>
+                    <g class="seal-ink-group"><use href="#sym-seal-art"/></g>
                   </svg>
                 </div>
 
@@ -3777,7 +3797,7 @@
             <!-- 函套前袋口（V 形切口與折面陰影 + 題簽） -->
             <div class="env-pocket" aria-hidden="true">
               <div class="env-pocket-mouth">
-                <svg class="env-pocket-svg" style="overflow: visible;" viewBox="0 0 1000 224" preserveAspectRatio="none">
+                <svg class="env-pocket-svg" viewBox="0 0 1000 224" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="envPocketL" x1="0" y1="0" x2="1" y2="1">
                       <stop offset="0%" stop-color="#f4ecda"/>
@@ -3809,19 +3829,13 @@
                 </svg>
               </div>
               <div class="env-pocket-body">
-                <div class="env-pocket-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="env-pocket-ticks corner-frame" aria-hidden="true"></div>
                 <div class="env-pocket-label">
                   <span class="env-pl-sub">歲次丁未・謹緘</span>
                   <span class="env-pl-main">埔里 正覺精舍</span>
                   <span class="env-pl-tag">陞座典禮敬邀函</span>
                 </div>
-                <svg class="env-pocket-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="60" cy="60" r="46"/>
-                  <circle cx="60" cy="60" r="39"/>
-                  <circle cx="60" cy="60" r="12"/>
-                  <circle cx="60" cy="60" r="5"/>
-                  <path d="M60 6v42M60 72v42M6 60h42M72 60h42M21.8 21.8l29.7 29.7M68.5 68.5l29.7 29.7M98.2 21.8L68.5 51.5M51.5 68.5L21.8 98.2"/>
-                </svg>
+                <svg class="env-pocket-watermark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#sym-wheel"/></svg>
                 <span class="env-pocket-corner-tag">歲次丁未・仲春謹啟</span>
               </div>
             </div>
@@ -3861,7 +3875,7 @@
                   </svg>
                 </div>
                 <div class="env-flap-face env-flap-back">
-                  <svg class="env-flap-trim" viewBox="0 0 1000 224" preserveAspectRatio="none">
+                  <svg viewBox="0 0 1000 224" preserveAspectRatio="none">
                     <defs>
                       <linearGradient id="envBrocadeBg" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#561913"/>
@@ -3898,50 +3912,39 @@
         </div>
 
         <section id="rsvp" class="section-block reveal-block" aria-labelledby="rsvpHeading">
-          <div class="rsvp-card glass-surface laid-paper">
-            <span class="card-corner tl" aria-hidden="true"></span>
-            <span class="card-corner tr" aria-hidden="true"></span>
-            <span class="card-corner bl" aria-hidden="true"></span>
-            <span class="card-corner br" aria-hidden="true"></span>
+          <div class="rsvp-card laid-paper corner-frame">
 
             <div class="rsvp-header">
               <div class="inv-lotus-crest rsvp-lotus-crest" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
-                  <path d="M12 3.2c1.8 2.6 2.6 5.2 2.6 7.8S13.8 15.2 12 17c-1.8-1.8-2.6-3.4-2.6-6s.8-5.2 2.6-7.8Z"/>
-                  <path d="M12 17c-3.4 0-6.8-1.6-7.8-5 2.5-.8 5.2.2 7.8 2.8 2.6-2.6 5.3-3.6 7.8-2.8-1 3.4-4.4 5-7.8 5Z"/>
-                  <path d="M6.2 8.2c1.6.9 3.1 2.5 3.9 5M17.8 8.2c-1.6.9-3.1 2.5-3.9 5"/>
-                  <path d="M8.2 19.6h7.6"/>
-                </svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><use href="#sym-lotus"/></svg>
               </div>
               <div class="kicker">正覺精舍 新舊任住持交接陞座典禮</div>
               <h2 id="rsvpHeading">回　函</h2>
               <div class="inv-title-rule rsvp-rule" aria-hidden="true"><span></span></div>
               <p>
-                每一單位敬請由一位代表填寫，並於<strong>元月三十一日前</strong>（國曆 1 月 31 日／農曆十二月廿四日）回覆，以俾安排籌備工作。<br />
-                線上送出後資料將自動登記並防重複（同單位與聯絡電話重送將自動更新為最新資料）；<strong>毋須再寄回函</strong>，所填資料僅供本次典禮聯繫與籌備之用。
+                每單位敬請一位代表於<strong class="em-deadline">元月三十一日前</strong>回覆，以利籌備。<br class="br-desktop" />
+                線上送出即完成登記，<strong>毋須再寄回函</strong>；資料僅供典禮聯繫之用。
               </p>
             </div>
 
-            <div class="rsvp-timeline" id="rsvpTimeline" role="list" aria-label="典禮籌備時程">
-              <div class="tl-step" role="listitem" data-step="reply">
+            <ol class="rsvp-timeline" id="rsvpTimeline" aria-label="典禮籌備時程">
+              <li class="tl-step" data-step="reply">
                 <span class="tl-dot" aria-hidden="true"></span>
                 <span class="tl-date">即日起</span>
                 <span class="tl-label">線上／來電回覆</span>
                 <span class="tl-sub" id="tlDeadlineSub"></span>
-              </div>
-              <span class="tl-rail" aria-hidden="true"></span>
-              <div class="tl-step" role="listitem" data-step="deadline">
+              </li>
+              <li class="tl-step" data-step="deadline">
                 <span class="tl-dot" aria-hidden="true"></span>
                 <span class="tl-date"><span class="nowrap-chunk">國曆 1/31</span><span class="nowrap-chunk">（農 12/24）</span></span>
                 <span class="tl-label">回函截止</span>
-              </div>
-              <span class="tl-rail" aria-hidden="true"></span>
-              <div class="tl-step" role="listitem" data-step="ceremony">
+              </li>
+              <li class="tl-step" data-step="ceremony">
                 <span class="tl-dot" aria-hidden="true"></span>
                 <span class="tl-date"><span class="nowrap-chunk">國曆 3/28</span><span class="nowrap-chunk">（農 2/21）</span></span>
                 <span class="tl-label">陞座典禮 08:00</span>
-              </div>
-            </div>
+              </li>
+            </ol>
 
             <div class="phase-banner" id="phaseBanner" role="status"></div>
 
@@ -3953,7 +3956,7 @@
 
             <div class="form-notice">
               <span class="form-notice-icon" aria-hidden="true">❖</span>
-              <div>填妥後按<strong>「送出回函」</strong>即可完成登記；日後若人數或電話需更正，以<strong>相同「參加單位＋聯絡電話」修改重送</strong>即可自動更新。若欲印出寄回，請按<strong>「列印回函」</strong>（<strong>只會印出標準傳統回函表格</strong>）。</div>
+              <div>填妥後按<strong>「送出回函」</strong>即可完成登記<span class="note-subtle">（免登入）</span>。若欲改寄紙本，請按<strong>「列印回函」</strong><span class="note-subtle">（僅印出傳統表格）</span>。</div>
             </div>
 
             <form id="rsvpForm" novalidate>
@@ -4145,7 +4148,9 @@
               <div class="rsvp-login-hint">
                 <span class="rlh-icon" aria-hidden="true">※</span>
                 <div>
-                  <strong>免登入・可隨時更正：</strong>送出後若人數、車輛或備註變動，只需在本頁用<strong>相同「參加單位＋聯絡電話」修改再送出</strong>，系統會自動覆蓋並備份舊紀錄，不會重複計算（若需更正電話本身或補寫區碼，請來電告知以免重複登記）。同寺院若有不同代表各自登記，請先核對車輛與人數。
+                  <strong>如需更正：</strong>免登入，以相同「<strong>參加單位＋聯絡電話</strong>」修改人數、車輛或備註後重送，即自動更新<span class="note-subtle">（舊紀錄將留存備份）</span>。<br />
+                  若需<strong>更改／補填手機、更改電話或補寫區碼</strong>，請來電 <a href="tel:0492931907" class="tel-link">049-2931907</a>，以免重複登記。<br />
+                  <span class="note-subtle">若同寺院由不同代表各自登記，請先核對人數與車輛。</span>
                 </div>
               </div>
 
@@ -4168,9 +4173,8 @@
             </noscript>
 
             <p class="rsvp-footer-note">
-              如需協助，請來電埔里正覺精舍：<a href="tel:0492931907" class="tel-link">049-2931907</a>（傳真 049-2930526）<br />
-              （若因網路環境限制無法送出，亦可改為
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單 ↗</a>）
+              如需協助請來電 <a href="tel:0492931907" class="tel-link">049-2931907</a>（傳真 049-2930526）<br />
+              <span class="note-subtle">若因網路受限無法送出，亦可<a href="https://docs.google.com/forms/d/e/1FAIpQLScMd9gQCwoSa1UJ1cOFkyAqDacIWiBrmXMiJtqbMRvT366Q_w/viewform" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單 ↗</a></span>
             </p>
           </div>
         </section>
@@ -4196,7 +4200,7 @@
           <span class="info-sep" aria-hidden="true">｜</span>
           <span class="nowrap-chunk">晚 17:00–18:00</span>
         </div>
-        <span class="nowrap-chunk"><button type="button" class="footer-share-btn" id="shareInviteBtn">轉寄邀請函</button></span>　｜　<span class="nowrap-chunk"><a href="#top">返回頂端 ↑</a></span>
+        <div class="footer-links-row"><span class="nowrap-chunk"><button type="button" class="footer-share-btn" id="shareInviteBtn">轉寄邀請函</button></span>　｜　<span class="nowrap-chunk"><a href="#top">返回頂端 ↑</a></span></div>
       </div>
     </footer>
 
@@ -4206,7 +4210,7 @@
         <h3 id="modalTitle">回函已送出</h3>
         <p class="modal-sub" id="modalSub">感恩您的回覆！資料已傳送至正覺精舍 Google 表單，毋須再寄回函。</p>
 
-        <div class="receipt-card laid-paper" id="receiptCard">
+        <div class="receipt-card laid-paper corner-frame" id="receiptCard">
           <div class="receipt-head">
             <div class="receipt-org-tag">埔里・正覺精舍</div>
             <div class="receipt-title">新舊任住持交接陞座典禮　回函確認帖</div>
@@ -4224,18 +4228,7 @@
                   <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.7" xChannelSelector="R" yChannelSelector="G"/>
                 </filter>
               </defs>
-              <g filter="url(#sealInkMini)">
-                <rect x="4" y="4" width="56" height="56" rx="2.6" fill="#8e231c"/>
-                <rect x="8.5" y="8.5" width="47" height="47" fill="none" stroke="#f8eed9" stroke-width="1.8"/>
-                <line x1="32" y1="10.5" x2="32" y2="53.5" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
-                <line x1="10.5" y1="32" x2="53.5" y2="32" stroke="#f8eed9" stroke-opacity="0.32" stroke-width="0.9"/>
-                <text x="42.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">正</text>
-                <text x="42.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">覺</text>
-                <text x="21.5" y="20.8" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">精</text>
-                <text x="21.5" y="43.2" text-anchor="middle" dominant-baseline="central" fill="#f8eed9" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">舍</text>
-                <circle cx="14" cy="11" r="0.85" fill="#f8eed9" opacity="0.55"/>
-                <circle cx="51" cy="52" r="0.9" fill="#f8eed9" opacity="0.5"/>
-              </g>
+              <g filter="url(#sealInkMini)"><use href="#sym-seal-art"/></g>
             </svg>
           </div>
         </div>
@@ -4391,11 +4384,10 @@
         bgFallbacks: ["gate.webp", "gate.jpg", "gate.png"],
         receiptFilename: "正覺精舍_陞座典禮_回函確認帖.png",
         googleForm: {
-          /* ZJ_GAS_DEDUP_PATCH_V3 */
           gasUrl: "https://script.google.com/macros/s/AKfycbzDqM78FvUs8hrm2pzd_-avRFNYQCqTVPxFLotvzZR9-lHFQcLg_rXQAzLy81L4-2eO/exec",
           actionUrl: `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/formResponse`,
           viewUrl: `https://docs.google.com/forms/d/e/${GOOGLE_FORM_ID}/viewform`,
-          timeoutMs: 25000,
+          timeoutMs: 18000,
           entryIds: {
             orgName: "entry.26891843",
             contactName: "entry.1869141234",
@@ -4444,9 +4436,22 @@
       ];
 
       const ALL_COUNT_FIELDS = [...ATTENDEE_FIELDS, ...VEHICLE_FIELDS];
+      const DATES_MS = {
+        deadline: Date.parse(CONFIG.dates.deadline),
+        ceremonyStart: Date.parse(CONFIG.dates.ceremonyStart),
+        lifecycleEnd: Date.parse(CONFIG.dates.lifecycleEnd)
+      };
+
       const REDUCED_MOTION = Boolean(
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
       );
+      const UA = navigator.userAgent || "";
+      const IS_LINE_IN_APP = /Line\//i.test(UA);
+      const IS_OTHER_IN_APP = /FBAN|FBAV|Instagram|MicroMessenger|Barcelona/i.test(UA);
+      const IS_IOS_IN_APP = /\b(iPhone|iPad|iPod)\b/i.test(UA) && (IS_LINE_IN_APP || IS_OTHER_IN_APP);
+
+      const FONT_SERIF = '"Noto Serif TC", "PMingLiU", serif';
+      const FONT_SANS = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
 
       /* =====================================================
          共用小工具
@@ -4462,15 +4467,28 @@
         String(str || "").replace(/[\uFF01-\uFF5E]/g, (ch) =>
           String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)
         );
-      const stripPhoneExt = (val) =>
-        toHalfWidth(val)
-          .replace(/(?:#|分機|轉|\bext\.?|ext\.?\s*(?=\d)).*$/i, "")
-          .replace(/(\d)\s*x(?=\s*\d).*$/i, "$1")
+
+      // 不使用 regex lookbehind，以相容較舊版 iOS Safari
+      const PHONE_EXT_STRIP_RE = /(^|[^A-Za-z])(?:#|分機|轉|ext\.?).*$/i;
+      const PHONE_EXT_MATCH_RE = /(?:^|[^A-Za-z])(?:#|分機|轉|ext\.?)\s*([0-9a-zA-Z\-]+)(?:號)?\s*$/i;
+      const PHONE_EXT_X_STRIP_RE = /(\d)\s*x(?=\s*\d).*$/i;
+      const PHONE_EXT_X_MATCH_RE = /\d\s*x\s*([0-9]+)\s*$/i;
+
+      const parsePhoneExt = (val) => {
+        const half = toHalfWidth(val).trim();
+        const m = half.match(PHONE_EXT_MATCH_RE) || half.match(PHONE_EXT_X_MATCH_RE);
+        const base = half
+          .replace(PHONE_EXT_STRIP_RE, "$1")
+          .replace(PHONE_EXT_X_STRIP_RE, "$1")
           .trim();
+        return { base, ext: m ? m[1] : "" };
+      };
+      const stripPhoneExt = (val) => parsePhoneExt(val).base;
       const cleanPhoneRaw = (val) => {
         const s = toHalfWidth(val).trim();
         return /^(無|沒有|暫無|無市話|無手機|none|n\/?a\.?|[-—－─]+)$/i.test(s) ? "" : s;
       };
+      const countDigits = (val) => toHalfWidth(val).replace(/\D/g, "").length;
       const normalizeTwDigits = (val) => {
         const s = stripPhoneExt(val);
         let d = s.replace(/\D/g, "");
@@ -4484,8 +4502,33 @@
         const s = stripPhoneExt(raw);
         if (s.startsWith("+") && !/^\+886/.test(s)) return false;
         const d = normalizeTwDigits(raw);
-        return (/^09/.test(d) && d.length !== 10) || (/^9\d{7,}$/.test(d) && d.length !== 9);
+        return (/^09/.test(d) && d.length !== 10) || (/^9\d{6,}$/.test(d) && d.length !== 9);
       };
+      const isPhoneValid = (raw, isMobile = false) =>
+        !raw || (countDigits(stripPhoneExt(raw)) >= 7 && (!isMobile || !isInvalidTwMobile(raw)));
+      const phoneDigitsLocal = (s) => {
+        const d = normalizeTwDigits(s);
+        if (d.length < 6) return "";
+        return (d.length === 9 && d[0] === "9") ? "0" + d : d;
+      };
+      const phoneSigLocal = (s) => {
+        const raw = cleanPhoneRaw(s);
+        if (!raw) return "無";
+        const { base, ext } = parsePhoneExt(raw);
+        const digits = phoneDigitsLocal(base);
+        return digits ? `${digits}${ext ? "#" + ext : ""}` : raw;
+      };
+
+      const normOrgLocal = (s) => toHalfWidth(s).replace(/[\s\u3000\u200B-\u200D\uFEFF]+/g, "");
+      const unitKeyOf = (org, mob, tel) => {
+        const o = normOrgLocal(org);
+        const p = phoneDigitsLocal(mob) || phoneDigitsLocal(tel);
+        return o && p ? `${o}|${p}` : "";
+      };
+      const makeSubId = () => (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? "zj-" + window.crypto.randomUUID()
+        : "zj-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+
       const toNonNegInt = (val) => {
         const s = toHalfWidth(val).trim();
         if (!s) return 0;
@@ -4495,6 +4538,18 @@
       };
       const getStr = (id) => $(id).value.replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
       const getCount = (id) => toNonNegInt($(id).value);
+
+      const formatTaipeiNow = () =>
+        new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hourCycle: "h23" });
+      const formatCountSummary = (fields, unit) =>
+        fields
+          .map(({ id, label }) => ({ label, c: getCount(id) }))
+          .filter((item) => item.c > 0)
+          .map((item) => `${item.label} ${item.c} ${unit}`)
+          .join("、");
+      const isCeremonyOver = (now = Date.now()) => now >= DATES_MS.ceremonyStart;
+      const getClosedSubmitLabel = (now = Date.now()) =>
+        now >= DATES_MS.lifecycleEnd ? "典禮已圓滿（停止收函）" : "典禮進行中（停止收函）";
 
       const formatIcsUtc = (date) =>
         date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -4600,8 +4655,12 @@
         const rsvpSection = $("rsvp");
         const navInvLink = $("navInvLink");
         const navRsvpLink = $("navRsvpLink");
-        const gateImg = $("gateParallax") || $("gateImage");
+        const gateParallax = $("gateParallax");
         let lastShiftKey = "";
+        let lastScrolled = null;
+        let lastCueHidden = null;
+        let lastReading = null;
+        let lastRatioKey = "";
         let lastInInv = null;
         let lastInRsvp = null;
         let ticking = false;
@@ -4625,14 +4684,30 @@
 
         const apply = () => {
           const y = window.scrollY;
-          topNav.classList.toggle("scrolled", y > 40);
-          if (scrollCue) scrollCue.classList.toggle("is-hidden", y > 68);
-          document.body.classList.toggle("is-reading", y > readThreshold);
+          const scrolled = y > 40;
+          if (scrolled !== lastScrolled) {
+            lastScrolled = scrolled;
+            topNav.classList.toggle("scrolled", scrolled);
+          }
+          if (scrollCue) {
+            const cueHidden = y > 68;
+            if (cueHidden !== lastCueHidden) {
+              lastCueHidden = cueHidden;
+              scrollCue.classList.toggle("is-hidden", cueHidden);
+            }
+          }
+          const reading = y > readThreshold;
+          if (reading !== lastReading) {
+            lastReading = reading;
+            document.body.classList.toggle("is-reading", reading);
+          }
 
-          const ratio = clamp01(y / maxScroll);
-          progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+          const ratioKey = clamp01(y / maxScroll).toFixed(4);
+          if (ratioKey !== lastRatioKey) {
+            lastRatioKey = ratioKey;
+            progressEl.style.transform = `scaleX(${ratioKey})`;
+          }
 
-          // 導覽列區塊高亮（僅讀取快取座標，零強制重排）
           const probe = y + probeY;
           const nearBottom = y >= maxScroll - 80;
           const rsvpNavIsInv = navRsvpLink.getAttribute("href") === "#invitation";
@@ -4651,12 +4726,12 @@
             else navRsvpLink.removeAttribute("aria-current");
           }
 
-          if (!REDUCED_MOTION && gateImg) {
+          if (!REDUCED_MOTION && gateParallax) {
             const shift = isNarrow ? 0 : Math.max(0, Math.min(28, y * 0.032));
             const key = shift.toFixed(1);
             if (key !== lastShiftKey) {
               lastShiftKey = key;
-              gateImg.style.transform = `translate3d(0, ${shift === 0 ? "0" : "-" + key}px, 0)`;
+              gateParallax.style.transform = `translate3d(0, ${shift === 0 ? "0" : "-" + key}px, 0)`;
             }
           }
           ticking = false;
@@ -4737,19 +4812,21 @@
           }
         };
 
+        const finishOpen = (focusTitle) => {
+          if (!focusTitle) return;
+          targetP = 1;
+          currentP = 1;
+          renderProgress(1);
+          $("invTitle")?.focus({ preventScroll: true });
+        };
+
         const ceremonialOpen = (focusTitle = false) => {
           cancelAutoScroll();
-          const marginTop = cachedMarginTop;
           const fromY = window.scrollY;
-          const toY = Math.max(0, invitationSection.getBoundingClientRect().top + fromY - marginTop);
+          const toY = Math.max(0, invitationSection.getBoundingClientRect().top + fromY - cachedMarginTop);
           const dist = toY - fromY;
           if (Math.abs(dist) < 2) {
-            if (focusTitle) {
-              targetP = 1;
-              currentP = 1;
-              renderProgress(1);
-              $("invTitle")?.focus({ preventScroll: true });
-            }
+            finishOpen(focusTitle);
             return;
           }
 
@@ -4782,12 +4859,7 @@
               scrollRaf = window.requestAnimationFrame(step);
             } else {
               cancelAutoScroll();
-              if (focusTitle) {
-                targetP = 1;
-                currentP = 1;
-                renderProgress(1);
-                $("invTitle")?.focus({ preventScroll: true });
-              }
+              finishOpen(focusTitle);
             }
           };
           scrollRaf = window.requestAnimationFrame(step);
@@ -4798,7 +4870,6 @@
           if (!stage.classList.contains("is-opened")) ceremonialOpen(false);
         });
 
-        // 委派攔截「恭閱敬邀函／輕滑展箋／跳至敬邀函」等錨點連結，避免直接飛越開函儀式
         document.addEventListener("click", (e) => {
           if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           const link = e.target.closest?.('a[href="#invitation"]');
@@ -4871,7 +4942,6 @@
         };
 
         const renderProgress = (p) => {
-          // 1. 朱印封緘揭封（0.00 -> 0.22）與淡金暈環擴散（0.01 -> 0.27）
           const sealP = easeInOutCubic(clamp01(p / 0.22));
           const sealOpacity = 1 - sealP;
           const sealScale = 1 + sealP * 0.16;
@@ -4881,7 +4951,6 @@
           const ringOp = Math.sin(ringP * Math.PI) * 0.62;
           const ringScale = 1 + ringP * 0.72;
 
-          // 2. 3D 圓舌上蓋朝讀者掀開（0.10 -> 0.56），旋轉期間 opacity 全程為 1，0.64 -> 0.94 再柔淡
           const flapOpenP = easeInOutCubic(clamp01((p - 0.10) / 0.46));
           const flapDeg = 172 * flapOpenP;
           const flapRad = (flapDeg * Math.PI) / 180;
@@ -4894,13 +4963,11 @@
           const backShade = (1 - cosBack) * 0.26;
           const flapShadow = (0.16 + Math.sin(flapOpenP * Math.PI) * 0.18) * cosFront;
 
-          // 3. 敬邀函卡片抽出與開函暖金微暈
           const letterP = easeInOutCubic(clamp01((p - 0.28) / 0.58));
           const letterY = (1 - letterP) * 32;
           const letterScale = 0.974 + letterP * 0.026;
           const glowOp = Math.sin(clamp01((p - 0.22) / 0.62) * Math.PI) * 0.68;
 
-          // 4. 信封前袋口微沉淡出（0.34 -> 0.82）與背襯淡出（0.60 -> 0.94）
           const pocketSlideP = easeInOutCubic(clamp01((p - 0.34) / 0.48));
           const pocketY = pocketSlideP * 26;
           const pocketOpacity = 1 - easeOutCubic(clamp01((p - 0.44) / 0.38));
@@ -4976,8 +5043,7 @@
 
         const update = () => {
           const rectTop = stageTopDoc - window.scrollY;
-          const marginTop = cachedMarginTop;
-          const endY = Math.max(108, marginTop + 12);
+          const endY = Math.max(108, cachedMarginTop + 12);
           const startY = Math.max(endY + 180, Math.min(stableVh * 0.78, Math.max(endY + 360, stableVh * 0.66)));
           targetP = clamp01((startY - rectTop) / (startY - endY));
 
@@ -4994,6 +5060,11 @@
 
         let scrollMeasureRaf = 0;
         const scheduleUpdate = () => {
+          if (
+            lastIsOpened === true &&
+            !animRaf &&
+            window.scrollY > stageTopDoc - Math.max(108, cachedMarginTop + 12) + 80
+          ) return;
           if (scrollMeasureRaf) return;
           scrollMeasureRaf = window.requestAnimationFrame(() => {
             scrollMeasureRaf = 0;
@@ -5054,7 +5125,7 @@
             entry.target.classList.add("is-visible");
             obs.unobserve(entry.target);
           });
-        }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
+        }, { threshold: 0.02, rootMargin: "0px 0px 40px 0px" });
 
         targets.forEach((el) => observer.observe(el));
       }
@@ -5095,21 +5166,18 @@
       }
 
       function initLifecycleAndCountdown(minuteClock) {
-        const deadlineMs = Date.parse(CONFIG.dates.deadline);
-        const startMs = Date.parse(CONFIG.dates.ceremonyStart);
-        const endMs = Date.parse(CONFIG.dates.lifecycleEnd);
-
         const countdownEl = $("heroCountdown");
         const calLinksEl = $("heroCalLinks");
         const ctaBtn = $("heroCtaBtn");
         const navRsvpLink = $("navRsvpLink");
         const transitDetails = document.querySelector(".transit-details");
         const bannerEl = $("phaseBanner");
+        const subBtn = $("submitBtn");
 
         const update = (now) => {
-          const diffStart = startMs - now;
+          const diffStart = DATES_MS.ceremonyStart - now;
 
-          if (now >= endMs) {
+          if (now >= DATES_MS.lifecycleEnd) {
             countdownEl.innerHTML = "<strong>陞座典禮已圓滿・感恩十方護持</strong>";
             calLinksEl.style.display = "none";
             ctaBtn.textContent = "檢視回函資訊";
@@ -5121,12 +5189,11 @@
             bannerEl.classList.add("show");
             bannerEl.innerHTML =
               "❖ 本次新舊任住持交接陞座典禮已圓滿完成，感恩諸山長老、法師大德與護法檀信親臨觀禮；以下線上回函僅供留存紀念。";
-            const subBtn = $("submitBtn");
-            if (subBtn) { subBtn.disabled = true; subBtn.textContent = "典禮已圓滿（停止收函）"; }
+            if (subBtn) { subBtn.disabled = true; subBtn.textContent = getClosedSubmitLabel(now); }
             return false;
           }
 
-          if (now > deadlineMs) {
+          if (now > DATES_MS.deadline) {
             bannerEl.classList.add("show");
             bannerEl.innerHTML =
               `❖ 線上回函已於<strong>元月三十一日（國曆 1 月 31 日）</strong>截止。若人數或車輛尚需補登或異動，請務必來電 <strong>${CONFIG.temple.phone}</strong> 確認，以便精舍妥善安排籌備工作。`;
@@ -5147,8 +5214,7 @@
             bannerEl.classList.add("show");
             bannerEl.innerHTML =
               `❖ 今日（國曆 3 月 28 日／農曆二月廿一日）<strong>上午八時</strong>於敝精舍舉行陞座典禮，謹祝法會圓滿吉祥；如需臨時聯繫請致電 <strong>${CONFIG.temple.phone}</strong>。`;
-            const subBtn = $("submitBtn");
-            if (subBtn) { subBtn.disabled = true; subBtn.textContent = "典禮進行中（停止收函）"; }
+            if (subBtn) { subBtn.disabled = true; subBtn.textContent = getClosedSubmitLabel(now); }
             return;
           }
 
@@ -5235,14 +5301,13 @@
       }
 
       /* =====================================================
-         7. 閱讀輔助（LINE 偵測、複製地址）
+         7. 閱讀輔助（內建瀏覽器偵測、複製地址）
          ===================================================== */
       function initReadingTools() {
-        const ua = navigator.userAgent || "";
         const inAppTip = $("lineBrowserTip");
-        if (/Line\//i.test(ua)) {
+        if (IS_LINE_IN_APP) {
           inAppTip.classList.add("show");
-        } else if (/FBAN|FBAV|Instagram/i.test(ua)) {
+        } else if (IS_OTHER_IN_APP) {
           inAppTip.innerHTML = inAppTip.innerHTML.replace("LINE 內建瀏覽器", "社群 App 內建瀏覽器");
           inAppTip.classList.add("show");
         }
@@ -5346,6 +5411,7 @@
 
         confirmOkBtn.addEventListener("click", () => resolveConfirm(true));
         confirmCancelBtn.addEventListener("click", () => resolveConfirm(false));
+
         const bindBackdropClose = (overlay, onClose) => {
           let downOnBackdrop = false;
           overlay.addEventListener("pointerdown", (e) => {
@@ -5358,7 +5424,6 @@
         };
 
         bindBackdropClose(confirmModal, () => resolveConfirm(false));
-
         closeSummaryBtn.addEventListener("click", closeSummary);
         $("closeModalXBtn")?.addEventListener("click", closeSummary);
         bindBackdropClose(summaryModal, closeSummary);
@@ -5419,6 +5484,320 @@
       /* =====================================================
          10. 電子回執帖與 Canvas PNG 產生器（竹簾宣紙 + 四角金折）
          ===================================================== */
+      const seededNoise = (n) => {
+        const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      };
+
+      const wrapCanvasText = (ctx, text, maxWidth) => {
+        const noLineStart = /^[，。、；：！？）》」』】〉〕．·／,.;:!?)}\]/]$/;
+        const noLineEnd = /^[（《「『【〈〔([{]$/;
+        const tokens = String(text || "").match(/\n|[A-Za-z0-9][A-Za-z0-9+\-./:]*|[\s\S]/gu) || [];
+        const lines = [];
+        let line = "";
+
+        const pushToken = (tok) => {
+          if (ctx.measureText(tok).width > maxWidth) {
+            for (const ch of tok) {
+              const next = line + ch;
+              if (ctx.measureText(next).width > maxWidth && line) {
+                lines.push(line);
+                line = ch;
+              } else {
+                line = next;
+              }
+            }
+            return;
+          }
+          const next = line + tok;
+          if (ctx.measureText(next).width > maxWidth && line) {
+            const chars = Array.from(line);
+            const lastCh = chars[chars.length - 1];
+            if ((noLineStart.test(tok) || noLineEnd.test(lastCh)) && chars.length > 1) {
+              chars.pop();
+              lines.push(chars.join(""));
+              line = lastCh + tok;
+            } else {
+              lines.push(line);
+              line = tok === " " ? "" : tok;
+            }
+          } else {
+            line = next;
+          }
+        };
+
+        for (const tok of tokens) {
+          if (tok === "\n") {
+            lines.push(line);
+            line = "";
+            continue;
+          }
+          pushToken(tok);
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [""];
+      };
+
+      const drawCornerTick = (ctx, x, y, sx, sy, len) => {
+        ctx.beginPath();
+        ctx.moveTo(x + sx * len, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y + sy * len);
+        ctx.stroke();
+      };
+
+      const renderSealOnCanvas = (ctx, x, y) => {
+        ctx.save();
+        ctx.translate(x + 44, y + 44);
+        ctx.rotate(-0.04);
+        ctx.fillStyle = "#8e231c";
+        if (typeof ctx.roundRect === "function") {
+          ctx.beginPath();
+          ctx.roundRect(-44, -44, 88, 88, 3.6);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-44, -44, 88, 88);
+        }
+        ctx.strokeStyle = "#f8eed9";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-37, -37, 74, 74);
+        ctx.strokeStyle = "rgba(248, 238, 217, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, -34);
+        ctx.lineTo(0, 34);
+        ctx.moveTo(-34, 0);
+        ctx.lineTo(34, 0);
+        ctx.stroke();
+        ctx.fillStyle = "#f8eed9";
+        ctx.font = `700 26px ${FONT_SERIF}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("正", 16, -16);
+        ctx.fillText("覺", 16, 16);
+        ctx.fillText("精", -16, -16);
+        ctx.fillText("舍", -16, 16);
+        ctx.fillStyle = "rgba(248, 238, 217, 0.48)";
+        ctx.beginPath(); ctx.arc(-32, -33, 1.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(28, 32, 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(34, -14, 1.0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-33, 18, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      const drawReceiptPaper = (ctx, W, H) => {
+        ctx.fillStyle = "#f7f2e7";
+        ctx.fillRect(0, 0, W, H);
+
+        const sheen = ctx.createRadialGradient(W / 2, H * 0.14, 40, W / 2, H * 0.35, W * 0.8);
+        sheen.addColorStop(0, "rgba(255, 254, 249, 0.52)");
+        sheen.addColorStop(1, "rgba(224, 210, 184, 0.14)");
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(165, 124, 56, 0.026)";
+        for (let y = 0; y < H; y += 8) ctx.fillRect(0, y, W, 1);
+        ctx.fillStyle = "rgba(165, 124, 56, 0.011)";
+        for (let x = 0; x < W; x += 30) ctx.fillRect(x, 0, 1, H);
+
+        for (let i = 0; i < 900; i += 1) {
+          const px = Math.floor(seededNoise(i * 2 + 1) * W);
+          const py = Math.floor(seededNoise(i * 2 + 2) * H);
+          const pw = seededNoise(i * 2 + 3) > 0.72 ? 2 : 1;
+          ctx.fillStyle = i % 2 === 0 ? "rgba(165, 124, 56, 0.045)" : "rgba(100, 76, 48, 0.034)";
+          ctx.fillRect(px, py, pw, 1);
+        }
+
+        // 邊框內緣極淡「灑金」泥金點綴
+        for (let i = 0; i < 32; i += 1) {
+          const gx = 68 + Math.floor(seededNoise(5000 + i * 3) * (W - 136));
+          const gy = 68 + Math.floor(seededNoise(5001 + i * 3) * (H - 136));
+          if (gx > 110 && gx < W - 110 && gy > 130 && gy < H - 150) continue;
+          const gw = 2 + Math.floor(seededNoise(5002 + i * 3) * 3.2);
+          const gh = 1.5 + Math.floor(seededNoise(5003 + i * 3) * 2.2);
+          ctx.fillStyle = i % 2 === 0 ? "rgba(188, 146, 70, 0.24)" : "rgba(212, 176, 107, 0.18)";
+          ctx.fillRect(gx, gy, gw, gh);
+        }
+
+        // 外硃砂框、內細金框與四角細折角
+        ctx.strokeStyle = "#8c2b24";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.strokeStyle = "rgba(165, 124, 56, 0.72)";
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        ctx.strokeStyle = "rgba(140, 43, 36, 0.55)";
+        ctx.lineWidth = 2.2;
+        drawCornerTick(ctx, 68, 68, 1, 1, 22);
+        drawCornerTick(ctx, W - 68, 68, -1, 1, 22);
+        drawCornerTick(ctx, 68, H - 68, 1, -1, 22);
+        drawCornerTick(ctx, W - 68, H - 68, -1, -1, 22);
+      };
+
+      const drawReceiptWatermark = (ctx, W, H) => {
+        ctx.save();
+        ctx.translate(W / 2, H * 0.49);
+        ctx.globalAlpha = 0.036;
+        ctx.strokeStyle = "#8c2b24";
+        ctx.fillStyle = "#8c2b24";
+        ctx.lineWidth = 5;
+        const wmR = 175;
+        ctx.beginPath(); ctx.arc(0, 0, wmR, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, wmR * 0.85, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, wmR * 0.26, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, wmR * 0.11, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < 8; i += 1) {
+          const a = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * wmR * 0.26, Math.sin(a) * wmR * 0.26);
+          ctx.lineTo(Math.cos(a) * wmR * 1.17, Math.sin(a) * wmR * 1.17);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * wmR * 1.09, Math.sin(a) * wmR * 1.09, 9.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      const drawReceiptHeader = (ctx, W, padX, statusText, isError) => {
+        ctx.textAlign = "center";
+        const orgTxt = "埔 里 ・ 正 覺 精 舍";
+        ctx.fillStyle = "#8c2b24";
+        ctx.font = `700 30px ${FONT_SERIF}`;
+        ctx.fillText(orgTxt, W / 2, 132);
+
+        const orgHalfW = ctx.measureText(orgTxt).width / 2;
+        const ruleGap = 24;
+        const ruleLen = 78;
+        const ruleY = 122;
+        const leftGrad = ctx.createLinearGradient(W / 2 - orgHalfW - ruleGap - ruleLen, ruleY, W / 2 - orgHalfW - ruleGap, ruleY);
+        leftGrad.addColorStop(0, "rgba(165, 124, 56, 0)");
+        leftGrad.addColorStop(1, "rgba(165, 124, 56, 0.72)");
+        ctx.strokeStyle = leftGrad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - orgHalfW - ruleGap - ruleLen, ruleY);
+        ctx.lineTo(W / 2 - orgHalfW - ruleGap, ruleY);
+        ctx.stroke();
+
+        const rightGrad = ctx.createLinearGradient(W / 2 + orgHalfW + ruleGap, ruleY, W / 2 + orgHalfW + ruleGap + ruleLen, ruleY);
+        rightGrad.addColorStop(0, "rgba(165, 124, 56, 0.72)");
+        rightGrad.addColorStop(1, "rgba(165, 124, 56, 0)");
+        ctx.strokeStyle = rightGrad;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + orgHalfW + ruleGap, ruleY);
+        ctx.lineTo(W / 2 + orgHalfW + ruleGap + ruleLen, ruleY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#21170f";
+        ctx.font = `900 44px ${FONT_SERIF}`;
+        ctx.fillText("新舊任住持交接陞座典禮", W / 2, 198);
+
+        ctx.fillStyle = isError ? "#6b2f28" : "#8c2b24";
+        ctx.font = `700 28px ${FONT_SERIF}`;
+        ctx.fillText(statusText, W / 2, 248);
+
+        ctx.strokeStyle = "rgba(165, 124, 56, 0.62)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(padX, 280);
+        ctx.lineTo(W - padX, 280);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(165, 124, 56, 0.28)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(padX, 286);
+        ctx.lineTo(W - padX, 286);
+        ctx.stroke();
+
+        // 雙線中央金鑲朱菱
+        ctx.save();
+        ctx.translate(W / 2, 283);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "#f7f2e7";
+        ctx.fillRect(-10, -10, 20, 20);
+        ctx.strokeStyle = "rgba(165, 124, 56, 0.48)";
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(-10, -10, 20, 20);
+        ctx.fillStyle = "#8c2b24";
+        ctx.fillRect(-5, -5, 10, 10);
+        ctx.restore();
+      };
+
+      const drawReceiptRows = (ctx, W, padX, valueX, wrappedRows, lineH, rowGap) => {
+        let curY = 344;
+        const dividerOffset = rowGap + lineH * 0.5;
+        ctx.textAlign = "left";
+        wrappedRows.forEach((row, idx) => {
+          ctx.fillStyle = "#675647";
+          ctx.font = `600 30px ${FONT_SANS}`;
+          ctx.fillText(row.label, padX, curY);
+
+          ctx.fillStyle = "#21170f";
+          ctx.font = `400 32px ${FONT_SANS}`;
+          row.lines.forEach((line, i) => ctx.fillText(line, valueX, curY + i * lineH));
+          curY += row.lines.length * lineH + rowGap;
+
+          if (idx < wrappedRows.length - 1) {
+            ctx.save();
+            ctx.setLineDash([3, 6]);
+            ctx.strokeStyle = "rgba(165, 124, 56, 0.28)";
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(padX, curY - dividerOffset);
+            ctx.lineTo(W - padX, curY - dividerOffset);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      };
+
+      const drawReceiptFooter = (ctx, W, H, padX) => {
+        const footY = H - 216;
+        ctx.strokeStyle = "rgba(165, 124, 56, 0.45)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padX, footY);
+        ctx.lineTo(W - padX, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#5d4b3c";
+        ctx.font = `500 24px ${FONT_SERIF}`;
+        ctx.fillText("公元二〇二七年三月二十八日（農曆二月廿一日）上午八時", padX, footY + 54);
+        ctx.fillStyle = "#675647";
+        ctx.font = `400 22px ${FONT_SANS}`;
+        ctx.fillText(`地址：${CONFIG.temple.address}｜電話：${CONFIG.temple.phone}`, padX, footY + 96);
+        ctx.fillStyle = "#8c2b24";
+        ctx.font = `500 22px ${FONT_SERIF}`;
+        ctx.fillText("敬祈蒞臨・共霑法益　　歲次丁未仲春謹誌", padX, footY + 138);
+
+        renderSealOnCanvas(ctx, W - padX - 88, footY + 42);
+      };
+
+      async function ensureReceiptFonts(receipt) {
+        const sample = receipt.rows.map(([, v]) => v).join("") + receipt.statusText;
+        try {
+          await Promise.race([
+            Promise.all([
+              document.fonts.ready,
+              document.fonts.load(`900 44px ${FONT_SERIF}`, "新舊任住持交接陞座典禮"),
+              document.fonts.load(`700 30px ${FONT_SERIF}`, "埔里・正覺精舍"),
+              document.fonts.load(`700 28px ${FONT_SERIF}`, receipt.statusText),
+              document.fonts.load(`400 32px ${FONT_SANS}`, sample),
+              document.fonts.load(`600 30px ${FONT_SANS}`, receipt.rows.map(([k]) => k).join("")),
+              document.fonts.load(`700 26px ${FONT_SERIF}`, "正覺精舍"),
+              document.fonts.load(`500 24px ${FONT_SERIF}`, "公元二〇二七年三月二十八日（農曆二月廿一日）上午八時敬祈蒞臨・共霑法益歲次丁未仲春謹誌"),
+              document.fonts.load(`400 22px ${FONT_SANS}`, `地址：${CONFIG.temple.address}｜電話：${CONFIG.temple.phone}`)
+            ]),
+            new Promise((r) => setTimeout(r, 1500))
+          ]);
+          return sample;
+        } catch {
+          return null;
+        }
+      }
+
       function initReceiptModal(modals) {
         const modalTitle = $("modalTitle");
         const modalSub = $("modalSub");
@@ -5432,102 +5811,16 @@
         let currentReceipt = null;
         let currentPlainText = "";
         let currentBlobUrl = null;
+        let lastGeneratedKey = "";
         let lastLoadedReceiptKey = "";
 
-        const wrapCanvasText = (ctx, text, maxWidth) => {
-          const noLineStart = /^[，。、；：！？）》」』】〉〕．·／,.;:!?)}\]/]$/;
-          const noLineEnd = /^[（《「『【〈〔([{]$/;
-          const tokens = String(text || "").match(/\n|[A-Za-z0-9][A-Za-z0-9+\-./:]*|[\s\S]/gu) || [];
-          const lines = [];
-          let line = "";
-
-          const pushToken = (tok) => {
-            if (ctx.measureText(tok).width > maxWidth) {
-              for (const ch of tok) {
-                const next = line + ch;
-                if (ctx.measureText(next).width > maxWidth && line) {
-                  lines.push(line);
-                  line = ch;
-                } else {
-                  line = next;
-                }
-              }
-              return;
-            }
-            const next = line + tok;
-            if (ctx.measureText(next).width > maxWidth && line) {
-              const chars = Array.from(line);
-              const lastCh = chars[chars.length - 1];
-              if ((noLineStart.test(tok) || noLineEnd.test(lastCh)) && chars.length > 1) {
-                chars.pop();
-                lines.push(chars.join(""));
-                line = lastCh + tok;
-              } else {
-                lines.push(line);
-                line = tok === " " ? "" : tok;
-              }
-            } else {
-              line = next;
-            }
-          };
-
-          for (const tok of tokens) {
-            if (tok === "\n") {
-              lines.push(line);
-              line = "";
-              continue;
-            }
-            pushToken(tok);
-          }
-          if (line) lines.push(line);
-          return lines.length ? lines : [""];
-        };
-
-        const drawCornerTick = (ctx, x, y, sx, sy, len) => {
-          ctx.beginPath();
-          ctx.moveTo(x + sx * len, y);
-          ctx.lineTo(x, y);
-          ctx.lineTo(x, y + sy * len);
-          ctx.stroke();
-        };
-
-        const renderSealOnCanvas = (ctx, x, y) => {
-          ctx.save();
-          ctx.translate(x + 44, y + 44);
-          ctx.rotate(-0.04);
-          ctx.fillStyle = "#8e231c";
-          if (typeof ctx.roundRect === "function") {
-            ctx.beginPath();
-            ctx.roundRect(-44, -44, 88, 88, 3.6);
-            ctx.fill();
-          } else {
-            ctx.fillRect(-44, -44, 88, 88);
-          }
-          ctx.strokeStyle = "#f8eed9";
-          ctx.lineWidth = 2.5;
-          ctx.strokeRect(-37, -37, 74, 74);
-          ctx.strokeStyle = "rgba(248, 238, 217, 0.28)";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(0, -34);
-          ctx.lineTo(0, 34);
-          ctx.moveTo(-34, 0);
-          ctx.lineTo(34, 0);
-          ctx.stroke();
-          ctx.fillStyle = "#f8eed9";
-          ctx.font = '700 26px "Noto Serif TC", "PMingLiU", serif';
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("正", 16, -16);
-          ctx.fillText("覺", 16, 16);
-          ctx.fillText("精", -16, -16);
-          ctx.fillText("舍", -16, 16);
-          ctx.fillStyle = "rgba(248, 238, 217, 0.48)";
-          ctx.beginPath(); ctx.arc(-32, -33, 1.3, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(28, 32, 1.4, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(34, -14, 1.0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(-33, 18, 1.1, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
+        const showPreview = (src) => {
+          if (src && previewImg.getAttribute("src") !== src) previewImg.src = src;
+          previewWrap.classList.add("show");
+          previewWrap.scrollIntoView({
+            behavior: REDUCED_MOTION ? "auto" : "smooth",
+            block: "nearest"
+          });
         };
 
         const generatePng = async () => {
@@ -5535,25 +5828,26 @@
           saveImgBtn.disabled = true;
 
           try {
+            const receiptKey =
+              currentReceipt.statusText + "\x1f" +
+              currentReceipt.rows.map(([k, v]) => `${k}=${v}`).join("\x1f");
+
+            if (receiptKey === lastGeneratedKey && currentBlobUrl) {
+              showPreview(currentBlobUrl);
+              if (!IS_IOS_IN_APP) triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
+              setButtonTempLabel(saveImgBtn, "已產生確認帖圖片", "儲存確認帖圖片", 2200);
+              showToast(
+                IS_IOS_IN_APP
+                  ? "確認帖圖片已顯示於上方，請長按圖片儲存至相簿"
+                  : "已再次下載確認帖圖片"
+              );
+              return;
+            }
+
             const sample = currentReceipt.rows.map(([, v]) => v).join("") + currentReceipt.statusText;
             if (document.fonts && document.fonts.ready && lastLoadedReceiptKey !== sample) {
-              try {
-                await Promise.race([
-                  Promise.all([
-                    document.fonts.ready,
-                    document.fonts.load('900 44px "Noto Serif TC"', "新舊任住持交接陞座典禮"),
-                    document.fonts.load('700 30px "Noto Serif TC"', "埔里・正覺精舍"),
-                    document.fonts.load('700 28px "Noto Serif TC"', currentReceipt.statusText),
-                    document.fonts.load('400 32px "Noto Sans TC"', sample),
-                    document.fonts.load('600 30px "Noto Sans TC"', currentReceipt.rows.map(([k]) => k).join("")),
-                    document.fonts.load('700 26px "Noto Serif TC"', "正覺精舍"),
-                    document.fonts.load('500 24px "Noto Serif TC"', "公元二〇二七年三月二十八日（農曆二月廿一日）上午八時敬祈蒞臨・共霑法益歲次丁未仲春謹誌"),
-                    document.fonts.load('400 22px "Noto Sans TC"', `地址：${CONFIG.temple.address}｜電話：${CONFIG.temple.phone}`)
-                  ]),
-                  new Promise((r) => setTimeout(r, 1500))
-                ]);
-                lastLoadedReceiptKey = sample;
-              } catch { /* 略過字型等待錯誤 */ }
+              const loaded = await ensureReceiptFonts(currentReceipt);
+              if (loaded !== null) lastLoadedReceiptKey = loaded;
             }
 
             const W = 1080;
@@ -5564,7 +5858,7 @@
             const rowGap = 22;
 
             const measureCtx = document.createElement("canvas").getContext("2d");
-            measureCtx.font = '400 32px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+            measureCtx.font = `400 32px ${FONT_SANS}`;
             const wrappedRows = currentReceipt.rows.map(([label, val]) => ({
               label,
               lines: wrapCanvasText(measureCtx, val, valueMaxW)
@@ -5578,222 +5872,28 @@
             canvas.height = H;
             const ctx = canvas.getContext("2d");
 
-            // 宣紙底色、柔光暈、竹簾縱橫紋與纖維微粒
-            ctx.fillStyle = "#f7f2e7";
-            ctx.fillRect(0, 0, W, H);
-
-            const sheen = ctx.createRadialGradient(W / 2, H * 0.14, 40, W / 2, H * 0.35, W * 0.8);
-            sheen.addColorStop(0, "rgba(255, 254, 249, 0.52)");
-            sheen.addColorStop(1, "rgba(224, 210, 184, 0.14)");
-            ctx.fillStyle = sheen;
-            ctx.fillRect(0, 0, W, H);
-
-            ctx.fillStyle = "rgba(165, 124, 56, 0.026)";
-            for (let y = 0; y < H; y += 8) {
-              ctx.fillRect(0, y, W, 1);
-            }
-            ctx.fillStyle = "rgba(165, 124, 56, 0.011)";
-            for (let x = 0; x < W; x += 30) {
-              ctx.fillRect(x, 0, 1, H);
-            }
-
-            const seeded = (n) => {
-              const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
-              return x - Math.floor(x);
-            };
-            for (let i = 0; i < 900; i += 1) {
-              const px = Math.floor(seeded(i * 2 + 1) * W);
-              const py = Math.floor(seeded(i * 2 + 2) * H);
-              const pw = seeded(i * 2 + 3) > 0.72 ? 2 : 1;
-              ctx.fillStyle = i % 2 === 0 ? "rgba(165, 124, 56, 0.045)" : "rgba(100, 76, 48, 0.034)";
-              ctx.fillRect(px, py, pw, 1);
-            }
-
-            // 邊框內緣極淡「灑金」泥金點綴
-            for (let i = 0; i < 32; i += 1) {
-              const gx = 68 + Math.floor(seeded(5000 + i * 3) * (W - 136));
-              const gy = 68 + Math.floor(seeded(5001 + i * 3) * (H - 136));
-              if (gx > 110 && gx < W - 110 && gy > 130 && gy < H - 150) continue;
-              const gw = 2 + Math.floor(seeded(5002 + i * 3) * 3.2);
-              const gh = 1.5 + Math.floor(seeded(5003 + i * 3) * 2.2);
-              ctx.fillStyle = i % 2 === 0 ? "rgba(188, 146, 70, 0.24)" : "rgba(212, 176, 107, 0.18)";
-              ctx.fillRect(gx, gy, gw, gh);
-            }
-
-            // 外硃砂框、內細金框與四角細折角
-            ctx.strokeStyle = "#8c2b24";
-            ctx.lineWidth = 4;
-            ctx.strokeRect(42, 42, W - 84, H - 84);
-            ctx.strokeStyle = "rgba(165, 124, 56, 0.72)";
-            ctx.lineWidth = 1.8;
-            ctx.strokeRect(56, 56, W - 112, H - 112);
-
-            ctx.strokeStyle = "rgba(140, 43, 36, 0.55)";
-            ctx.lineWidth = 2.2;
-            drawCornerTick(ctx, 68, 68, 1, 1, 22);
-            drawCornerTick(ctx, W - 68, 68, -1, 1, 22);
-            drawCornerTick(ctx, 68, H - 68, 1, -1, 22);
-            drawCornerTick(ctx, W - 68, H - 68, -1, -1, 22);
-
-            // 中央淡朱法輪浮水印（呼應實體敬邀函）
-            ctx.save();
-            ctx.translate(W / 2, H * 0.49);
-            ctx.globalAlpha = 0.036;
-            ctx.strokeStyle = "#8c2b24";
-            ctx.fillStyle = "#8c2b24";
-            ctx.lineWidth = 5;
-            const wmR = 175;
-            ctx.beginPath(); ctx.arc(0, 0, wmR, 0, Math.PI * 2); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 0, wmR * 0.85, 0, Math.PI * 2); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 0, wmR * 0.26, 0, Math.PI * 2); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 0, wmR * 0.11, 0, Math.PI * 2); ctx.stroke();
-            for (let i = 0; i < 8; i += 1) {
-              const a = (i * Math.PI) / 4;
-              ctx.beginPath();
-              ctx.moveTo(Math.cos(a) * wmR * 0.26, Math.sin(a) * wmR * 0.26);
-              ctx.lineTo(Math.cos(a) * wmR * 1.17, Math.sin(a) * wmR * 1.17);
-              ctx.stroke();
-              ctx.beginPath();
-              ctx.arc(Math.cos(a) * wmR * 1.09, Math.sin(a) * wmR * 1.09, 9.5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-            ctx.restore();
-
-            // 標題區
-            ctx.textAlign = "center";
-            const orgTxt = "埔 里 ・ 正 覺 精 舍";
-            ctx.fillStyle = "#8c2b24";
-            ctx.font = '700 30px "Noto Serif TC", "PMingLiU", serif';
-            ctx.fillText(orgTxt, W / 2, 132);
-            const orgHalfW = ctx.measureText(orgTxt).width / 2;
-            const ruleGap = 24;
-            const ruleLen = 78;
-            const ruleY = 122;
-            const leftRuleGrad = ctx.createLinearGradient(W / 2 - orgHalfW - ruleGap - ruleLen, ruleY, W / 2 - orgHalfW - ruleGap, ruleY);
-            leftRuleGrad.addColorStop(0, "rgba(165, 124, 56, 0)");
-            leftRuleGrad.addColorStop(1, "rgba(165, 124, 56, 0.72)");
-            ctx.strokeStyle = leftRuleGrad;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.moveTo(W / 2 - orgHalfW - ruleGap - ruleLen, ruleY);
-            ctx.lineTo(W / 2 - orgHalfW - ruleGap, ruleY);
-            ctx.stroke();
-            const rightRuleGrad = ctx.createLinearGradient(W / 2 + orgHalfW + ruleGap, ruleY, W / 2 + orgHalfW + ruleGap + ruleLen, ruleY);
-            rightRuleGrad.addColorStop(0, "rgba(165, 124, 56, 0.72)");
-            rightRuleGrad.addColorStop(1, "rgba(165, 124, 56, 0)");
-            ctx.strokeStyle = rightRuleGrad;
-            ctx.beginPath();
-            ctx.moveTo(W / 2 + orgHalfW + ruleGap, ruleY);
-            ctx.lineTo(W / 2 + orgHalfW + ruleGap + ruleLen, ruleY);
-            ctx.stroke();
-
-            ctx.fillStyle = "#21170f";
-            ctx.font = '900 44px "Noto Serif TC", "PMingLiU", serif';
-            ctx.fillText("新舊任住持交接陞座典禮", W / 2, 198);
-
-            ctx.fillStyle = currentReceipt.isError ? "#6b2f28" : "#8c2b24";
-            ctx.font = '700 28px "Noto Serif TC", "PMingLiU", serif';
-            ctx.fillText(currentReceipt.statusText, W / 2, 248);
-
-            ctx.strokeStyle = "rgba(165, 124, 56, 0.62)";
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.moveTo(padX, 280);
-            ctx.lineTo(W - padX, 280);
-            ctx.stroke();
-            ctx.strokeStyle = "rgba(165, 124, 56, 0.28)";
-            ctx.lineWidth = 0.9;
-            ctx.beginPath();
-            ctx.moveTo(padX, 286);
-            ctx.lineTo(W - padX, 286);
-            ctx.stroke();
-
-            // 雙線中央金鑲朱菱（呼應網頁版敬邀與回函標題）
-            ctx.save();
-            ctx.translate(W / 2, 283);
-            ctx.rotate(Math.PI / 4);
-            ctx.fillStyle = "#f7f2e7";
-            ctx.fillRect(-10, -10, 20, 20);
-            ctx.strokeStyle = "rgba(165, 124, 56, 0.48)";
-            ctx.lineWidth = 1.4;
-            ctx.strokeRect(-10, -10, 20, 20);
-            ctx.fillStyle = "#8c2b24";
-            ctx.fillRect(-5, -5, 10, 10);
-            ctx.restore();
-
-            // 回函欄位內容
-            let curY = 344;
-            ctx.textAlign = "left";
-            wrappedRows.forEach((row, idx) => {
-              ctx.fillStyle = "#675647";
-              ctx.font = '600 30px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
-              ctx.fillText(row.label, padX, curY);
-
-              ctx.fillStyle = "#21170f";
-              ctx.font = '400 32px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
-              row.lines.forEach((line, i) => ctx.fillText(line, valueX, curY + i * lineH));
-              curY += row.lines.length * lineH + rowGap;
-
-              if (idx < wrappedRows.length - 1) {
-                ctx.save();
-                ctx.setLineDash([3, 6]);
-                ctx.strokeStyle = "rgba(165, 124, 56, 0.28)";
-                ctx.lineWidth = 1.1;
-                ctx.beginPath();
-                ctx.moveTo(padX, curY - 48);
-                ctx.lineTo(W - padX, curY - 48);
-                ctx.stroke();
-                ctx.restore();
-              }
-            });
-
-            // 頁尾與篆印
-            const footY = H - 216;
-            ctx.strokeStyle = "rgba(165, 124, 56, 0.45)";
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(padX, footY);
-            ctx.lineTo(W - padX, footY);
-            ctx.stroke();
-
-            ctx.fillStyle = "#5d4b3c";
-            ctx.font = '500 24px "Noto Serif TC", "PMingLiU", serif';
-            ctx.fillText("公元二〇二七年三月二十八日（農曆二月廿一日）上午八時", padX, footY + 54);
-            ctx.fillStyle = "#675647";
-            ctx.font = '400 22px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
-            ctx.fillText(`地址：${CONFIG.temple.address}｜電話：${CONFIG.temple.phone}`, padX, footY + 96);
-            ctx.fillStyle = "#8c2b24";
-            ctx.font = '500 22px "Noto Serif TC", "PMingLiU", serif';
-            ctx.fillText("敬祈蒞臨・共霑法益　　歲次丁未仲春謹誌", padX, footY + 138);
-
-            renderSealOnCanvas(ctx, W - padX - 88, footY + 42);
+            drawReceiptPaper(ctx, W, H);
+            drawReceiptWatermark(ctx, W, H);
+            drawReceiptHeader(ctx, W, padX, currentReceipt.statusText, currentReceipt.isError);
+            drawReceiptRows(ctx, W, padX, valueX, wrappedRows, lineH, rowGap);
+            drawReceiptFooter(ctx, W, H, padX);
 
             const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
             if (!blob) {
-              previewImg.src = canvas.toDataURL("image/png");
-              previewWrap.classList.add("show");
-              previewWrap.scrollIntoView({
-                behavior: REDUCED_MOTION ? "auto" : "smooth",
-                block: "nearest"
-              });
+              showPreview(canvas.toDataURL("image/png"));
               showToast("圖片已顯示於上方，請長按或右鍵儲存");
               return;
             }
+
             const prevBlobUrl = currentBlobUrl;
             currentBlobUrl = URL.createObjectURL(blob);
-            previewImg.src = currentBlobUrl;
+            showPreview(currentBlobUrl);
             if (prevBlobUrl) setTimeout(() => URL.revokeObjectURL(prevBlobUrl), 1000);
-            previewWrap.classList.add("show");
-            previewWrap.scrollIntoView({
-              behavior: REDUCED_MOTION ? "auto" : "smooth",
-              block: "nearest"
-            });
-            const ua = navigator.userAgent || "";
-            const isIosInApp = /\b(iPhone|iPad|iPod)\b/i.test(ua) && /Line\/|FBAN|FBAV|Instagram/i.test(ua);
-            if (!isIosInApp) triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
+            lastGeneratedKey = receiptKey;
+            if (!IS_IOS_IN_APP) triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
             setButtonTempLabel(saveImgBtn, "已產生確認帖圖片", "儲存確認帖圖片", 2200);
             showToast(
-              isIosInApp
+              IS_IOS_IN_APP
                 ? "確認帖圖片已顯示於上方，請長按圖片儲存至相簿"
                 : "確認帖圖片已產生，可長按或自下載資料夾儲存"
             );
@@ -5830,6 +5930,8 @@
             URL.revokeObjectURL(currentBlobUrl);
             currentBlobUrl = null;
           }
+          lastGeneratedKey = "";
+
           const plainStatus = !ok
             ? "未確認送達（請協助登記）"
             : status === "updated"
@@ -5845,6 +5947,7 @@
             ...receiptItems.map(([k, v]) => `${k}：${v}`),
             `典禮：2027/3/28（日）08:00｜洽詢：${CONFIG.temple.phone}`
           ].join("\n");
+
           const warnHtml = sameOrgWarning
             ? `<div class="receipt-warn"><strong>⚠ 同單位提醒：</strong>偵測到貴單位另有其他代表登記。若屬同團同行，請確認人數與車輛是否重複計算，或來電 <strong>${CONFIG.temple.phone}</strong> 核對。</div>`
             : "";
@@ -5891,9 +5994,180 @@
       }
 
       /* =====================================================
-         11. 回函表單驗證、計數高亮與送出
+         11. 回函草稿儲存、送出管道與表單互動
          ===================================================== */
-      function initRsvpForm(modals, receiptModal) {
+      const isGasMode = () =>
+        typeof CONFIG.googleForm.gasUrl === "string" &&
+        CONFIG.googleForm.gasUrl.trim().startsWith("https://script.google.com/");
+
+      function createDraftStore(onExternalChange) {
+        const STORAGE_KEY = "zhengjue_2027_rsvp_last";
+        const PENDING_SUB_KEY = "zhengjue_2027_pending_sub";
+        let cachedDraft = undefined;
+
+        const read = () => {
+          if (cachedDraft !== undefined) return cachedDraft;
+          try {
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+            cachedDraft =
+              parsed && typeof parsed === "object" && parsed.fields && typeof parsed.fields === "object"
+                ? parsed
+                : null;
+          } catch {
+            cachedDraft = null;
+          }
+          return cachedDraft;
+        };
+
+        const save = ({ mode, orgName, total, sig, unitKey, status = "" }) => {
+          try {
+            const fields = {};
+            TEXT_PRINT_MAP.forEach(([id]) => { fields[id] = $(id).value; });
+            ALL_COUNT_FIELDS.forEach(({ id }) => { fields[id] = String(getCount(id)); });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              mode, status, sig, unitKey, orgName, total,
+              savedAt: formatTaipeiNow(),
+              fields
+            }));
+          } catch { /* 略過 */ }
+          cachedDraft = undefined;
+        };
+
+        const clearPendingSubId = () => {
+          try { localStorage.removeItem(PENDING_SUB_KEY); } catch { /* 略過 */ }
+        };
+
+        const getOrCreatePendingSubId = (sig) => {
+          try {
+            const p = JSON.parse(localStorage.getItem(PENDING_SUB_KEY) || "null");
+            if (p && p.sig === sig && typeof p.id === "string" && p.id) return p.id;
+            const id = makeSubId();
+            localStorage.setItem(PENDING_SUB_KEY, JSON.stringify({ sig, id }));
+            return id;
+          } catch {
+            return makeSubId();
+          }
+        };
+
+        const clear = () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch { /* 略過 */ }
+          cachedDraft = undefined;
+          clearPendingSubId();
+        };
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === STORAGE_KEY || e.key === null) {
+            cachedDraft = undefined;
+            onExternalChange();
+          }
+        });
+
+        return { read, save, clear, getOrCreatePendingSubId, clearPendingSubId };
+      }
+
+      async function sendRsvpRequest({ useGas, payload, formData, controller, prevSavedAt }) {
+        if (!useGas) {
+          if (prevSavedAt) {
+            const tag = `[更正前筆 ${prevSavedAt}]`;
+            formData.set(
+              CONFIG.googleForm.entryIds.remarks,
+              payload.remarks ? `${payload.remarks} ${tag}` : tag
+            );
+          }
+          await fetch(CONFIG.googleForm.actionUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: formData,
+            signal: controller.signal
+          });
+          return { ok: true, status: "created", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: false };
+        }
+
+        const gasUrl = CONFIG.googleForm.gasUrl.trim();
+        const bodyStr = JSON.stringify(payload);
+        try {
+          const res = await fetch(gasUrl, {
+            method: "POST",
+            mode: "cors",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: bodyStr,
+            signal: controller.signal
+          });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch {
+            throw Object.assign(
+              new Error("後端回傳格式異常（請確認部署權限為「所有人」且已啟用新版本）"),
+              { name: "BadResponseError" }
+            );
+          }
+          if (!res.ok || !data || !data.ok) {
+            return {
+              ok: false,
+              status: "error",
+              sameOrgWarning: false,
+              opaqueFallback: false,
+              existingTime: "",
+              errorMsg: data?.message || "伺服器未接受請求",
+              usedGas: true
+            };
+          }
+          return {
+            ok: true,
+            status: data.status || "created",
+            sameOrgWarning: Boolean(data.sameOrgWarning),
+            opaqueFallback: false,
+            existingTime: data.existingTime || "",
+            errorMsg: "",
+            usedGas: true
+          };
+        } catch (err) {
+          if (err && err.name === "TypeError" && navigator.onLine !== false) {
+            try {
+              const fbController = new AbortController();
+              const fbTimer = setTimeout(() => fbController.abort(), 10000);
+              try {
+                await fetch(gasUrl, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: bodyStr,
+                  signal: fbController.signal
+                });
+              } finally {
+                clearTimeout(fbTimer);
+              }
+              return { ok: true, status: "opaque", sameOrgWarning: false, opaqueFallback: true, existingTime: "", errorMsg: "", usedGas: true };
+            } catch (fallbackErr) {
+              return {
+                ok: false,
+                status: "error",
+                sameOrgWarning: false,
+                opaqueFallback: false,
+                existingTime: "",
+                errorMsg: fallbackErr?.name === "AbortError" ? "連線逾時" : "連線遭阻擋或網路異常",
+                usedGas: true
+              };
+            }
+          }
+          return {
+            ok: false,
+            status: "error",
+            sameOrgWarning: false,
+            opaqueFallback: false,
+            existingTime: "",
+            errorMsg: navigator.onLine === false
+              ? "目前似乎無網路連線"
+              : (err?.name === "AbortError" ? "連線逾時" : (err?.message || "連線異常")),
+            usedGas: true
+          };
+        }
+      }
+
+      function initRsvpForm(modals, receiptModal, minuteClock) {
         const form = $("rsvpForm");
         const errorEl = $("formError");
         const attendeeGrid = $("attendeeGrid");
@@ -5903,27 +6177,12 @@
         const resetBtn = $("resetBtn");
         const savedDraftBanner = $("savedDraftBanner");
         const defaultSubmitText = "送出回函";
-        const STORAGE_KEY = "zhengjue_2027_rsvp_last";
-        const PENDING_SUB_KEY = "zhengjue_2027_pending_sub";
 
-        const isGasMode = () => typeof CONFIG.googleForm.gasUrl === "string" && CONFIG.googleForm.gasUrl.trim().startsWith("https://script.google.com/");
-        const isCeremonyOver = () => Date.now() >= Date.parse(CONFIG.dates.ceremonyStart);
-        const normOrgLocal = (s) => toHalfWidth(s).replace(/[\s\u3000\u200B-\u200D\uFEFF]+/g, "");
-        const countDigits = (s) => toHalfWidth(s).replace(/\D/g, "").length;
-        const phoneDigitsLocal = (s) => {
-          const d = normalizeTwDigits(s);
-          if (d.length < 6) return "";
-          return (d.length === 9 && d[0] === "9") ? "0" + d : d;
-        };
-        const unitKeyOf = (org, mob, tel) => {
-          const o = normOrgLocal(org), p = phoneDigitsLocal(mob) || phoneDigitsLocal(tel);
-          return o && p ? `${o}|${p}` : "";
-        };
-        const makeSubId = () => (window.crypto && typeof window.crypto.randomUUID === "function")
-          ? "zj-" + window.crypto.randomUUID()
-          : "zj-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
-
-        let lastSubmittedSig = null, isConfirmedReset = false, isSubmitting = false, prevTotal = 0, bumpRaf = 0;
+        let lastSubmittedSig = null;
+        let isConfirmedReset = false;
+        let isSubmitting = false;
+        let prevTotal = 0;
+        let bumpRaf = 0;
 
         window.addEventListener("beforeunload", (e) => {
           if (!isSubmitting) return;
@@ -5931,52 +6190,24 @@
           e.returnValue = "";
         });
 
-        let cachedDraft = undefined;
-        const readLocalDraft = () => {
-          if (cachedDraft !== undefined) return cachedDraft;
-          try {
-            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-            cachedDraft = parsed && typeof parsed === "object" && parsed.fields && typeof parsed.fields === "object" ? parsed : null;
-          } catch {
-            cachedDraft = null;
-          }
-          return cachedDraft;
-        };
-        window.addEventListener("storage", (e) => {
-          if (e.key === STORAGE_KEY || e.key === null) {
-            cachedDraft = undefined;
-            renderSavedBanner();
-            updateSubmitLock();
-          }
+        const draftStore = createDraftStore(() => {
+          renderSavedBanner();
+          updateSubmitLock();
         });
+
         const getCurrentUnitKey = () => unitKeyOf(getStr("orgName"), getStr("mobile"), getStr("landline"));
-        const phoneSigLocal = (s) => {
-          const raw = cleanPhoneRaw(s);
-          if (!raw) return "無";
-          const base = phoneDigitsLocal(raw);
-          const half = toHalfWidth(raw);
-          const extMatch =
-            half.match(/(?:#|分機|轉|ext\.?)\s*([0-9a-zA-Z\-]+)\s*$/i) ||
-            half.match(/\d\s*x\s*([0-9]+)\s*$/i);
-          return base ? `${base}${extMatch ? "#" + extMatch[1] : ""}` : raw;
-        };
         const getDraftSig = () => [
-          normOrgLocal(getStr("orgName")), getStr("contactName"),
-          phoneSigLocal(getStr("mobile")), phoneSigLocal(getStr("landline")),
-          getStr("templeCode"), ...ALL_COUNT_FIELDS.map(({ id }) => String(getCount(id))), getStr("remarks")
+          normOrgLocal(getStr("orgName")),
+          getStr("contactName"),
+          phoneSigLocal(getStr("mobile")),
+          phoneSigLocal(getStr("landline")),
+          getStr("templeCode"),
+          ...ALL_COUNT_FIELDS.map(({ id }) => String(getCount(id))),
+          getStr("remarks")
         ].join("\x1f");
-        const getOrCreatePendingSubId = (sig) => {
-          try {
-            const p = JSON.parse(localStorage.getItem(PENDING_SUB_KEY) || "null");
-            if (p && p.sig === sig && typeof p.id === "string" && p.id) return p.id;
-            const id = makeSubId();
-            localStorage.setItem(PENDING_SUB_KEY, JSON.stringify({ sig, id }));
-            return id;
-          } catch { return makeSubId(); }
-        };
-        const clearPendingSubId = () => { try { localStorage.removeItem(PENDING_SUB_KEY); } catch { /* 略過 */ } };
+
         const isSameAsSubmitted = (curSig) => {
-          const d = readLocalDraft();
+          const d = draftStore.read();
           return Boolean(
             lastSubmittedSig === curSig ||
             (d && d.mode === "submit" && d.status !== "opaque" && d.sig && d.sig === curSig)
@@ -5984,18 +6215,20 @@
         };
         const isSameUnitAsDraft = (curUnitKey) => {
           if (!curUnitKey) return false;
-          const d = readLocalDraft();
+          const d = draftStore.read();
           if (!d || d.mode !== "submit") return false;
           const savedKey = d.unitKey || unitKeyOf(d.fields.orgName, d.fields.mobile, d.fields.landline);
           return Boolean(savedKey && savedKey === curUnitKey);
         };
         const isSameOpaqueDraft = (curSig) => {
-          const d = readLocalDraft();
+          const d = draftStore.read();
           return Boolean(d && d.mode === "submit" && d.status === "opaque" && d.sig && d.sig === curSig);
         };
+
         const updateSubmitLock = () => {
           if (isSubmitting || isCeremonyOver()) return;
-          const curSig = getDraftSig(), same = isSameAsSubmitted(curSig);
+          const curSig = getDraftSig();
+          const same = isSameAsSubmitted(curSig);
           submitBtn.disabled = same;
           if (same) submitBtn.textContent = "此筆資料已送出（修改欄位後可更新）";
           else if (isSameOpaqueDraft(curSig)) submitBtn.textContent = "重送確認此筆回函";
@@ -6004,33 +6237,53 @@
         };
 
         const toggleInvalid = (ids, invalid) => ids.forEach((id) => {
-          const el = $(id); if (!el) return;
+          const el = $(id);
+          if (!el) return;
           el.classList.toggle("is-invalid", invalid);
-          if (invalid) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+          if (invalid) el.setAttribute("aria-invalid", "true");
+          else el.removeAttribute("aria-invalid");
         });
         const clearError = () => {
-          errorEl.classList.remove("show"); errorEl.textContent = "";
+          errorEl.classList.remove("show");
+          errorEl.textContent = "";
           toggleInvalid(["orgName", "contactName", "mobile", "landline"], false);
           attendeeGrid.classList.remove("is-invalid-group");
         };
         const showError = (msg, focusId, invalidIds = []) => {
-          errorEl.textContent = msg; errorEl.classList.add("show");
+          errorEl.textContent = msg;
+          errorEl.classList.add("show");
           if (invalidIds.length) toggleInvalid(invalidIds, true);
           const target = focusId ? $(focusId) : null;
           if (target) target.focus({ preventScroll: true });
           (target || errorEl).scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center" });
         };
-        const syncCounterStates = () => ALL_COUNT_FIELDS.forEach(({ id }) => {
-          const val = getCount(id);
-          const row = $(id)?.closest(".inline-counter");
-          row?.classList.toggle("is-filled", val > 0);
-          row?.querySelector('button[data-step="-1"]')?.setAttribute("aria-disabled", val <= 0 ? "true" : "false");
-          row?.querySelector('button[data-step="1"]')?.setAttribute("aria-disabled", val >= MAX_COUNT ? "true" : "false");
+
+        const totalRow = totalEl.closest(".total-row");
+        const counterRefs = ALL_COUNT_FIELDS.map(({ id }) => {
+          const input = $(id);
+          const row = input?.closest(".inline-counter");
+          return {
+            input,
+            row,
+            decBtn: row?.querySelector('button[data-step="-1"]'),
+            incBtn: row?.querySelector('button[data-step="1"]')
+          };
         });
+        const attendeeInputs = counterRefs.slice(0, ATTENDEE_FIELDS.length).map(({ input }) => input);
+
+        const syncCounterStates = () => counterRefs.forEach(({ input, row, decBtn, incBtn }) => {
+          if (!input) return;
+          const val = toNonNegInt(input.value);
+          row?.classList.toggle("is-filled", val > 0);
+          decBtn?.setAttribute("aria-disabled", val <= 0 ? "true" : "false");
+          incBtn?.setAttribute("aria-disabled", val >= MAX_COUNT ? "true" : "false");
+        });
+
         const recalcTotal = (animateBump = true) => {
-          const sum = ATTENDEE_FIELDS.reduce((acc, f) => acc + getCount(f.id), 0);
-          totalEl.textContent = sum; syncCounterStates();
-          totalEl.closest(".total-row")?.classList.toggle("is-positive", sum > 0);
+          const sum = attendeeInputs.reduce((acc, el) => acc + (el ? toNonNegInt(el.value) : 0), 0);
+          totalEl.textContent = sum;
+          syncCounterStates();
+          totalRow?.classList.toggle("is-positive", sum > 0);
           if (animateBump && !REDUCED_MOTION && sum !== prevTotal) {
             if (bumpRaf) window.cancelAnimationFrame(bumpRaf);
             totalEl.classList.remove("is-bumped");
@@ -6048,15 +6301,11 @@
           }
           if (submitSummary) {
             if (sum > 0) {
-              const vehText = VEHICLE_FIELDS
-                .map(({ id, label }) => ({ label, c: getCount(id) }))
-                .filter((v) => v.c > 0)
-                .map((v) => `${v.label} ${v.c} 輛`)
-                .join("、");
+              const vehText = formatCountSummary(VEHICLE_FIELDS, "輛");
               submitSummary.textContent = "";
               submitSummary.append("目前填寫：合計 ");
               const sumStrong = document.createElement("strong");
-              sumStrong.style.color = "var(--vermilion)";
+              sumStrong.className = "sum-em";
               sumStrong.textContent = `${sum} 位`;
               submitSummary.append(sumStrong);
               if (vehText) submitSummary.append(`｜${vehText}`);
@@ -6069,20 +6318,30 @@
           updateSubmitLock();
           return sum;
         };
-        const hasAnyInput = () => TEXT_PRINT_MAP.some(([id]) => getStr(id) !== "") || ALL_COUNT_FIELDS.some((f) => getCount(f.id) > 0);
+
+        const hasAnyInput = () =>
+          TEXT_PRINT_MAP.some(([id]) => getStr(id) !== "") ||
+          ALL_COUNT_FIELDS.some((f) => getCount(f.id) > 0);
 
         const buildPayload = () => {
           const entryIds = CONFIG.googleForm.entryIds;
-          const orgName = getStr("orgName"), contactName = getStr("contactName"), templeCode = getStr("templeCode");
-          const mobileRaw = cleanPhoneRaw(getStr("mobile")), landlineRaw = cleanPhoneRaw(getStr("landline"));
-          const mobile = mobileRaw || "無", landline = landlineRaw || "無", remarks = getStr("remarks");
+          const orgName = getStr("orgName");
+          const contactName = getStr("contactName");
+          const templeCode = getStr("templeCode");
+          const mobileRaw = cleanPhoneRaw(getStr("mobile"));
+          const landlineRaw = cleanPhoneRaw(getStr("landline"));
+          const mobile = mobileRaw || "無";
+          const landline = landlineRaw || "無";
+          const remarks = getStr("remarks");
           const attendeeEntries = ATTENDEE_FIELDS.map((f) => ({ ...f, count: getCount(f.id) }));
           const vehicleEntries = VEHICLE_FIELDS.map((f) => ({ ...f, count: getCount(f.id) }));
-          const total = recalcTotal(false);
+          const total = attendeeEntries.reduce((acc, f) => acc + f.count, 0);
 
           if (!orgName) return { error: ["請填寫「參加單位」。", "orgName", ["orgName"]] };
           if (!contactName) return { error: ["請填寫「聯絡者」。", "contactName", ["contactName"]] };
-          if (!mobileRaw && !landlineRaw) return { error: ["「手機」與「市內電話」請至少填寫一項，以便聯繫。", "mobile", ["mobile", "landline"]] };
+          if (!mobileRaw && !landlineRaw) {
+            return { error: ["「手機」與「市內電話」請至少填寫一項，以便聯繫。", "mobile", ["mobile", "landline"]] };
+          }
           if (countDigits(stripPhoneExt(mobileRaw)) < 7 && countDigits(stripPhoneExt(landlineRaw)) < 7) {
             return { error: ["請填入有效的聯絡電話（手機或市內電話至少需含 7 位數字）。", "mobile", ["mobile", "landline"]] };
           }
@@ -6100,20 +6359,26 @@
             return { error: ["「參加人數」目前為 0 位，請至少填入 1 位參加人員。", "cntBhikkhu"] };
           }
 
-          const sig = getDraftSig(), unitKey = getCurrentUnitKey();
+          const sig = getDraftSig();
+          const unitKey = getCurrentUnitKey();
           const payload = { submissionId: "", orgName, contactName, mobile, landline, templeCode, remarks, total };
           [...attendeeEntries, ...vehicleEntries].forEach(({ entryKey, count }) => { payload[entryKey] = count; });
 
-          const formData = new URLSearchParams();
-          formData.append(entryIds.orgName, orgName); formData.append(entryIds.contactName, contactName);
-          formData.append(entryIds.mobile, mobile); formData.append(entryIds.landline, landline);
-          attendeeEntries.forEach(({ entryKey, count }) => formData.append(entryIds[entryKey], String(count)));
-          vehicleEntries.forEach(({ entryKey, count }) => { if (count > 0) formData.append(entryIds[entryKey], String(count)); });
-          if (templeCode && entryIds.templeCode) formData.append(entryIds.templeCode, templeCode);
-          if (remarks) formData.append(entryIds.remarks, remarks);
+          let formData = null;
+          if (!isGasMode()) {
+            formData = new URLSearchParams();
+            formData.append(entryIds.orgName, orgName);
+            formData.append(entryIds.contactName, contactName);
+            formData.append(entryIds.mobile, mobile);
+            formData.append(entryIds.landline, landline);
+            attendeeEntries.forEach(({ entryKey, count }) => formData.append(entryIds[entryKey], String(count)));
+            vehicleEntries.forEach(({ entryKey, count }) => { if (count > 0) formData.append(entryIds[entryKey], String(count)); });
+            if (templeCode && entryIds.templeCode) formData.append(entryIds.templeCode, templeCode);
+            if (remarks) formData.append(entryIds.remarks, remarks);
+          }
 
-          const attendeeSummary = attendeeEntries.filter(({ count }) => count > 0).map(({ label, count }) => `${label} ${count} 位`).join("、");
-          const vehicleSummary = vehicleEntries.filter(({ count }) => count > 0).map(({ label, count }) => `${label} ${count} 輛`).join("、") || "無";
+          const attendeeSummary = formatCountSummary(ATTENDEE_FIELDS, "位");
+          const vehicleSummary = formatCountSummary(VEHICLE_FIELDS, "輛") || "無";
           const receiptItems = [
             ["參加單位", `${orgName}${templeCode ? `（精舍編號：${templeCode}）` : ""}`],
             ["聯絡者", contactName],
@@ -6121,68 +6386,79 @@
             ["參加人數", `${attendeeSummary}（合計 ${total} 位）`],
             ["車輛", vehicleSummary],
             ["備註", remarks || "無"],
-            ["回覆時間", new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hourCycle: "h23" })]
+            ["回覆時間", formatTaipeiNow()]
           ];
           return { payload, formData, receiptItems, meta: { orgName, total }, sig, unitKey };
         };
 
-        const saveLocalDraft = (mode, orgName, total, sig, unitKey, status = "") => {
-          try {
-            const fields = {};
-            TEXT_PRINT_MAP.forEach(([id]) => { fields[id] = $(id).value; });
-            ALL_COUNT_FIELDS.forEach(({ id }) => { fields[id] = String(getCount(id)); });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              mode, status, sig, unitKey, orgName, total,
-              savedAt: new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hourCycle: "h23" }), fields
-            }));
-          } catch { /* 略過 */ }
-          cachedDraft = undefined;
-          renderSavedBanner();
-        };
-        const clearLocalDraft = () => {
-          try { localStorage.removeItem(STORAGE_KEY); } catch { /* 略過 */ }
-          cachedDraft = undefined;
-          lastSubmittedSig = null; clearPendingSubId(); renderSavedBanner(); updateSubmitLock();
-        };
         const restoreDraftToForm = (draft) => {
           TEXT_PRINT_MAP.forEach(([id]) => { if (typeof draft.fields[id] === "string") $(id).value = draft.fields[id]; });
           ALL_COUNT_FIELDS.forEach(({ id }) => { if (draft.fields[id] !== undefined) $(id).value = String(toNonNegInt(draft.fields[id])); });
-          clearError(); recalcTotal(false); $("orgName").focus({ preventScroll: true });
+          clearError();
+          recalcTotal(false);
+          $("orgName").focus({ preventScroll: true });
           showToast(
             draft.status === "opaque"
               ? "已載入上次內容，可直接重送確認或修改欄位後更新"
               : "已載入上次內容，修改欄位後即可按下「更新此筆回函」"
           );
         };
+
         const renderSavedBanner = () => {
-          const draft = readLocalDraft();
+          const draft = draftStore.read();
           savedDraftBanner.innerHTML = "";
-          if (!draft) { savedDraftBanner.classList.remove("show"); return; }
-          const label = draft.status === "updated" ? "更新" : (draft.status === "duplicate_ignored" ? "確認登記" : (draft.status === "opaque" ? "送出請求" : "送出"));
-          const textWrap = document.createElement("div"); textWrap.className = "saved-draft-text";
+          if (!draft) {
+            savedDraftBanner.classList.remove("show");
+            return;
+          }
+          const label = draft.status === "updated"
+            ? "更新"
+            : (draft.status === "duplicate_ignored" ? "確認登記" : (draft.status === "opaque" ? "送出請求" : "送出"));
+          const textWrap = document.createElement("div");
+          textWrap.className = "saved-draft-text";
           textWrap.append(`本裝置曾於 ${draft.savedAt || "先前"} ${label}「`);
-          const orgStrong = document.createElement("strong"); orgStrong.textContent = draft.orgName || "未命名單位";
+          const orgStrong = document.createElement("strong");
+          orgStrong.textContent = draft.orgName || "未命名單位";
           const tailMsg = isCeremonyOver()
-            ? `」（共 ${draft.total || 0} 位）。典禮已屆／圓滿，本紀錄僅供留存查閱。`
+            ? `」（共 ${draft.total || 0} 位）。典禮已屆／圓滿，僅供留存查閱。`
             : draft.status === "opaque"
-              ? `」（共 ${draft.total || 0} 位）。先前受跨網域限制未讀回狀態；若不確定是否送達，可直接重送確認（系統會自動去重），或按「載入上次內容」檢視。`
-              : `」（共 ${draft.total || 0} 位）。若需修改，請按「載入上次內容」調整後重送即可自動更新，不會重複計算；若使用公用電腦，填畢請按「清除本機紀錄」。`;
+              ? `」（共 ${draft.total || 0} 位）。先前未能讀回狀態，可直接重送確認（自動去重）或載入檢視。`
+              : `」（共 ${draft.total || 0} 位）。需異動請點「載入上次內容」修改重送；公用電腦填畢請清除。`;
           textWrap.append(orgStrong, tailMsg);
-          const actions = document.createElement("div"); actions.className = "saved-draft-actions";
-          const loadBtn = document.createElement("button"); loadBtn.type = "button"; loadBtn.className = "inline-action-btn"; loadBtn.textContent = "載入上次內容";
+
+          const actions = document.createElement("div");
+          actions.className = "saved-draft-actions";
+          const loadBtn = document.createElement("button");
+          loadBtn.type = "button";
+          loadBtn.className = "inline-action-btn";
+          loadBtn.textContent = "載入上次內容";
           loadBtn.addEventListener("click", () => restoreDraftToForm(draft));
-          const clearBtn = document.createElement("button"); clearBtn.type = "button"; clearBtn.className = "inline-action-btn"; clearBtn.textContent = "清除本機紀錄";
-          clearBtn.addEventListener("click", () => { clearLocalDraft(); showToast("已清除本機紀錄（不影響已登記的統計表資料）"); });
-          actions.append(loadBtn, clearBtn); savedDraftBanner.append(textWrap, actions); savedDraftBanner.classList.add("show");
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "inline-action-btn";
+          clearBtn.textContent = "清除本機紀錄";
+          clearBtn.addEventListener("click", () => {
+            draftStore.clear();
+            lastSubmittedSig = null;
+            renderSavedBanner();
+            updateSubmitLock();
+            showToast("已清除本機紀錄（不影響已登記的統計表資料）");
+          });
+          actions.append(loadBtn, clearBtn);
+          savedDraftBanner.append(textWrap, actions);
+          savedDraftBanner.classList.add("show");
         };
 
         $$(".stepper button", form).forEach((btn) => btn.addEventListener("click", () => {
           if (isSubmitting) { showToast("回函送出中，請稍候"); return; }
-          const input = $(btn.dataset.target), cur = getCount(btn.dataset.target);
+          const input = $(btn.dataset.target);
+          const cur = getCount(btn.dataset.target);
           const next = Math.min(MAX_COUNT, Math.max(0, cur + parseInt(btn.dataset.step, 10)));
           if (next === cur) return;
-          input.value = String(next); recalcTotal();
+          input.value = String(next);
+          recalcTotal();
         }));
+
         $$(".stepper input", form).forEach((input) => {
           input.placeholder = "0";
           input.addEventListener("keydown", (e) => { if (["e", "E", "+", "-", "."].includes(e.key)) e.preventDefault(); });
@@ -6197,28 +6473,34 @@
               if (rawNum < 0) input.value = "0";
               else if (rawNum > MAX_COUNT) {
                 input.value = String(MAX_COUNT);
-                showToast(`單項人數上限為 ${MAX_COUNT}（若逾此數請來電告知）`);
+                showToast(`單項上限為 ${MAX_COUNT}（若逾此數請來電告知）`);
               }
             }
             recalcTotal();
           });
           input.addEventListener("blur", () => {
-            const prev = input.value, normalized = String(toNonNegInt(prev));
-            input.value = normalized; recalcTotal(prev !== "" && normalized !== prev);
+            const prev = input.value;
+            const normalized = String(toNonNegInt(prev));
+            input.value = normalized;
+            recalcTotal(prev !== "" && normalized !== prev);
           });
         });
 
         TEXT_PRINT_MAP.forEach(([id]) => $(id).addEventListener("input", () => {
           if (id === "mobile" || id === "landline") {
-            const m = cleanPhoneRaw(getStr("mobile")), l = cleanPhoneRaw(getStr("landline"));
-            const mOk = !m || (countDigits(stripPhoneExt(m)) >= 7 && !isInvalidTwMobile(m));
-            const lOk = !l || countDigits(stripPhoneExt(l)) >= 7;
+            const m = cleanPhoneRaw(getStr("mobile"));
+            const l = cleanPhoneRaw(getStr("landline"));
+            const mOk = isPhoneValid(m, true);
+            const lOk = isPhoneValid(l, false);
             if (mOk && lOk && (m || l)) toggleInvalid(["mobile", "landline"], false);
             else if (id === "mobile" && mOk && m) toggleInvalid(["mobile"], false);
             else if (id === "landline" && lOk && l) toggleInvalid(["landline"], false);
-          } else if (getStr(id)) toggleInvalid([id], false);
+          } else if (getStr(id)) {
+            toggleInvalid([id], false);
+          }
           if (!form.querySelector(".is-invalid") && !attendeeGrid.classList.contains("is-invalid-group") && errorEl.classList.contains("show")) {
-            errorEl.classList.remove("show"); errorEl.textContent = "";
+            errorEl.classList.remove("show");
+            errorEl.textContent = "";
           }
           updateSubmitLock();
         }));
@@ -6227,11 +6509,18 @@
           if (isConfirmedReset) { isConfirmedReset = false; return; }
           e.preventDefault();
           if (hasAnyInput()) {
-            const ok = await modals.askConfirm("重設表單", "確定要清除目前已填寫的所有回函資料嗎？（不會刪除已送出的紀錄）", "確定清除");
+            const ok = await modals.askConfirm(
+              "重設表單",
+              "確定要清除目前已填寫的所有回函資料嗎？（不會刪除已送出的紀錄）",
+              "確定清除"
+            );
             if (!ok) return;
           }
           try { isConfirmedReset = true; form.reset(); } finally { isConfirmedReset = false; }
-          lastSubmittedSig = null; clearError(); recalcTotal(false); showToast("已清除表單內容");
+          lastSubmittedSig = null;
+          clearError();
+          recalcTotal(false);
+          showToast("已清除表單內容");
         });
 
         form.addEventListener("submit", async (e) => {
@@ -6242,9 +6531,13 @@
           if (result.error) { showError(...result.error); return; }
 
           const { payload, formData, receiptItems, meta, sig, unitKey } = result;
-          if (isSameAsSubmitted(sig)) { updateSubmitLock(); showToast("此筆資料先前已送出；如需更新請先修改欄位"); return; }
+          if (isSameAsSubmitted(sig)) {
+            updateSubmitLock();
+            showToast("此筆資料先前已送出；如需更新請先修改欄位");
+            return;
+          }
 
-          if (Date.now() > Date.parse(CONFIG.dates.deadline)) {
+          if (Date.now() > DATES_MS.deadline) {
             const lateOk = await modals.askConfirm(
               "已逾回覆期限",
               `線上回函已於國曆 1 月 31 日截止，仍要補送／更新此筆回函嗎？送出後請務必再來電 ${CONFIG.temple.phone} 確認。`,
@@ -6265,73 +6558,34 @@
             return;
           }
 
-          payload.submissionId = getOrCreatePendingSubId(sig);
-          isSubmitting = true; submitBtn.disabled = true; resetBtn.disabled = true; submitBtn.textContent = "送出中…";
+          payload.submissionId = draftStore.getOrCreatePendingSubId(sig);
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          resetBtn.disabled = true;
+          submitBtn.textContent = "送出中…";
           const slowTimer = setTimeout(() => {
             if (isSubmitting) submitBtn.textContent = "連線稍慢，請稍候…";
           }, 8000);
-          const useGas = isGasMode(), controller = new AbortController();
+
+          const useGas = isGasMode();
+          const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), CONFIG.googleForm.timeoutMs);
           let outcome = { ok: false, status: "error", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: useGas };
 
           try {
-            if (useGas) {
-              const gasUrl = CONFIG.googleForm.gasUrl.trim(), bodyStr = JSON.stringify(payload);
-              try {
-                const res = await fetch(gasUrl, {
-                  method: "POST", mode: "cors", redirect: "follow",
-                  headers: { "Content-Type": "text/plain;charset=utf-8" },
-                  body: bodyStr, signal: controller.signal
-                });
-                const text = await res.text();
-                let data;
-                try { data = JSON.parse(text); } catch {
-                  throw Object.assign(new Error("後端回傳格式異常（請確認部署權限為「所有人」且已啟用新版本）"), { name: "BadResponseError" });
-                }
-                if (!res.ok || !data || !data.ok) {
-                  outcome.errorMsg = data?.message || "伺服器未接受請求";
-                } else {
-                  outcome = { ok: true, status: data.status || "created", sameOrgWarning: Boolean(data.sameOrgWarning), opaqueFallback: false, existingTime: data.existingTime || "", errorMsg: "", usedGas: true };
-                }
-              } catch (err) {
-                if (err && err.name === "TypeError" && navigator.onLine !== false) {
-                  try {
-                    const fbController = new AbortController();
-                    const fbTimer = setTimeout(() => fbController.abort(), 12000);
-                    try {
-                      await fetch(gasUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: bodyStr, signal: fbController.signal });
-                    } finally {
-                      clearTimeout(fbTimer);
-                    }
-                    outcome = { ok: true, status: "opaque", sameOrgWarning: false, opaqueFallback: true, existingTime: "", errorMsg: "", usedGas: true };
-                  } catch (fallbackErr) {
-                    outcome.errorMsg = fallbackErr?.name === "AbortError" ? "連線逾時" : "連線遭阻擋或網路異常";
-                  }
-                } else {
-                  outcome.errorMsg =
-                    navigator.onLine === false
-                      ? "目前似乎無網路連線"
-                      : (err?.name === "AbortError" ? "連線逾時" : (err?.message || "連線異常"));
-                }
-              }
-            } else {
-              if (isSameUnitAsDraft(unitKey)) {
-                const prev = readLocalDraft(), tag = `[更正前筆 ${prev.savedAt}]`;
-                formData.set(CONFIG.googleForm.entryIds.remarks, payload.remarks ? `${payload.remarks} ${tag}` : tag);
-              }
-              await fetch(CONFIG.googleForm.actionUrl, { method: "POST", mode: "no-cors", body: formData, signal: controller.signal });
-              outcome = { ok: true, status: "created", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: false };
-            }
-
+            const prevSavedAt = isSameUnitAsDraft(unitKey) ? draftStore.read()?.savedAt : "";
+            outcome = await sendRsvpRequest({ useGas, payload, formData, controller, prevSavedAt });
             if (outcome.ok) {
               if (!outcome.opaqueFallback) {
                 lastSubmittedSig = sig;
-                clearPendingSubId();
+                draftStore.clearPendingSubId();
               }
-              saveLocalDraft("submit", meta.orgName, meta.total, sig, unitKey, outcome.status);
+              draftStore.save({ mode: "submit", orgName: meta.orgName, total: meta.total, sig, unitKey, status: outcome.status });
+              renderSavedBanner();
             }
           } catch (err) {
-            outcome.ok = false; outcome.errorMsg = err?.name === "AbortError" ? "連線逾時" : "網路異常";
+            outcome.ok = false;
+            outcome.errorMsg = err?.name === "AbortError" ? "連線逾時" : "網路異常";
           } finally {
             clearTimeout(slowTimer);
             clearTimeout(timeoutId);
@@ -6339,9 +6593,7 @@
             resetBtn.disabled = false;
             if (isCeremonyOver()) {
               submitBtn.disabled = true;
-              submitBtn.textContent = Date.now() >= Date.parse(CONFIG.dates.lifecycleEnd)
-                ? "典禮已圓滿（停止收函）"
-                : "典禮進行中（停止收函）";
+              submitBtn.textContent = getClosedSubmitLabel();
             } else {
               updateSubmitLock();
             }
@@ -6352,31 +6604,40 @@
         $("printBtn").addEventListener("click", printReplyOnly);
         window.addEventListener("beforeprint", () => syncPrintSheet());
 
-        if (isGasMode() || CONFIG.googleForm.entryIds.templeCode) {
-          const tcInput = $("templeCode"), tcHint = $("templeCodeHint");
-          if (tcInput) tcInput.placeholder = "信函印有編號者選填";
-          if (tcHint) tcHint.textContent = "將同步寫入精舍統計表";
+        if (!isGasMode() && !CONFIG.googleForm.entryIds.templeCode) {
+          const tcHint = $("templeCodeHint");
+          if (tcHint) tcHint.textContent = "僅供紙本列印使用（不會寫入雲端表單）";
         }
+
         const navInputs = $$("input[type='text'], input[type='tel'], .stepper input", form);
         navInputs.forEach((inp, idx) => inp.addEventListener("keydown", (e) => {
+          // 保留 e.keyCode === 229 以相容行動裝置輸入法組字
           if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
           e.preventDefault();
-          if (idx < navInputs.length - 1) navInputs[idx + 1].focus(); else inp.blur();
+          if (idx < navInputs.length - 1) navInputs[idx + 1].focus();
+          else inp.blur();
         }));
 
         window.addEventListener("pageshow", (e) => {
           if (!e.persisted || isSubmitting) return;
           resetBtn.disabled = false;
-          cachedDraft = undefined;
           renderSavedBanner();
           if (isCeremonyOver()) {
             submitBtn.disabled = true;
-            submitBtn.textContent = Date.now() >= Date.parse(CONFIG.dates.lifecycleEnd)
-              ? "典禮已圓滿（停止收函）"
-              : "典禮進行中（停止收函）";
+            submitBtn.textContent = getClosedSubmitLabel();
           } else {
             updateSubmitLock();
           }
+        });
+
+        let lastOverState = isCeremonyOver();
+        minuteClock.register((now) => {
+          const over = isCeremonyOver(now);
+          if (over !== lastOverState) {
+            lastOverState = over;
+            renderSavedBanner();
+          }
+          if (now >= DATES_MS.lifecycleEnd) return false;
         });
 
         recalcTotal(false);
@@ -6400,8 +6661,6 @@
             );
 
           const updateTl = (now) => {
-            const deadlineMs = Date.parse(CONFIG.dates.deadline);
-            const endMs = Date.parse(CONFIG.dates.lifecycleEnd);
             const stepReply = tl.querySelector('[data-step="reply"]');
             const stepDeadline = tl.querySelector('[data-step="deadline"]');
             const stepCeremony = tl.querySelector('[data-step="ceremony"]');
@@ -6412,12 +6671,12 @@
               el?.removeAttribute("aria-current");
             });
 
-            if (now <= deadlineMs) {
+            if (now <= DATES_MS.deadline) {
               stepReply?.classList.add("is-active");
               stepReply?.setAttribute("aria-current", "step");
-              const daysLeft = taipeiDayDiff(now, deadlineMs);
+              const daysLeft = taipeiDayDiff(now, DATES_MS.deadline);
               if (subEl) subEl.textContent = daysLeft >= 1 ? `尚餘 ${daysLeft} 日` : "今日截止";
-            } else if (now < endMs) {
+            } else if (now < DATES_MS.lifecycleEnd) {
               stepReply?.classList.add("is-done");
               stepDeadline?.classList.add("is-done");
               stepCeremony?.classList.add("is-active");
@@ -6463,7 +6722,7 @@
          啟動所有模組
          ===================================================== */
       initBackdrop();
-      const minuteClock = createMinuteClock(Date.parse(CONFIG.dates.lifecycleEnd));
+      const minuteClock = createMinuteClock(DATES_MS.lifecycleEnd);
       initLifecycleAndCountdown(minuteClock);
       initTimelineAndShare(minuteClock);
       initScrollEffects();
@@ -6473,7 +6732,7 @@
       initReadingTools();
       const modals = initModals();
       const receiptModal = initReceiptModal(modals);
-      initRsvpForm(modals, receiptModal);
+      initRsvpForm(modals, receiptModal, minuteClock);
     })();
   </script>
 </body>
