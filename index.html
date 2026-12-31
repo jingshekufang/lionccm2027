@@ -27,8 +27,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%238c2b24'/%3E%3Crect x='7' y='7' width='50' height='50' fill='none' stroke='%23fdf4e3' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fdf4e3'%3E%E6%AD%A3%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@500;700&display=swap" /></noscript>
 
   <style>
     /* =====================================================
@@ -278,21 +278,18 @@
       object-position: 55% 42%;
       opacity: var(--bg-opacity-hero);
       filter: blur(var(--bg-blur-hero)) brightness(1.02) contrast(0.96) saturate(var(--bg-sat-hero));
-      transition: opacity 0.55s ease;
     }
-
-    body.is-reading .gate-backdrop img { opacity: var(--bg-opacity-read); }
     .gate-backdrop img.is-missing { opacity: 0 !important; }
 
     .gate-tint {
       z-index: 1;
       contain: strict;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E"),
+        url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAADFBMVEUAAAClfDhkTDD//fipCE5JAAAABHRSTlMACQcKE9YizAAAA2pJREFUeNp1V1tiBCEII8n979wdRQxq96N1Hj4gIWQiIhiB+H4Y47wYg3rEuqcIzaHGf9Xr8yWulZQLEmMwJ4m5oPYUzRn5bz5HPmTuPBc4zpIL1mm/w2AecbwHUvDX91A7ynF/X+ELW8eUEQhk29YWj8WPwwmhllLGzjLahC9X7ZbWn5Uo7M1nsjRvfIf7HZFfZMwswA8Fy3vCgbV6Zlv1GGEgVDZAA8djaonaDznR13eUPPuPMwIcac0IjsB5c6r/8B2ywK8Mw0K1A83ssG1sEXTQ9lwO7g4OauaHxvzzZGq7fizCAW++MkmAyNL4ZRXsoNP5cO/FDaYefPG3VbTdWREKZfSJKsqhcRhrunCTFlZSnNxS7agRYKYwVjbh+N4FWgXCVis1GEdSh086z/UDQD19vzQfmOMaM6oYVrjcFWNywZ74mt2qLnBVxcbXpWvmZxEaK39Nj5NWpQeVKMBuzBCZm6gIn0pInoTMWA8o8hKLQlx05FxJW5xvzqWE6K6xrv8JEPSgORrscrjAWpslVYB3lBNn5oLSCTziuXkvRAcQVjna59LkAFcPmayAWJprasawu/DKhbfjWT/Aqt1dlqBVQuuDFQnPevBYu8DiIYAp6Nm+m8DuOsVKE6/yW5yJJpbTAAAv3hzXqhrnLf3eb5Lxu5uEu5WRmmVtCK/xJIrMtVRqeaQMm7uge4jsioj0PPg4efInnQgsQqGlFNE82Fa60X6RDZTqaKqJDKMU+GwltZ7KT6z4Fd5GZsebeZsNTLuo2WkGA1uXBsgk80S3UjTQxKMVUxdDYc5i5193PnjqbbcW1eXgcxkvYyAdPT7bIA9uRLhZpT9S01Y8KG/mp4wQvGVrowNTDtIxW5vSNEkyy/FPx9Nw600avu7RPWtvft+qyYWJHfCqYOyPCLXefim6VT3+ac54mEDHcKjQ3OdzhpsiOpUNiP9/8i+ibnLbQrpumjTchvg0DIOFwMNO7gZwtiReRIIj+/gOk1FbXb4x9mf5zOUaDoqdYurfENGqB6dPsS/FhB92AGKbFa9h0PBW7E9SnenOWt+djEeIPH3WsqMTC1ixyF3Y2m+IFLovX52HnL52cQWNGBG95V/4PMtlrcbyCBXZhm1dILYXi9Zqy5zClBR3c3RhZBUGD6FM/BT1jQLtIv0DsbYHETLXyHsAAAAASUVORK5CYII="),
         radial-gradient(ellipse 52% 38% at 48% 16%, rgba(255, 250, 236, 0.28) 0%, transparent 72%),
         radial-gradient(ellipse 88% 72% at 55% 40%, rgba(247, 242, 231, 0.02) 0%, rgba(247, 242, 231, 0.30) 100%),
         linear-gradient(180deg, rgba(247, 242, 231, 0.22) 0%, rgba(247, 242, 231, 0.04) 24%, rgba(247, 242, 231, 0.14) 68%, rgba(247, 242, 231, 0.44) 100%);
-      background-size: 220px 220px, auto, auto, auto;
+      background-size: 128px 128px, auto, auto, auto;
       background-repeat: repeat, no-repeat, no-repeat, no-repeat;
     }
 
@@ -311,7 +308,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 95% 85% at 50% 50%, rgba(247, 242, 231, 0.36) 0%, rgba(241, 233, 216, 0.64) 100%);
+        radial-gradient(ellipse 95% 85% at 50% 50%, rgba(247, 242, 231, 0.64) 0%, rgba(241, 233, 216, 0.80) 100%);
       opacity: 0;
       transition: opacity 0.65s ease;
     }
@@ -345,13 +342,6 @@
         0 8px 26px rgba(46, 32, 16, 0.09);
     }
 
-    @supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
-      .top-nav.scrolled {
-        background: rgba(252, 248, 240, 0.90);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-      }
-    }
 
     .scroll-progress {
       position: absolute;
@@ -508,16 +498,10 @@
 
     .petal.is-lotus {
       background: radial-gradient(circle at 28% 28%, #fae8e3 0%, #e6b4a8 56%, #cb877a 100%);
-      box-shadow:
-        inset -1px -1px 2px rgba(140, 62, 50, 0.24),
-        0 2px 5px rgba(96, 48, 36, 0.16);
     }
 
     .petal.is-ivory {
       background: radial-gradient(circle at 30% 26%, #fffdf8 0%, #f1e3c9 62%, #d8bd90 100%);
-      box-shadow:
-        inset -1px -1px 2px rgba(154, 114, 52, 0.28),
-        0 2px 5px rgba(92, 66, 32, 0.18);
     }
 
     .petal.is-mote {
@@ -984,7 +968,6 @@
       margin: 2.2rem auto;
       max-width: 440px;
       color: var(--gold);
-      filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.72));
     }
 
     .lotus-divider svg { opacity: 0.86; flex-shrink: 0; }
@@ -1064,16 +1047,23 @@
     html.js-envelope .env-stage:not(.is-seal-inview) .env-seal-btn::after { animation-play-state: paused; }
     html.js-envelope .env-stage.is-opened .env-seal-btn::after { animation: none; will-change: auto; }
 
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-flap,
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .invitation-outer {
+    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-seal-btn::after {
+      will-change: transform, opacity;
+    }
+
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .env-flap,
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .invitation-outer {
       will-change: transform;
     }
 
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-pocket,
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-flap-shadow,
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-seal-btn,
-    html.js-envelope .env-stage.is-seal-inview:not(.is-opened) .env-seal-btn::after {
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .env-pocket,
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .env-flap-shadow,
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .env-seal-btn {
       will-change: transform, opacity;
+    }
+
+    html.js-envelope .env-stage.is-env-animating:not(.is-opened) .env-flap-shade {
+      will-change: opacity;
     }
 
     html.js-envelope .env-stage.is-opened .env-flap,
@@ -1332,7 +1322,6 @@
       flex-shrink: 0;
       aspect-ratio: 1 / 1;
       color: rgba(128, 95, 48, 0.085);
-      filter: drop-shadow(0 1px 0 rgba(255, 253, 246, 0.72));
       pointer-events: none;
     }
 
@@ -1399,6 +1388,7 @@
     }
 
     .env-flap-face svg { display: block; width: 100%; height: 100%; }
+    .env-flap-face svg.env-flap-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
     .env-flap-front { transform: translateZ(1px); }
     .env-flap-back { transform: rotateY(180deg) translateZ(1px); }
 
@@ -1601,7 +1591,6 @@
       height: 26px;
       color: var(--vermilion);
       opacity: 0.88;
-      filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.72));
       pointer-events: none;
       z-index: 2;
     }
@@ -1618,9 +1607,7 @@
       width: min(440px, 76%);
       height: auto;
       color: var(--vermilion);
-      opacity: 0.042;
-      -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 74%);
-      mask-image: radial-gradient(circle, #000 32%, transparent 74%);
+      opacity: 0.036;
       pointer-events: none;
       z-index: 0;
     }
@@ -1659,7 +1646,6 @@
       margin: 0 auto 0.42rem;
       color: var(--gold);
       opacity: 0.78;
-      filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.75));
       pointer-events: none;
     }
 
@@ -1712,7 +1698,6 @@
         background-clip: text;
         color: transparent;
         text-shadow: none;
-        filter: drop-shadow(0 1px 0 rgba(255, 253, 248, 0.78));
       }
     }
 
@@ -1909,8 +1894,7 @@
       transform: rotate(-3.2deg);
       contain: layout style paint;
     }
-    .seal-stamp .seal-ink-group { filter: url(#sealInk); }
-    html.js-envelope .env-stage:not(.is-opened) .seal-stamp .seal-ink-group { filter: none; }
+    /* 印章已移除 SVG feDisplacementMap 濾鏡以降低手機捲動光柵化開銷 */
 
     .inv-notes {
       max-width: 740px;
@@ -3587,7 +3571,7 @@
     <div class="gate-backdrop" aria-hidden="true">
       <div class="gate-parallax" id="gateParallax">
         <div class="gate-settle">
-          <img id="gateImage" src="gate.webp" alt="" decoding="sync" fetchpriority="high" />
+          <img id="gateImage" src="gate.webp" alt="" decoding="async" fetchpriority="high" />
         </div>
       </div>
     </div>
@@ -3607,14 +3591,14 @@
 
     <header class="hero" id="top">
       <div class="hero-petals" aria-hidden="true">
-        <span class="petal is-lotus"                 style="left:7%;  --p-size:18px; --p-dx:92px;  --p-sway:28px;  --p-rot:210deg;  --p-dur:17s; --p-delay:-2s;   --p-op:0.74;"></span>
+        <span class="petal is-lotus is-desktop-only" style="left:7%;  --p-size:18px; --p-dx:92px;  --p-sway:28px;  --p-rot:210deg;  --p-dur:17s; --p-delay:-2s;   --p-op:0.74;"></span>
         <span class="petal is-ivory"                 style="left:16%; --p-size:14px; --p-dx:78px;  --p-sway:-22px; --p-rot:195deg;  --p-dur:21s; --p-delay:-6.5s; --p-op:0.78;"></span>
         <span class="petal is-mote"                  style="left:26%; --p-size:9px;  --p-dx:58px;  --p-sway:18px;  --p-rot:0deg;    --p-dur:24s; --p-delay:-4s;   --p-op:0.76;"></span>
         <span class="petal is-lotus is-desktop-only" style="left:34%; --p-size:13px; --p-dx:86px;  --p-sway:-26px; --p-rot:240deg;  --p-dur:23s; --p-delay:-10s;  --p-op:0.64;"></span>
         <span class="petal is-ivory"                 style="left:44%; --p-size:17px; --p-dx:72px;  --p-sway:30px;  --p-rot:185deg;  --p-dur:19s; --p-delay:-3.5s; --p-op:0.80;"></span>
         <span class="petal is-lotus"                 style="left:55%; --p-size:15px; --p-dx:-68px; --p-sway:-24px; --p-rot:-215deg; --p-dur:20s; --p-delay:-8s;   --p-op:0.70;"></span>
         <span class="petal is-mote is-desktop-only"  style="left:63%; --p-size:10px; --p-dx:-52px; --p-sway:20px;  --p-rot:0deg;    --p-dur:26s; --p-delay:-9s;   --p-op:0.72;"></span>
-        <span class="petal is-ivory"                 style="left:72%; --p-size:14px; --p-dx:-76px; --p-sway:-28px; --p-rot:-190deg; --p-dur:22s; --p-delay:-2.8s; --p-op:0.76;"></span>
+        <span class="petal is-ivory is-desktop-only" style="left:72%; --p-size:14px; --p-dx:-76px; --p-sway:-28px; --p-rot:-190deg; --p-dur:22s; --p-delay:-2.8s; --p-op:0.76;"></span>
         <span class="petal is-lotus"                 style="left:81%; --p-size:20px; --p-dx:-88px; --p-sway:26px;  --p-rot:-225deg; --p-dur:18s; --p-delay:-5.5s; --p-op:0.72;"></span>
         <span class="petal is-ivory is-desktop-only" style="left:89%; --p-size:12px; --p-dx:-64px; --p-sway:-20px; --p-rot:-240deg; --p-dur:25s; --p-delay:-11s;  --p-op:0.68;"></span>
         <span class="petal is-lotus is-desktop-only" style="left:13%; --p-size:12px; --p-dx:66px;  --p-sway:22px;  --p-rot:260deg;  --p-dur:24s; --p-delay:-15s;  --p-op:0.58;"></span>
@@ -3744,12 +3728,6 @@
                   </div>
                   <!-- 若有實體印章去背 PNG（如 seal.png），可取代下方 SVG 為：<img class="seal-stamp" src="seal.png" alt="正覺精舍印章" /> -->
                   <svg class="seal-stamp" viewBox="0 0 64 64" role="img" aria-label="正覺精舍印章">
-                    <defs>
-                      <filter id="sealInk" x="-10%" y="-10%" width="120%" height="120%">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="7" result="noise"/>
-                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.82" xChannelSelector="R" yChannelSelector="G"/>
-                      </filter>
-                    </defs>
                     <g class="seal-ink-group"><use href="#sym-seal-art"/></g>
                   </svg>
                 </div>
@@ -3871,7 +3849,9 @@
                     <path d="M 28 10 L 972 10 L 538 188 Q 500 204 462 188 Z" fill="none" stroke="rgba(165, 124, 56, 0.54)" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
                     <path d="M 40 16 L 960 16 L 534 180 Q 500 194 466 180 Z" fill="none" stroke="rgba(255, 253, 246, 0.52)" stroke-width="0.95" vector-effect="non-scaling-stroke"/>
                     <line x1="0" y1="1.2" x2="1000" y2="1.2" stroke="rgba(255, 253, 246, 0.62)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-                    <path class="js-flap-front-shade" d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="#2a180c" style="opacity: 0; pointer-events: none;"/>
+                  </svg>
+                  <svg class="env-flap-shade js-flap-front-shade" viewBox="0 0 1000 224" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="#2a180c"/>
                   </svg>
                 </div>
                 <div class="env-flap-face env-flap-back">
@@ -3892,7 +3872,9 @@
                     <path d="M 28 10 L 972 10 L 538 188 Q 500 204 462 188 Z" fill="none" stroke="rgba(229, 194, 122, 0.62)" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
                     <rect x="0" y="0" width="1000" height="10" fill="rgba(26, 8, 5, 0.30)" style="pointer-events: none;"/>
                     <line x1="0" y1="1.2" x2="1000" y2="1.2" stroke="rgba(229, 194, 122, 0.36)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                    <path class="js-flap-back-shade" d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="#210b08" style="opacity: 0; pointer-events: none;"/>
+                  </svg>
+                  <svg class="env-flap-shade js-flap-back-shade" viewBox="0 0 1000 224" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M 0 0 L 1000 0 L 548 202 Q 500 222 452 202 Z" fill="#210b08"/>
                   </svg>
                 </div>
               </div>
@@ -3982,7 +3964,7 @@
                 <div class="field">
                   <label for="landline">市內電話</label>
                   <input type="tel" id="landline" name="landline" autocomplete="off" enterkeyhint="next" maxlength="30" placeholder="如 049-2931907" aria-describedby="landlineHint" />
-                  <span class="field-subhint" id="landlineHint">請含區碼（分機請寫於備註）；未填寫自動記為「無」</span>
+                  <span class="field-subhint" id="landlineHint">請含區碼；更新時留空保留原資料</span>
                 </div>
                 <div class="field">
                   <label for="templeCode">精舍編號<span class="opt">（選填）</span></label>
@@ -3993,7 +3975,7 @@
 
               <div class="form-section-title has-num">
                 <span class="sec-num" aria-hidden="true">貳</span>參加人數
-                <span class="section-hint">沒有請填 0</span>
+                <span class="section-hint">沒有可留空白或填 0</span>
               </div>
 
               <div class="inline-count-grid attendees" id="attendeeGrid">
@@ -4097,7 +4079,7 @@
 
               <div class="form-section-title has-num">
                 <span class="sec-num" aria-hidden="true">參</span>車輛與備註
-                <span class="section-hint">沒有的車種可以留空白（0）</span>
+                <span class="section-hint">沒有可留空白或填 0</span>
               </div>
 
               <div class="inline-count-grid vehicles">
@@ -4148,9 +4130,8 @@
               <div class="rsvp-login-hint">
                 <span class="rlh-icon" aria-hidden="true">※</span>
                 <div>
-                  <strong>如需更正：</strong>免登入，以相同「<strong>參加單位＋聯絡電話</strong>」修改人數、車輛或備註後重送，即自動更新<span class="note-subtle">（舊紀錄將留存備份）</span>。<br />
-                  若需<strong>更改／補填手機、更改電話或補寫區碼</strong>，請來電 <a href="tel:0492931907" class="tel-link">049-2931907</a>，以免重複登記。<br />
-                  <span class="note-subtle">若同寺院由不同代表各自登記，請先核對人數與車輛。</span>
+                  <strong>如需更正：</strong>以相同「<strong>參加單位</strong>」及「<strong>聯絡電話</strong>」（或<strong>聯絡者</strong>）重送，系統會自動更新或標記確認<span class="note-subtle">（留空欄位會保留原資料）</span>。<br />
+                  同單位多人登記請確認人數未重複；<strong>取消出席</strong>請來電 <a href="tel:0492931907" class="tel-link">049-2931907</a>。
                 </div>
               </div>
 
@@ -4222,13 +4203,7 @@
               <span>歲次丁未・二月廿一</span>
             </div>
             <svg class="receipt-seal-mini" viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <filter id="sealInkMini" x="-10%" y="-10%" width="120%" height="120%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="11" result="noise"/>
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.7" xChannelSelector="R" yChannelSelector="G"/>
-                </filter>
-              </defs>
-              <g filter="url(#sealInkMini)"><use href="#sym-seal-art"/></g>
+              <g><use href="#sym-seal-art"/></g>
             </svg>
           </div>
         </div>
@@ -4448,7 +4423,8 @@
       const UA = navigator.userAgent || "";
       const IS_LINE_IN_APP = /Line\//i.test(UA);
       const IS_OTHER_IN_APP = /FBAN|FBAV|Instagram|MicroMessenger|Barcelona/i.test(UA);
-      const IS_IOS_IN_APP = /\b(iPhone|iPad|iPod)\b/i.test(UA) && (IS_LINE_IN_APP || IS_OTHER_IN_APP);
+      const IS_IN_APP = IS_LINE_IN_APP || IS_OTHER_IN_APP;
+      const IS_IOS_IN_APP = /\b(iPhone|iPad|iPod)\b/i.test(UA) && IS_IN_APP;
 
       const FONT_SERIF = '"Noto Serif TC", "PMingLiU", serif';
       const FONT_SANS = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
@@ -4470,9 +4446,9 @@
 
       // 不使用 regex lookbehind，以相容較舊版 iOS Safari
       const PHONE_EXT_STRIP_RE = /(^|[^A-Za-z])(?:#|分機|轉|ext\.?).*$/i;
-      const PHONE_EXT_MATCH_RE = /(?:^|[^A-Za-z])(?:#|分機|轉|ext\.?)\s*([0-9a-zA-Z\-]+)(?:號)?\s*$/i;
+      const PHONE_EXT_MATCH_RE = /(?:^|[^A-Za-z])(?:#|分機|轉|ext\.?)\s*([0-9a-zA-Z\-]+)(?:號)?\s*[)）]?\s*$/i;
       const PHONE_EXT_X_STRIP_RE = /(\d)\s*x(?=\s*\d).*$/i;
-      const PHONE_EXT_X_MATCH_RE = /\d\s*x\s*([0-9]+)\s*$/i;
+      const PHONE_EXT_X_MATCH_RE = /\d\s*x\s*([0-9]+)\s*[)）]?\s*$/i;
 
       const parsePhoneExt = (val) => {
         const half = toHalfWidth(val).trim();
@@ -4506,10 +4482,11 @@
       };
       const isPhoneValid = (raw, isMobile = false) =>
         !raw || (countDigits(stripPhoneExt(raw)) >= 7 && (!isMobile || !isInvalidTwMobile(raw)));
+      const stripInvisible = (s) => String(s || "").replace(/[\u200B-\u200D\uFEFF]/g, "");
       const phoneDigitsLocal = (s) => {
         const d = normalizeTwDigits(s);
         if (d.length < 6) return "";
-        return (d.length === 9 && d[0] === "9") ? "0" + d : d;
+        return (d.length === 9 && /^[2-9]/.test(d)) ? "0" + d : d;
       };
       const phoneSigLocal = (s) => {
         const raw = cleanPhoneRaw(s);
@@ -4519,7 +4496,12 @@
         return digits ? `${digits}${ext ? "#" + ext : ""}` : raw;
       };
 
-      const normOrgLocal = (s) => toHalfWidth(s).replace(/[\s\u3000\u200B-\u200D\uFEFF]+/g, "");
+      const normOrgLocal = (s) => toHalfWidth(stripInvisible(s))
+        .replace(/臺/g, "台")
+        .replace(/[\s\u3000()（）「」『』・·、，,.\-—_]+/g, "");
+      const normNameLocal = (s) => toHalfWidth(stripInvisible(s))
+        .replace(/臺/g, "台")
+        .replace(/[\s\u3000]+/g, "");
       const unitKeyOf = (org, mob, tel) => {
         const o = normOrgLocal(org);
         const p = phoneDigitsLocal(mob) || phoneDigitsLocal(tel);
@@ -4669,12 +4651,16 @@
         let probeY = 260;
         let invTopDoc = Infinity;
         let rsvpTopDoc = Infinity;
-        let isNarrow = window.innerWidth <= 720;
+        let lastWinW = window.innerWidth;
+        let lastWinH = window.innerHeight || 800;
+        let isNarrow = lastWinW <= 720;
 
         const measureLayout = () => {
           const wh = window.innerHeight || 800;
           const sy = window.scrollY;
-          isNarrow = window.innerWidth <= 720;
+          lastWinW = window.innerWidth;
+          lastWinH = wh;
+          isNarrow = lastWinW <= 720;
           maxScroll = Math.max(1, document.documentElement.scrollHeight - wh);
           readThreshold = heroEl ? Math.max(180, heroEl.offsetHeight * 0.36) : 250;
           probeY = wh * 0.34;
@@ -4684,19 +4670,19 @@
 
         const apply = () => {
           const y = window.scrollY;
-          const scrolled = y > 40;
+          const scrolled = lastScrolled ? y > 24 : y > 40;
           if (scrolled !== lastScrolled) {
             lastScrolled = scrolled;
             topNav.classList.toggle("scrolled", scrolled);
           }
           if (scrollCue) {
-            const cueHidden = y > 68;
+            const cueHidden = lastCueHidden ? y > 44 : y > 68;
             if (cueHidden !== lastCueHidden) {
               lastCueHidden = cueHidden;
               scrollCue.classList.toggle("is-hidden", cueHidden);
             }
           }
-          const reading = y > readThreshold;
+          const reading = lastReading ? y > readThreshold - 60 : y > readThreshold;
           if (reading !== lastReading) {
             lastReading = reading;
             document.body.classList.toggle("is-reading", reading);
@@ -4755,8 +4741,31 @@
           });
         };
 
+        let resizeDebounceId = 0;
+        const onWindowResize = () => {
+          const w = window.innerWidth;
+          const h = window.innerHeight || 800;
+          if (w !== lastWinW || Math.abs(h - lastWinH) > 140) {
+            if (resizeDebounceId) {
+              clearTimeout(resizeDebounceId);
+              resizeDebounceId = 0;
+            }
+            lastWinW = w;
+            lastWinH = h;
+            onLayoutChange();
+            return;
+          }
+          if (resizeDebounceId) clearTimeout(resizeDebounceId);
+          resizeDebounceId = setTimeout(() => {
+            resizeDebounceId = 0;
+            lastWinH = window.innerHeight || 800;
+            onLayoutChange();
+          }, 200);
+        };
+
         window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", onLayoutChange, { passive: true });
+        window.addEventListener("resize", onWindowResize, { passive: true });
+        window.addEventListener("orientationchange", onLayoutChange, { passive: true });
         window.addEventListener("load", onLayoutChange, { once: true });
         document.fonts?.ready?.then(onLayoutChange);
         if ("ResizeObserver" in window) {
@@ -4929,6 +4938,7 @@
         let lastSealActive = null;
         let lastLetterInteractive = null;
         let lastIsOpened = null;
+        let lastIsAnimating = null;
 
         const styleMemo = new WeakMap();
         const setStyle = (el, prop, val) => {
@@ -4998,6 +5008,11 @@
             lastFlapBehind = flapBehind;
             flapAnchor.classList.toggle("is-behind", flapBehind);
             if (flapFrontEl) flapFrontEl.style.visibility = flapBehind ? "hidden" : "";
+          }
+          const isAnimating = p > 0.001 && !isOpened;
+          if (isAnimating !== lastIsAnimating) {
+            lastIsAnimating = isAnimating;
+            stage.classList.toggle("is-env-animating", isAnimating);
           }
           if (isOpened !== lastIsOpened) {
             lastIsOpened = isOpened;
@@ -5090,7 +5105,7 @@
             entries.forEach((entry) => {
               stage.classList.toggle("is-seal-inview", entry.isIntersecting);
             });
-          }, { rootMargin: "160px 0px" }).observe(stage);
+          }, { rootMargin: "0px" }).observe(stage);
         } else {
           stage.classList.add("is-seal-inview");
         }
@@ -5136,13 +5151,25 @@
       function createMinuteClock(endMs) {
         const listeners = new Set();
         let timerId = null;
-        const stop = () => {
+        let listening = false;
+        const clearTimer = () => {
           if (timerId) {
             clearInterval(timerId);
             timerId = null;
           }
-          document.removeEventListener("visibilitychange", onVis);
-          window.removeEventListener("pageshow", onPageShow);
+        };
+        const stop = () => {
+          clearTimer();
+          if (listening) {
+            listening = false;
+            document.removeEventListener("visibilitychange", onVis);
+            window.removeEventListener("pageshow", onPageShow);
+          }
+        };
+        const startTimer = () => {
+          if (!timerId && !document.hidden && listeners.size && Date.now() < endMs) {
+            timerId = setInterval(tick, 60000);
+          }
         };
         const tick = () => {
           const now = Date.now();
@@ -5151,16 +5178,28 @@
           });
           if (!listeners.size || now >= endMs) stop();
         };
-        const onVis = () => { if (!document.hidden) tick(); };
-        const onPageShow = (e) => { if (e.persisted) tick(); };
+        const onVis = () => {
+          if (document.hidden) {
+            clearTimer();
+          } else {
+            tick();
+            startTimer();
+          }
+        };
+        const onPageShow = (e) => {
+          if (!e.persisted) return;
+          tick();
+          startTimer();
+        };
         const register = (fn) => {
           if (fn(Date.now()) === false) return;
           listeners.add(fn);
-          if (!timerId && Date.now() < endMs) {
-            timerId = setInterval(tick, 60000);
+          if (!listening && Date.now() < endMs) {
+            listening = true;
             document.addEventListener("visibilitychange", onVis);
             window.addEventListener("pageshow", onPageShow);
           }
+          startTimer();
         };
         return { register, tick };
       }
@@ -5691,7 +5730,7 @@
         ctx.stroke();
 
         ctx.fillStyle = "#21170f";
-        ctx.font = `900 44px ${FONT_SERIF}`;
+        ctx.font = `700 44px ${FONT_SERIF}`;
         ctx.fillText("新舊任住持交接陞座典禮", W / 2, 198);
 
         ctx.fillStyle = isError ? "#6b2f28" : "#8c2b24";
@@ -5731,7 +5770,7 @@
         ctx.textAlign = "left";
         wrappedRows.forEach((row, idx) => {
           ctx.fillStyle = "#675647";
-          ctx.font = `600 30px ${FONT_SANS}`;
+          ctx.font = `700 30px ${FONT_SANS}`;
           ctx.fillText(row.label, padX, curY);
 
           ctx.fillStyle = "#21170f";
@@ -5781,11 +5820,11 @@
           await Promise.race([
             Promise.all([
               document.fonts.ready,
-              document.fonts.load(`900 44px ${FONT_SERIF}`, "新舊任住持交接陞座典禮"),
+              document.fonts.load(`700 44px ${FONT_SERIF}`, "新舊任住持交接陞座典禮"),
               document.fonts.load(`700 30px ${FONT_SERIF}`, "埔里・正覺精舍"),
               document.fonts.load(`700 28px ${FONT_SERIF}`, receipt.statusText),
               document.fonts.load(`400 32px ${FONT_SANS}`, sample),
-              document.fonts.load(`600 30px ${FONT_SANS}`, receipt.rows.map(([k]) => k).join("")),
+              document.fonts.load(`700 30px ${FONT_SANS}`, receipt.rows.map(([k]) => k).join("")),
               document.fonts.load(`700 26px ${FONT_SERIF}`, "正覺精舍"),
               document.fonts.load(`500 24px ${FONT_SERIF}`, "公元二〇二七年三月二十八日（農曆二月廿一日）上午八時敬祈蒞臨・共霑法益歲次丁未仲春謹誌"),
               document.fonts.load(`400 22px ${FONT_SANS}`, `地址：${CONFIG.temple.address}｜電話：${CONFIG.temple.phone}`)
@@ -5837,7 +5876,7 @@
               if (!IS_IOS_IN_APP) triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
               setButtonTempLabel(saveImgBtn, "已產生確認帖圖片", "儲存確認帖圖片", 2200);
               showToast(
-                IS_IOS_IN_APP
+                IS_IN_APP
                   ? "確認帖圖片已顯示於上方，請長按圖片儲存至相簿"
                   : "已再次下載確認帖圖片"
               );
@@ -5893,7 +5932,7 @@
             if (!IS_IOS_IN_APP) triggerDownload(currentBlobUrl, CONFIG.receiptFilename);
             setButtonTempLabel(saveImgBtn, "已產生確認帖圖片", "儲存確認帖圖片", 2200);
             showToast(
-              IS_IOS_IN_APP
+              IS_IN_APP
                 ? "確認帖圖片已顯示於上方，請長按圖片儲存至相簿"
                 : "確認帖圖片已產生，可長按或自下載資料夾儲存"
             );
@@ -5917,9 +5956,26 @@
           printReplyOnly();
         });
 
-        const showResult = ({ ok, receiptItems, status = "", sameOrgWarning = false, opaqueFallback = false, existingTime = "", errorMsg = "", usedGas = false }) => {
+        const showResult = ({ ok, receiptItems, status = "", sameOrgWarning = false, opaqueFallback = false, existingTime = "", errorMsg = "", usedGas = false, matchReason = "", preservedFields = [] }) => {
+          const preservedSet = new Set(Array.isArray(preservedFields) ? preservedFields : []);
+          const displayItems = receiptItems.map(([label, val]) => {
+            if (label === "聯絡電話") {
+              let next = val;
+              if (preservedSet.has("mobile")) next = next.replace("手機：無", "手機：（沿用原登記號碼）");
+              if (preservedSet.has("landline")) next = next.replace("市話：無", "市話：（沿用原登記號碼）");
+              return [label, next];
+            }
+            if (label === "備註" && preservedSet.has("remarks") && val === "無") {
+              return [label, "（沿用原登記備註）"];
+            }
+            if (label === "參加單位" && preservedSet.has("templeCode") && !val.includes("精舍編號：")) {
+              return [label, `${val}（沿用原精舍編號）`];
+            }
+            return [label, val];
+          });
+
           receiptRows.innerHTML = "";
-          receiptItems.forEach(([label, val]) => {
+          displayItems.forEach(([label, val]) => {
             const dt = document.createElement("dt"); dt.textContent = label;
             const dd = document.createElement("dd"); dd.textContent = val;
             receiptRows.append(dt, dd);
@@ -5932,49 +5988,82 @@
           }
           lastGeneratedKey = "";
 
+          const isNameDiffPhone = ok && matchReason === "org_name_phone_changed";
           const plainStatus = !ok
             ? "未確認送達（請協助登記）"
             : status === "updated"
-              ? "已更新覆蓋"
+              ? (matchReason === "org_name_phone_typo"
+                ? "已更新覆蓋（修正電話）"
+                : matchReason === "org_name_phone_overlap"
+                  ? "已更新覆蓋（變更電話）"
+                  : matchReason === "strong_name_changed"
+                    ? "已更新覆蓋（聯絡人異動）"
+                    : "已更新覆蓋")
               : status === "duplicate_ignored"
                 ? "先前已登記（未重複寫入）"
                 : opaqueFallback
                   ? "已送出請求"
-                  : "已登記";
+                  : isNameDiffPhone
+                    ? "已登記（同單位同姓名電話不同，待人工確認）"
+                    : "已登記";
           currentPlainText = [
             `【${CONFIG.temple.name} 新舊任住持交接陞座典禮 回函】`,
             `狀態：${plainStatus}`,
-            ...receiptItems.map(([k, v]) => `${k}：${v}`),
+            ...displayItems.map(([k, v]) => `${k}：${v}`),
             `典禮：2027/3/28（日）08:00｜洽詢：${CONFIG.temple.phone}`
           ].join("\n");
 
-          const warnHtml = sameOrgWarning
-            ? `<div class="receipt-warn"><strong>⚠ 同單位提醒：</strong>偵測到貴單位另有其他代表登記。若屬同團同行，請確認人數與車輛是否重複計算，或來電 <strong>${CONFIG.temple.phone}</strong> 核對。</div>`
-            : "";
+          const warnHtml = isNameDiffPhone
+            ? `<div class="receipt-warn"><strong>⚠ 人工確認提醒：</strong>偵測到貴單位已有同姓名但電話完全不同的登記；為避免誤蓋人數，系統已新增一筆並標記待確認。若為本人更換電話，請來電 <strong>${CONFIG.temple.phone}</strong> 協助合併。</div>`
+            : sameOrgWarning
+              ? `<div class="receipt-warn"><strong>⚠ 同單位／同手機提醒：</strong>偵測到貴單位另有其他代表登記，或同支手機另有不同單位紀錄。若屬同團同行，請確認人數與車輛是否重複計算，或來電 <strong>${CONFIG.temple.phone}</strong> 核對。</div>`
+              : "";
+          const keptNote = preservedSet.size > 0 ? "（本次未重填之欄位已保留原登記內容）" : "";
 
           if (ok && status === "updated") {
-            currentReceipt = { statusText: "線上回函確認帖（已更新覆蓋）", rows: receiptItems };
+            currentReceipt = {
+              statusText: matchReason === "org_name_phone_typo"
+                ? "線上回函確認帖（已修正電話並更新）"
+                : matchReason === "org_name_phone_overlap"
+                  ? "線上回函確認帖（已變更電話並更新）"
+                  : matchReason === "strong_name_changed"
+                    ? "線上回函確認帖（已更新・聯絡人異動）"
+                    : "線上回函確認帖（已更新覆蓋）",
+              rows: displayItems
+            };
             modalTitle.textContent = "回函已更新";
-            modalSub.textContent = "已依相同「參加單位＋聯絡電話」更新原有登記（舊紀錄已自動備份），不會重複計算！";
-            modalHint.innerHTML = `可儲存確認帖圖片或列印留存。後續若有異動可再於本頁更新或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+            modalSub.textContent =
+              matchReason === "org_name_phone_typo"
+                ? `已依相同「參加單位＋姓名」更新並修正電話（舊紀錄已自動備份），不會重複計算！${keptNote}`
+                : matchReason === "org_name_phone_overlap"
+                  ? `已依相同「參加單位＋姓名」更新並變更聯絡電話（舊紀錄已自動備份），不會重複計算！${keptNote}`
+                  : matchReason === "strong_name_changed"
+                    ? `已依相同「參加單位＋聯絡電話」更新並註記聯絡人異動（舊紀錄已自動備份），不會重複計算！${keptNote}`
+                    : `已依相同「參加單位＋聯絡電話」更新原有登記（舊紀錄已自動備份），不會重複計算！${keptNote}`;
+            modalHint.innerHTML = `可儲存確認帖圖片或列印留存。日後如需異動，以相同「參加單位」及「聯絡電話或聯絡者」於本頁重送即可；如需取消出席，請來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
           } else if (ok && status === "duplicate_ignored") {
             const tNote = existingTime ? `（首次登記於 ${existingTime}）` : "";
-            currentReceipt = { statusText: "線上回函確認帖（先前已登記）", rows: receiptItems };
+            currentReceipt = { statusText: "線上回函確認帖（先前已登記）", rows: displayItems };
             modalTitle.textContent = "先前已登記（未重複寫入）";
-            modalSub.textContent = `完全相同的資料已在案${tNote}，本次未重複新增，敬請放心。`;
-            modalHint.innerHTML = `如需調整人數、車輛或補填電話，修改欄位後按下「更新此筆回函」即可，或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+            modalSub.textContent = `完全相同的資料已在案${tNote}，本次未重複新增，敬請放心。${keptNote}`;
+            modalHint.innerHTML = `如需調整人數、車輛或補填電話，修改欄位後按下「更新此筆回函」即可；如需完全取消出席，請來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
           } else if (ok && opaqueFallback) {
-            currentReceipt = { statusText: "線上回函確認帖（已送出請求）", rows: receiptItems };
+            currentReceipt = { statusText: "線上回函確認帖（已送出請求）", rows: displayItems };
             modalTitle.textContent = "回函已送出";
             modalSub.textContent = "資料已傳送（受瀏覽器跨網域限制未讀回狀態，系統會自動去重合併）。";
             modalHint.innerHTML = `若不確定是否登記成功，可再點一次「重送確認此筆回函」重送（系統會自動去重合併）。建議儲存圖片留存；如有疑問請來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
           } else if (ok) {
-            currentReceipt = { statusText: "線上回函確認帖（已登記）", rows: receiptItems };
-            modalTitle.textContent = "回函已送出";
-            modalSub.textContent = `感恩您的回覆！資料已登記至${usedGas ? "正覺精舍統計表" : "正覺精舍 Google 表單"}，毋須再寄回函。`;
-            modalHint.innerHTML = `可儲存確認帖圖片或列印表格。日後如有異動，以相同「參加單位＋聯絡電話」於本頁更新，或來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
+            currentReceipt = {
+              statusText: isNameDiffPhone ? "線上回函確認帖（已登記・待人工確認）" : "線上回函確認帖（已登記）",
+              rows: displayItems
+            };
+            modalTitle.textContent = isNameDiffPhone ? "已新增（待人工確認）" : "回函已送出";
+            modalSub.textContent = isNameDiffPhone
+              ? "已為您新增一筆登記並標記待精舍確認；若欲合併舊紀錄請來電告知。"
+              : `感恩您的回覆！資料已登記至${usedGas ? "正覺精舍統計表" : "正覺精舍 Google 表單"}，毋須再寄回函。`;
+            modalHint.innerHTML = `可儲存確認帖圖片或列印留存。日後如需異動，以相同「參加單位」及「聯絡電話或聯絡者」於本頁重送即可；如需取消出席，請來電 <strong>${CONFIG.temple.phone}</strong>。${warnHtml}`;
           } else {
-            currentReceipt = { statusText: "回函內容留存（未確認送達）", rows: receiptItems, isError: true };
+            currentReceipt = { statusText: "回函內容留存（未確認送達）", rows: displayItems, isError: true };
             modalTitle.textContent = "送出可能未成功";
             modalSub.textContent = `目前連線逾時或伺服器異常${errorMsg ? `（${errorMsg}）` : ""}；稍候重送系統會自動防重複：`;
             modalHint.innerHTML = `建議稍候再重試，或先複製內容並 <a href="${CONFIG.googleForm.viewUrl}" target="_blank" rel="noopener noreferrer" class="tel-link">開啟原 Google 表單備援 ↗</a>，亦可致電 <strong>${CONFIG.temple.phone}</strong>。`;
@@ -6019,13 +6108,15 @@
           return cachedDraft;
         };
 
-        const save = ({ mode, orgName, total, sig, unitKey, status = "" }) => {
+        const save = ({ mode, orgName, total, sig, unitKey, status = "", matchReason = "", fields: fieldsSnapshot }) => {
           try {
-            const fields = {};
-            TEXT_PRINT_MAP.forEach(([id]) => { fields[id] = $(id).value; });
-            ALL_COUNT_FIELDS.forEach(({ id }) => { fields[id] = String(getCount(id)); });
+            const fields = fieldsSnapshot ? { ...fieldsSnapshot } : {};
+            if (!fieldsSnapshot) {
+              TEXT_PRINT_MAP.forEach(([id]) => { fields[id] = $(id).value; });
+              ALL_COUNT_FIELDS.forEach(({ id }) => { fields[id] = String(getCount(id)); });
+            }
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              mode, status, sig, unitKey, orgName, total,
+              mode, status, matchReason, sig, unitKey, orgName, total,
               savedAt: formatTaipeiNow(),
               fields
             }));
@@ -6080,7 +6171,7 @@
             body: formData,
             signal: controller.signal
           });
-          return { ok: true, status: "created", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: false };
+          return { ok: true, status: "created", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: false, matchReason: "", preservedFields: [] };
         }
 
         const gasUrl = CONFIG.googleForm.gasUrl.trim();
@@ -6112,7 +6203,9 @@
               opaqueFallback: false,
               existingTime: "",
               errorMsg: data?.message || "伺服器未接受請求",
-              usedGas: true
+              usedGas: true,
+              matchReason: "",
+              preservedFields: []
             };
           }
           return {
@@ -6122,12 +6215,16 @@
             opaqueFallback: false,
             existingTime: data.existingTime || "",
             errorMsg: "",
-            usedGas: true
+            usedGas: true,
+            matchReason: typeof data.matchReason === "string" ? data.matchReason : "",
+            preservedFields: Array.isArray(data.preservedFields) ? data.preservedFields : []
           };
         } catch (err) {
-          if (err && err.name === "TypeError" && navigator.onLine !== false) {
+          if (err && err.name === "TypeError" && !controller.signal.aborted && navigator.onLine !== false) {
             try {
               const fbController = new AbortController();
+              const onOuterAbort = () => fbController.abort();
+              controller.signal.addEventListener("abort", onOuterAbort, { once: true });
               const fbTimer = setTimeout(() => fbController.abort(), 10000);
               try {
                 await fetch(gasUrl, {
@@ -6139,8 +6236,9 @@
                 });
               } finally {
                 clearTimeout(fbTimer);
+                controller.signal.removeEventListener("abort", onOuterAbort);
               }
-              return { ok: true, status: "opaque", sameOrgWarning: false, opaqueFallback: true, existingTime: "", errorMsg: "", usedGas: true };
+              return { ok: true, status: "opaque", sameOrgWarning: false, opaqueFallback: true, existingTime: "", errorMsg: "", usedGas: true, matchReason: "", preservedFields: [] };
             } catch (fallbackErr) {
               return {
                 ok: false,
@@ -6149,7 +6247,9 @@
                 opaqueFallback: false,
                 existingTime: "",
                 errorMsg: fallbackErr?.name === "AbortError" ? "連線逾時" : "連線遭阻擋或網路異常",
-                usedGas: true
+                usedGas: true,
+                matchReason: "",
+                preservedFields: []
               };
             }
           }
@@ -6162,7 +6262,9 @@
             errorMsg: navigator.onLine === false
               ? "目前似乎無網路連線"
               : (err?.name === "AbortError" ? "連線逾時" : (err?.message || "連線異常")),
-            usedGas: true
+            usedGas: true,
+            matchReason: "",
+            preservedFields: []
           };
         }
       }
@@ -6198,7 +6300,7 @@
         const getCurrentUnitKey = () => unitKeyOf(getStr("orgName"), getStr("mobile"), getStr("landline"));
         const getDraftSig = () => [
           normOrgLocal(getStr("orgName")),
-          getStr("contactName"),
+          normNameLocal(getStr("contactName")),
           phoneSigLocal(getStr("mobile")),
           phoneSigLocal(getStr("landline")),
           getStr("templeCode"),
@@ -6214,11 +6316,20 @@
           );
         };
         const isSameUnitAsDraft = (curUnitKey) => {
-          if (!curUnitKey) return false;
           const d = draftStore.read();
           if (!d || d.mode !== "submit") return false;
           const savedKey = d.unitKey || unitKeyOf(d.fields.orgName, d.fields.mobile, d.fields.landline);
-          return Boolean(savedKey && savedKey === curUnitKey);
+          if (curUnitKey && savedKey && savedKey === curUnitKey) return true;
+          const curOrg = normOrgLocal(getStr("orgName"));
+          const savedOrg = normOrgLocal(d.fields.orgName || d.orgName);
+          if (!curOrg || !savedOrg || curOrg !== savedOrg) return false;
+          const curMob = phoneDigitsLocal(getStr("mobile"));
+          const curTel = phoneDigitsLocal(getStr("landline"));
+          const oldMob = phoneDigitsLocal(d.fields.mobile);
+          const oldTel = phoneDigitsLocal(d.fields.landline);
+          if (curMob && oldMob && curMob === oldMob) return true;
+          if ((!curMob || !oldMob) && curTel && oldTel && curTel === oldTel) return true;
+          return false;
         };
         const isSameOpaqueDraft = (curSig) => {
           const d = draftStore.read();
@@ -6379,6 +6490,10 @@
 
           const attendeeSummary = formatCountSummary(ATTENDEE_FIELDS, "位");
           const vehicleSummary = formatCountSummary(VEHICLE_FIELDS, "輛") || "無";
+          const fieldsSnapshot = {};
+          TEXT_PRINT_MAP.forEach(([id]) => { fieldsSnapshot[id] = $(id).value; });
+          ALL_COUNT_FIELDS.forEach(({ id }) => { fieldsSnapshot[id] = String(getCount(id)); });
+
           const receiptItems = [
             ["參加單位", `${orgName}${templeCode ? `（精舍編號：${templeCode}）` : ""}`],
             ["聯絡者", contactName],
@@ -6388,7 +6503,7 @@
             ["備註", remarks || "無"],
             ["回覆時間", formatTaipeiNow()]
           ];
-          return { payload, formData, receiptItems, meta: { orgName, total }, sig, unitKey };
+          return { payload, formData, receiptItems, meta: { orgName, total }, sig, unitKey, fieldsSnapshot };
         };
 
         const restoreDraftToForm = (draft) => {
@@ -6413,7 +6528,11 @@
           }
           const label = draft.status === "updated"
             ? "更新"
-            : (draft.status === "duplicate_ignored" ? "確認登記" : (draft.status === "opaque" ? "送出請求" : "送出"));
+            : draft.status === "duplicate_ignored"
+              ? "確認登記"
+              : draft.status === "opaque"
+                ? "送出請求"
+                : (draft.matchReason === "org_name_phone_changed" ? "新增（待人工確認）" : "送出");
           const textWrap = document.createElement("div");
           textWrap.className = "saved-draft-text";
           textWrap.append(`本裝置曾於 ${draft.savedAt || "先前"} ${label}「`);
@@ -6530,7 +6649,7 @@
           const result = buildPayload();
           if (result.error) { showError(...result.error); return; }
 
-          const { payload, formData, receiptItems, meta, sig, unitKey } = result;
+          const { payload, formData, receiptItems, meta, sig, unitKey, fieldsSnapshot } = result;
           if (isSameAsSubmitted(sig)) {
             updateSubmitLock();
             showToast("此筆資料先前已送出；如需更新請先修改欄位");
@@ -6558,10 +6677,12 @@
             return;
           }
 
+          const lockedInputs = $$("input[type='text'], input[type='tel'], .stepper input", form);
           payload.submissionId = draftStore.getOrCreatePendingSubId(sig);
           isSubmitting = true;
           submitBtn.disabled = true;
           resetBtn.disabled = true;
+          lockedInputs.forEach((inp) => { inp.readOnly = true; });
           submitBtn.textContent = "送出中…";
           const slowTimer = setTimeout(() => {
             if (isSubmitting) submitBtn.textContent = "連線稍慢，請稍候…";
@@ -6570,7 +6691,7 @@
           const useGas = isGasMode();
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), CONFIG.googleForm.timeoutMs);
-          let outcome = { ok: false, status: "error", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: useGas };
+          let outcome = { ok: false, status: "error", sameOrgWarning: false, opaqueFallback: false, existingTime: "", errorMsg: "", usedGas: useGas, matchReason: "", preservedFields: [] };
 
           try {
             const prevSavedAt = isSameUnitAsDraft(unitKey) ? draftStore.read()?.savedAt : "";
@@ -6580,7 +6701,7 @@
                 lastSubmittedSig = sig;
                 draftStore.clearPendingSubId();
               }
-              draftStore.save({ mode: "submit", orgName: meta.orgName, total: meta.total, sig, unitKey, status: outcome.status });
+              draftStore.save({ mode: "submit", orgName: meta.orgName, total: meta.total, sig, unitKey, status: outcome.status, matchReason: outcome.matchReason, fields: fieldsSnapshot });
               renderSavedBanner();
             }
           } catch (err) {
@@ -6591,6 +6712,7 @@
             clearTimeout(timeoutId);
             isSubmitting = false;
             resetBtn.disabled = false;
+            lockedInputs.forEach((inp) => { inp.readOnly = false; });
             if (isCeremonyOver()) {
               submitBtn.disabled = true;
               submitBtn.textContent = getClosedSubmitLabel();
